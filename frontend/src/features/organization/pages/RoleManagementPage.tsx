@@ -233,7 +233,7 @@ export default function RoleManagementPage() {
       {/* Main Content Area */}
       <div id="tour-roles-table" className="bg-[var(--color-card)] rounded-card shadow-sm border border-[var(--color-border)] overflow-hidden">
         {/* Advanced Toolbar */}
-        <div className="p-4 bg-[var(--color-muted)] flex flex-col md:flex-row gap-4 justify-between items-center border-b border-[var(--color-border)]">
+        <div className="p-4 md:px-6 bg-[var(--color-muted)] flex flex-col md:flex-row gap-4 justify-between items-center border-b border-[var(--color-border)]">
           <div className="relative w-full md:w-[450px] group">
             <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
               <Search className="w-[18px] h-[18px] text-[var(--color-subtle-foreground)] group-focus-within:text-[var(--color-primary)] transition-colors" />

@@ -67,7 +67,7 @@ export default function ReportsPage() {
         title={t('ReportsPage.statisticalReports')}
         description={t('ReportsPage.dashboardsMadeOfChartsBuiltFrom')}
         stats={[{ label: t('ReportsPage.reports'), value: data?.totalElements ?? 0, icon: FileBarChart }]}
-        actions={<Button onClick={() => setShowCreate(true)}><Plus aria-hidden="true" /> {t('ReportsPage.createReport')}</Button>}
+        actions={<Button variant={!isLoading && !search && filtered.length === 0 ? 'outline' : 'default'} onClick={() => setShowCreate(true)}><Plus aria-hidden="true" /> {t('ReportsPage.createReport')}</Button>}
       />
 
       <FilterBar search={{ value: search, onChange: setSearch, placeholder: t('ReportsPage.searchReports') }} />

@@ -68,7 +68,7 @@ export default function DelegationSettingsTab() {
         <div className="p-5 space-y-4">
           <div {...tourAnchor('delegations.note')} className="p-4 rounded-card bg-[var(--color-info-bg)] flex items-start gap-3">
             <Info size={18} className="text-[var(--color-info)] shrink-0 mt-0.5" />
-            <p className="text-xs text-[var(--color-info)] font-medium leading-relaxed">
+            <p className="max-w-[62ch] text-xs text-[var(--color-info)] font-medium leading-relaxed">
               {t('DelegationSettingsTab.aDelegationOnly')} <b>{t('DelegationSettingsTab.extendsTheScope')}</b> {t('DelegationSettingsTab.ofExistingPermissionsAndDoesNot')}
             </p>
           </div>

@@ -70,9 +70,9 @@ function MyQuotaCard() {
 
   return (
     <div className="rounded-card border border-[var(--color-primary)]/30 bg-[var(--color-primary)]/5 p-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <p className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-primary)]">
-          <UserCircle2 size={14} /> {t('AiQuotaPanel.yourAiQuota')}
+          <UserCircle2 size={14} aria-hidden="true" /> {t('AiQuotaPanel.yourAiQuota')}
         </p>
         {myName && (
           <p className="text-xs text-[var(--color-muted-foreground)]">{myName}</p>
@@ -343,7 +343,7 @@ export default function AiQuotaPanel() {
       {overview.isTopManager && (
         <div {...tourAnchor('aiquota.delegation')} id="tour-aiquota-delegation" className="flex flex-wrap items-center gap-3 rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-4">
           <Users size={18} className="shrink-0 text-[var(--color-primary)]" />
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-56">
             <p className="text-sm font-medium text-[var(--color-foreground)]">
               {t('AiQuotaPanel.allowLowerManagersToAllocateOn')}
             </p>
@@ -440,12 +440,7 @@ export default function AiQuotaPanel() {
                       key={item.userId}
                       className={cn(isMe(item) && 'bg-[var(--color-primary)]/5')}
                     >
-                      <td
-                        className={cn(
-                          'px-4 py-3',
-                          isMe(item) && 'border-l-[3px] border-l-[var(--color-primary)]'
-                        )}
-                      >
+                      <td className="px-4 py-3">
                         <p className="flex items-center gap-2 font-semibold text-[var(--color-foreground)]">
                           {item.fullName}
                           {isMe(item) && <YouBadge />}
@@ -482,8 +477,7 @@ export default function AiQuotaPanel() {
                   key={item.userId}
                   className={cn(
                     'space-y-2 p-4',
-                    isMe(item) &&
-                      'border-l-[3px] border-l-[var(--color-primary)] bg-[var(--color-primary)]/5'
+                    isMe(item) && 'bg-[var(--color-primary)]/5'
                   )}
                 >
                   <div className="flex items-start justify-between gap-2">

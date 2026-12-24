@@ -93,7 +93,7 @@ export default function F360AdminPage() {
           { label: t('F360AdminPage.running'), value: running, icon: Users },
           { label: t('F360AdminPage.totalCampaigns'), value: campaigns.length },
         ]}
-        actions={canManage ? <Button {...tourAnchor('f360.create')} onClick={() => setCreating(true)}><Plus /> {t('F360AdminPage.createCampaign')}</Button> : undefined}
+        actions={canManage ? <Button {...tourAnchor('f360.create')} variant={!isLoading && campaigns.length === 0 ? 'outline' : 'default'} onClick={() => setCreating(true)}><Plus /> {t('F360AdminPage.createCampaign')}</Button> : undefined}
       />
 
       {isLoading && <LoadingSkeleton rows={4} />}

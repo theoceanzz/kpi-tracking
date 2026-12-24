@@ -771,7 +771,7 @@ export default function AiAssistantPage() {
                 </Button>
               </div>
 
-              <div className="flex items-center justify-between mt-1.5 px-1">
+              <div className="flex items-center justify-between mt-1.5">
                 <div className="flex items-center gap-1.5 text-caption">
                   <Database size={12} aria-hidden="true" />
                   {t('AiAssistantPage.dataFromTheOrganizationsKpiSystem')}

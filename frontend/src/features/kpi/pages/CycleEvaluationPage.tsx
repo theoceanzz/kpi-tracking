@@ -326,7 +326,7 @@ export default function CycleEvaluationPage() {
           id="tour-cycleeval-toolbar"
           search={{ value: search, onChange: setSearch, placeholder: t('CycleEvaluationPage.searchEmployees') }}
           trailing={
-            <div id="tour-cycleeval-actions" className="flex flex-wrap items-center gap-2">
+            <div id="tour-cycleeval-actions" className="flex flex-wrap items-center gap-1.5">
               <Button {...tourAnchor('cycleeval.export')} variant="outline" size="sm" onClick={handleExport} disabled={isExporting || !summary?.members?.length}>
                 <FileSpreadsheet aria-hidden="true" /> {isExporting ? t('CycleEvaluationPage.exporting') : t('CycleEvaluationPage.exportExcel')}
               </Button>

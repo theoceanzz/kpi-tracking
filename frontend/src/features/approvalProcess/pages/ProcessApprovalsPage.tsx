@@ -47,7 +47,7 @@ export default function ProcessApprovalsPage() {
   useTourModal('procapp.decide', () => { if (firstActionable) setDeciding(firstActionable) }, () => setDeciding(null))
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-4">
+    <div className="mx-auto max-w-[1600px] space-y-4">
       <WorkspaceHeader
         title={t('inbox.title')}
         description={t('inbox.description')}
@@ -68,7 +68,7 @@ export default function ProcessApprovalsPage() {
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">{t(`objects.${OBJECT_OF[item.subjectType]}`)}</Badge>
-                    <h3 className="truncate text-sm font-semibold text-[var(--color-foreground)]">{item.subjectName}</h3>
+                    <h2 className="truncate text-sm font-semibold text-[var(--color-foreground)]">{item.subjectName}</h2>
                   </div>
                   <p className="text-caption">
                     {item.requesterName && <>{t('inbox.from', { name: item.requesterName })} · </>}
@@ -83,7 +83,7 @@ export default function ProcessApprovalsPage() {
                   {item.actionable ? (
                     <Button size="sm" onClick={() => setDeciding(item)}>{t('inbox.review')}</Button>
                   ) : (
-                    <Button size="sm" variant="outline" asChild>
+                    <Button size="sm" asChild>
                       <Link to={ownScreen(item)}><ExternalLink aria-hidden="true" /> {t('inbox.openOwn')}</Link>
                     </Button>
                   )}

@@ -89,7 +89,7 @@ export default function RagDocumentsPanel({ api, scope, canManage, sourceOptions
     <div className="space-y-6">
       <div>
         <h3 className="text-section-title">{title}</h3>
-        <div className="mt-1 text-xs leading-relaxed text-[var(--color-muted-foreground)]">{description}</div>
+        <div className="mt-1 max-w-[62ch] text-xs leading-relaxed text-[var(--color-muted-foreground)]">{description}</div>
       </div>
 
       {canManage && <SearchBox scope={scope} search={api.search} placeholder={searchPlaceholder} />}

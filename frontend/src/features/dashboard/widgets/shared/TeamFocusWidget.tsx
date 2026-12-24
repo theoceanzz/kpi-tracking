@@ -129,7 +129,7 @@ export function TeamFocusWidget() {
               value={unitId ?? ALL_UNITS}
               onValueChange={v => { setUnitId(v === ALL_UNITS ? undefined : v); setVisible(PAGE_SIZE) }}
             >
-              <SelectTrigger className="h-8 w-auto max-w-[16rem] gap-1 bg-[var(--color-muted)] border-[var(--color-border)] rounded-control text-caption">
+              <SelectTrigger className="h-8 w-auto min-w-0 max-w-[16rem] gap-1 bg-[var(--color-muted)] border-[var(--color-border)] rounded-control text-caption">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -268,7 +268,7 @@ function FocusRowItem({ row, periodId, periodIdTo, expanded, onToggle }: {
           <Metric label={t('TeamFocusWidget.overdue')} value={`${row.overdueCount}/${row.totalKpis}`} highlight={row.overdueCount > 0} />
         </div>
 
-        <Button size="icon" className="shrink-0" onClick={onToggle} aria-expanded={expanded} aria-label={t('TeamFocusWidget.detailsFor', { fullName: row.fullName })}>
+        <Button variant="ghost" size="icon" className="shrink-0" onClick={onToggle} aria-expanded={expanded} aria-label={t('TeamFocusWidget.detailsFor', { fullName: row.fullName })}>
           <ChevronDown aria-hidden="true" className={cn('transition-transform', expanded && 'rotate-180')} />
         </Button>
       </div>

@@ -241,7 +241,7 @@ export function OrganizationStructurePage() {
         description={t('OrganizationStructurePage.hierarchyChartOfDepartmentsAndBranches')}
         className="shrink-0"
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
             <input type="file" ref={fileInputRef} className="hidden" accept=".xlsx,.xls,.csv" onChange={handleFileChange} />
             <Button {...tourAnchor('org.import')} variant="outline" onClick={() => setShowImportGuide(true)} disabled={importMutation.isPending}>
               {importMutation.isPending ? <Loader2 aria-hidden="true" className="animate-spin" /> : <Upload aria-hidden="true" />}

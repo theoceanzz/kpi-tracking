@@ -332,9 +332,10 @@
 /* Hai utility tiêu đề KHÔNG đặt màu: tiêu đề kế thừa màu chữ của khối chứa nó, nên vẫn
    đúng khi nằm trên nền màu (panel đăng nhập, banner). Màu chữ chính đã là mặc định của body. */
 @utility text-page-title {
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 600;
+  /* 24/700: nheo mắt nhìn trang thì tên trang phải là chữ đậm nhất vùng nội dung (phép thử squint). */
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 @utility text-section-title {
@@ -404,9 +405,17 @@ body {
 }
 
 /* Chống chữ mồ côi (một từ rơi trơ trọi xuống dòng cuối) trên mọi màn — Impeccable bắt luật
-   `straggler` ở các trang đăng nhập/đăng ký. Trình duyệt tự cân lại điểm ngắt dòng. */
-h1, h2, h3, h4, p, li {
-  text-wrap: pretty;
+   `straggler` ở các trang đăng nhập/đăng ký. Trình duyệt tự cân lại điểm ngắt dòng.
+   PHẢI nằm trong @layer base: `text-wrap` là shorthand, đặt lại cả `text-wrap-mode: wrap`. Để ngoài
+   layer thì nó thắng `truncate` / `whitespace-nowrap` và chữ trong bảng gãy thành cột một từ. */
+@layer base {
+  p, li {
+    text-wrap: pretty;
+  }
+  /* Tiêu đề thì chia đều hai dòng (`unbalanced-heading`): `pretty` chỉ cứu từ mồ côi, dòng cuối vẫn cụt. */
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
 }
 
 /* Màu chữ gợi ý trong ô nhập. Không đặt thì Chrome tự tô xám nhạt (~#808692 = 3.3:1 trên nền

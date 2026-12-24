@@ -125,7 +125,7 @@ export function BscOverviewMetrics({ filter }: { filter?: PinnedFilter }) {
           </span>
         )}
       </div>
-      <div className="@container grid grid-flow-col auto-cols-[minmax(172px,1fr)] gap-3 overflow-x-auto custom-scrollbar pb-1">
+      <div className="@container -mx-2 grid grid-flow-col auto-cols-[minmax(172px,1fr)] gap-3 overflow-x-auto custom-scrollbar px-2 pb-1">
         <Tile icon={<Gauge size={22} />} label={o?.level === 'UNIT' ? t('bscWidgets.unitBscAchievement') : t('bscWidgets.companyBscAchievement')}>
           <p className={cn('text-2xl font-semibold tabular-nums', attainColor(o?.achievementPercent))}>{fmtPct(o?.achievementPercent)}</p>
           <p className="text-xs font-medium text-slate-400">{o?.itemCount ?? 0} {t('bscWidgets.kpiTarget100')}</p>

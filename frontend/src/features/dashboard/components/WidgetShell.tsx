@@ -77,12 +77,13 @@ export function WidgetShell({
         'flex h-full min-h-0 flex-col overflow-hidden rounded-widget border border-[var(--color-border)] bg-[var(--color-card)] p-4 sm:p-5'
       )}
     >
-      <div className="mb-3 flex shrink-0 items-center justify-between gap-3">
-        <h2 className="flex min-w-0 items-center gap-2 text-section-title">
+      {/* `basis-40`: tiêu đề còn dưới 160px thì cụm nút xuống dòng, không đè lên chữ hay tràn mép thẻ. */}
+      <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <h2 className="flex min-w-0 flex-1 basis-40 items-center gap-2 text-section-title">
           {icon && <span className="shrink-0 text-[var(--color-muted-foreground)]" aria-hidden="true">{icon}</span>}
           <span className="truncate">{title}</span>
         </h2>
-        {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+        {actions && <div className="flex min-w-0 max-w-full items-center gap-2">{actions}</div>}
       </div>
       <div className="flex min-h-0 flex-1 flex-col">{body}</div>
     </section>

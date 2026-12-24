@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { SearchBox } from '@/features/ai/document/RagDocumentsPanel'
@@ -15,10 +15,7 @@ export default function AiDocumentsSettingsTab() {
   const { t } = useTranslation('documents')
   return (
     <div className="space-y-4">
-      <section {...tourAnchor('aidocs.card')} className="flex flex-col gap-3 rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-4 sm:flex-row sm:items-center">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-[var(--color-primary-soft)] text-[var(--color-primary)]" aria-hidden="true">
-          <BookOpen size={20} />
-        </span>
+      <section {...tourAnchor('aidocs.card')} className="flex flex-col gap-3 rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-semibold text-[var(--color-foreground)]">{t('settingsCard.title')}</h2>
           <p className="text-caption">{t('settingsCard.description')}</p>

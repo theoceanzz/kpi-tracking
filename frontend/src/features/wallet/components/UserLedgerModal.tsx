@@ -53,7 +53,7 @@ export default function UserLedgerModal({ wallet, onClose }: UserLedgerModalProp
         ].map((s) => (
           <div key={s.label} className="bg-[var(--color-card)] px-5 py-3">
             <p className="text-eyebrow">{s.label}</p>
-            <p className="mt-1 truncate text-stat">{s.value}</p>
+            <p className="mt-1 break-words text-stat">{s.value}</p>
           </div>
         ))}
       </div>

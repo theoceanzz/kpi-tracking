@@ -396,7 +396,7 @@ export default function MyKpiPage() {
                     </SelectContent>
                   </Select>
                   <Select value={selectedKeyResultId} onValueChange={(v) => { setSelectedKeyResultId(v); setPage(0) }} disabled={selectedObjectiveId === 'ALL'}>
-              <SelectTrigger className="w-full sm:w-auto sm:min-w-56" aria-label={t('MyKpiPage.keyResult')}><SelectValue placeholder={t('MyKpiPage.keyResult')} /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-auto sm:min-w-48" aria-label={t('MyKpiPage.keyResult')}><SelectValue placeholder={t('MyKpiPage.keyResult')} /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="ALL">{t('MyKpiPage.allResults')}</SelectItem>
                 {keyResults.map(kr => <SelectItem key={kr.id} value={kr.id}>{kr.code} · {kr.name}</SelectItem>)}
@@ -427,7 +427,7 @@ export default function MyKpiPage() {
                     <thead>
                       <tr className="border-b border-[var(--color-border)]">
                         <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('MyKpiPage.kpis2')}</th>
-                        {enableOkr && <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('MyKpiPage.objectiveKr')}</th>}
+                        {enableOkr && <th scope="col" className="px-4 py-2.5 whitespace-nowrap text-left text-eyebrow">{t('MyKpiPage.objectiveKr')}</th>}
                         <th scope="col" className="px-4 py-2.5 text-right text-eyebrow">{t('MyKpiPage.target')}</th>
                         <th scope="col" className="px-4 py-2.5 text-right text-eyebrow">{t('MyKpiPage.weight')}</th>
                         <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('MyKpiPage.progress')}</th>
@@ -466,11 +466,12 @@ export default function MyKpiPage() {
                       </div>
                     )}
 
-              <div className={cn('grid grid-cols-1 gap-3 p-3', viewMode === 'CARD' ? 'md:grid-cols-2 xl:grid-cols-3' : 'md:hidden')}>
+              {/* Màn hẹp: danh sách có đường kẻ, không bọc thẻ trong thẻ. Dạng thẻ chỉ dựng lưới từ `md`. */}
+              <div className={cn('divide-y divide-[var(--color-border)]', viewMode === 'CARD' ? 'md:grid md:grid-cols-2 md:gap-3 md:divide-y-0 md:p-3 xl:grid-cols-3' : 'md:hidden')}>
                 {rows.map(({ kpi, depth }) => {
                   const childKpis = childrenByParentId.get(kpi.id) ?? []
                   return (
-                    <div key={kpi.id} className={cn('rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-4', depth > 0 && 'ml-4')}>
+                    <div key={kpi.id} className={cn('p-4 md:rounded-card md:border md:border-[var(--color-border)]', depth > 0 && 'pl-8 md:ml-4 md:pl-4')}>
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
                           <button className="max-w-full truncate text-left text-sm font-medium text-[var(--color-foreground)] transition-colors hover:text-[var(--color-primary)] hover:underline" type="button" onClick={() => setViewKpi(kpi)}>{kpi.name}</button>

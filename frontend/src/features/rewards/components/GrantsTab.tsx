@@ -81,7 +81,7 @@ export default function GrantsTab() {
             string,
             string,
           ][]).map(([key, label]) => (
-            <ChoiceChip selected={status === key} variant="solid" className="py-1.5 sm:text-sm" key={key || 'all'} onClick={() => {
+            <ChoiceChip selected={status === key} className="py-1.5 sm:text-sm" key={key || 'all'} onClick={() => {
                 setStatus(key as RewardGrantStatus | '')
                 setPage(0)
               }}>
@@ -100,7 +100,7 @@ export default function GrantsTab() {
               />
             )}
             {canGrant && (
-              <Button {...tourAnchor('grants.award')} onClick={() => setAwardOpen(true)}>
+              <Button {...tourAnchor('grants.award')} variant={!isLoading && !status && !data?.content?.length ? 'outline' : 'default'} onClick={() => setAwardOpen(true)}>
                 <Gift aria-hidden="true" />
                 {t('GrantsTab.rewardPoints')}
               </Button>

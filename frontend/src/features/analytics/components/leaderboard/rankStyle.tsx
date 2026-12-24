@@ -2,6 +2,7 @@ import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react
 import { Crown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
+import { configSoftBg, configTextColor } from '@/lib/configColor'
 import { SortHeader, type SortDir } from '@/components/common/SortHeader'
 
 /**
@@ -95,7 +96,7 @@ export function NumCell({ children, className, strong }: {
   strong?: boolean
 }) {
   return (
-    <td className={cn('px-3 py-2 text-right text-sm tabular-nums',
+    <td className={cn('px-2 py-2 text-right text-sm tabular-nums',
       strong ? 'font-semibold text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)]',
       className)}
     >
@@ -112,10 +113,10 @@ export function RatingPill({ name, color }: { name?: string | null; color?: stri
     // về phía màu CHỮ của giao diện: bản sáng ra tông đậm, bản tối ra tông nhạt, cả hai đều đạt
     // AA mà vẫn giữ đúng sắc màu tổ chức chọn. 12px là sàn chữ chức năng.
     <span
-      className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold"
+      className="inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold"
       style={{
-        backgroundColor: `color-mix(in srgb, ${color ?? '#94a3b8'} 14%, var(--color-card))`,
-        color: `color-mix(in srgb, ${color ?? '#94a3b8'} 62%, var(--color-foreground))`,
+        backgroundColor: configSoftBg(color ?? '#94a3b8'),
+        color: configTextColor(color ?? '#94a3b8'),
       }}
     >
       {name}
@@ -151,7 +152,7 @@ export function RankTableShell({ head, isLoading, empty, emptyText, hint, childr
       </div>
       {/*
         Bấm được thì phải nói ra — con trỏ đổi hình thôi là chưa đủ (chuẩn `bieu-do-chuan`).
-        `px-3` cho thẳng cột với ô bảng (td cũng `px-3`); thiếu nó thì dòng này thụt ra ngoài mép
+        `px-3` cho thẳng với cột đầu của bảng (`pl-3`); thiếu nó thì dòng này thụt ra ngoài mép
         chữ của cả bảng và nhìn lệch hẳn. Nét trên tách nó khỏi hàng cuối.
       */}
       {hint && (
@@ -170,22 +171,24 @@ export function RankTableShell({ head, isLoading, empty, emptyText, hint, childr
  * chip phía trên bảng nói cùng một thứ bằng chữ; hai chỗ đọc chung một chỗ lưu (`s.o`) nên không
  * bao giờ lệch nhau.
  */
-export function SortableHead({ field, sortBy, dir, onSort, children }: {
+export function SortableHead({ field, sortBy, dir, onSort, children, className }: {
   field: string
   sortBy: string
   dir: SortDir
   onSort: (field: string, dir: SortDir) => void
   children: ReactNode
+  /** Nhãn nhiều chữ cần `min-w-*`, không thì cột hẹp bẻ nhãn thành mỗi dòng một chữ. */
+  className?: string
 }) {
   return (
-    <th className="px-3 py-2 text-right">
+    <th className={cn('px-2 py-2 text-right', className)}>
       <SortHeader
         field={field}
         active={sortBy}
         dir={dir}
         // Bấm đúng cột đang xếp = đảo chiều; bấm cột khác = xếp cột đó, giữ nguyên chiều.
         onToggle={f => onSort(f, f === sortBy ? (dir === 'desc' ? 'asc' : 'desc') : dir)}
-        className="ml-auto text-xs font-semibold tracking-wide"
+        className="ml-auto text-right text-xs font-semibold tracking-wide"
       >
         {children}
       </SortHeader>

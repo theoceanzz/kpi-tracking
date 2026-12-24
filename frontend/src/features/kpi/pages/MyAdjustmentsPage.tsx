@@ -152,7 +152,7 @@ export default function MyAdjustmentsPage() {
           { label: t('MyAdjustmentsPage.approved'), value: stats.approved, icon: CheckCircle2 },
         ]}
         actions={
-          <Button {...tourAnchor('myadj.add')} onClick={() => setPickerOpen(true)}>
+          <Button {...tourAnchor('myadj.add')} variant={!isLoading && adjustments.length === 0 ? 'outline' : 'default'} onClick={() => setPickerOpen(true)}>
             <Send aria-hidden="true" /> {t('MyAdjustmentsPage.createAdjustmentRequest')}
           </Button>
         }

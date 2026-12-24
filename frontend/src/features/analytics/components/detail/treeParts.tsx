@@ -59,8 +59,8 @@ export function ScoreBlock({ title, tiles, footer }: {
       ) : (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {filled.map(x => (
-            <div key={x.label} className="rounded-widget border border-[var(--color-border)] px-3 py-2">
-              <p className="truncate text-[11px] text-slate-400" title={x.label}>{x.label}</p>
+            <div key={x.label} className="rounded-control bg-[var(--color-muted)] px-3 py-2">
+              <p className="truncate text-caption" title={x.label}>{x.label}</p>
               {x.accent ?? (
                 <p className="text-sm font-semibold tabular-nums text-[var(--color-foreground)]">{x.value}</p>
               )}

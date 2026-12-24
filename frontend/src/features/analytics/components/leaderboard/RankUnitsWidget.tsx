@@ -41,12 +41,12 @@ export default function RankUnitsWidget({ scope, cycleId, limit, sortBy, dir, on
         hint={t('leaderboard.clickRowForUnit')}
         head={
           <>
-            <th className="w-12 px-3 py-2 text-left">{t('leaderboard.top')}</th>
-            <th className="px-3 py-2 text-left">{t('leaderboard.unit')}</th>
-            <SortableHead field="bsc" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.bscContribution')}</SortableHead>
+            <th className="w-12 py-2 pl-3 pr-2 text-left">{t('leaderboard.top')}</th>
+            <th className="px-2 py-2 text-left">{t('leaderboard.unit')}</th>
+            <SortableHead className="min-w-24" field="bsc" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.bscContribution')}</SortableHead>
             <SortableHead field="kpi" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.avgKpiPercent')}</SortableHead>
             <SortableHead field="kpiCount" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.kpiCount')}</SortableHead>
-            <SortableHead field="conduct" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.coreValues')}</SortableHead>
+            <SortableHead className="min-w-20" field="conduct" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.coreValues')}</SortableHead>
           </>
         }
       >
@@ -58,9 +58,9 @@ export default function RankUnitsWidget({ scope, cycleId, limit, sortBy, dir, on
             onClick={r.orgUnitId ? () => navigate(`/analytics/unit/${r.orgUnitId}`) : undefined}
             // KHÔNG đặt `title`: tooltip gốc của trình duyệt sẽ bật đè lên thẻ xem nhanh.
           >
-            <td className="px-3 py-2"><RankBadge rank={i + 1} /></td>
-            <td className="px-3 py-2">
-              <p className="truncate text-sm font-medium text-[var(--color-foreground)]">{r.orgUnitName ?? '—'}</p>
+            <td className="py-2 pl-3 pr-2"><RankBadge rank={i + 1} /></td>
+            <td className="min-w-[6.5rem] px-2 py-2">
+              <p className="line-clamp-2 text-sm font-medium text-[var(--color-foreground)]">{r.orgUnitName ?? '—'}</p>
             </td>
             <NumCell strong>{pct(r.bscPercent)}</NumCell>
             <NumCell>{pct(r.avgKpiPercent)}</NumCell>

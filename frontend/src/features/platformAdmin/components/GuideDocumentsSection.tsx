@@ -17,7 +17,7 @@ const GUIDE_API: RagDocumentsApi = {
 export default function GuideDocumentsSection() {
   const { t } = useTranslation('platformAdmin')
   return (
-    <div className="rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-5">
+    <div>
       <RagDocumentsPanel
         api={GUIDE_API}
         scope="platform"

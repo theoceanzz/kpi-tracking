@@ -64,7 +64,8 @@ export default function AppLayout() {
         {/* Header */}
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-[var(--color-border)] bg-[var(--color-card)] px-4 md:px-6">
           <div className="flex items-center gap-3 lg:hidden">
-            <Button variant="secondary" size="icon" onClick={() => setIsMobileMenuOpen(true)} aria-label={t('AppLayout.openMenu')}>
+            {/* `ml-[9px]`: biểu tượng thẳng cột với chữ trong thẻ (viền 1px + p-5) bên dưới. */}
+            <Button variant="ghost" size="icon" className="ml-[9px]" onClick={() => setIsMobileMenuOpen(true)} aria-label={t('AppLayout.openMenu')}>
               <Menu aria-hidden="true" />
             </Button>
             {/* Màn hẹp bỏ logo (đã có nút menu) để chừa chỗ cho nút hướng dẫn. */}
@@ -78,7 +79,8 @@ export default function AppLayout() {
               bên nên phải nằm ở đó, và khi thu gọn thì vẫn với tới được ngay trên rãnh.
               Chỗ này giờ dành cho đường dẫn phân cấp: nó cho biết đang ở đâu và có nút
               quay ra, hữu ích hơn hẳn lời chào lặp lại ở mọi trang. */}
-          <div className="flex-1 min-w-0 lg:pl-1">
+          {/* `lg:pl-2`: mũi tên quay lại thẳng cột với chữ trong thẻ (thẻ viền 1px + p-5) ngay bên dưới. */}
+          <div className="flex-1 min-w-0 lg:pl-2">
             <HeaderBreadcrumb />
           </div>
 

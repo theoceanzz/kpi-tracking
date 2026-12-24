@@ -262,7 +262,7 @@ function ObjectiveCard({ objective: o, open, onToggle, kpisByKr, directKpis, isM
 
   return (
     <section {...tourAnchor('myokr.objective')} className="overflow-hidden rounded-card border border-[var(--color-border)] bg-[var(--color-card)]">
-      <div className="flex items-start gap-3 px-4 py-3">
+      <div className="flex flex-wrap items-start gap-3 px-4 py-3 sm:flex-nowrap">
         <Button variant="ghost" size="icon-sm" className="mt-0.5 shrink-0" onClick={onToggle} aria-expanded={open} aria-label={open ? t('MyOkrPage.collapse') : t('MyOkrPage.expand')}>
           {open ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
         </Button>
@@ -278,7 +278,7 @@ function ObjectiveCard({ objective: o, open, onToggle, kpisByKr, directKpis, isM
             {[o.orgUnitNames?.join(', '), o.startDate && o.endDate ? `${o.startDate} → ${o.endDate}` : null, o.perspectiveName ? t('MyOkrPage.area', { perspectiveName: o.perspectiveName }) : null].filter(Boolean).join(' · ')}
           </p>
         </div>
-        <div className="flex w-40 shrink-0 items-center gap-2" title={t('MyOkrPage.averageProgressOfKeyResults')}>
+        <div className="flex w-full shrink-0 items-center gap-2 pl-11 sm:w-40 sm:pl-0" title={t('MyOkrPage.averageProgressOfKeyResults')}>
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--color-muted)]">
             <div className="h-full rounded-full bg-[var(--color-primary)]" style={{ width: `${progress}%` }} />
           </div>

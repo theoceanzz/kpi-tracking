@@ -43,7 +43,7 @@ export default function RedemptionsTab() {
           string,
           string,
         ][]).map(([key, label]) => (
-          <ChoiceChip selected={status === key} variant="solid" className="py-1.5 sm:text-sm" key={key || 'all'} onClick={() => {
+          <ChoiceChip selected={status === key} className="py-1.5 sm:text-sm" key={key || 'all'} onClick={() => {
               setStatus(key as RedemptionStatus | '')
               setPage(0)
             }}>

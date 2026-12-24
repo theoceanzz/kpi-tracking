@@ -49,7 +49,7 @@ export default function PersonAnalyticsPage() {
   const ratingName = (v: number | string) => ratingTicks.find(x => x.value === Number(v))?.label ?? `${v}`
 
   return (
-    <div className="mx-auto max-w-[1400px] space-y-6 px-4 pb-20 md:px-0">
+    <div className="mx-auto max-w-[1400px] space-y-6 pb-20">
       <Button variant="ghost" size="sm" className="w-fit" onClick={() => navigate(-1)}>
         <ArrowLeft size={16} /> {t('detail.back')}
       </Button>

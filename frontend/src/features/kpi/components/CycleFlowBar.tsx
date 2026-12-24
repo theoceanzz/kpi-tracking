@@ -161,7 +161,8 @@ function Tile({ n, state, label, status, statusTone, action }: {
     <li
       aria-current={state === 'current' ? 'step' : undefined}
       className={cn(
-        'flex min-h-[64px] items-center gap-3 rounded-card border px-3 py-2',
+        // Nút rộng thì xuống dòng dưới, chữ không bị ép về 0.
+        'flex min-h-[64px] flex-wrap items-center gap-x-3 gap-y-1 rounded-card border px-3 py-2',
         state === 'current' && 'border-[var(--color-primary)] bg-[var(--color-primary-soft)]',
         state === 'done' && 'border-[var(--color-success-border)] bg-[var(--color-success-bg)]',
         state === 'next' && 'border-[var(--color-border)] bg-[var(--color-card)]',
@@ -176,7 +177,7 @@ function Tile({ n, state, label, status, statusTone, action }: {
       )}>
         {state === 'done' ? <Check size={13} aria-hidden="true" /> : n}
       </span>
-      <span className="min-w-0 flex-1">
+      <span className="min-w-28 flex-1">
         <span className={cn(
           'block truncate text-sm font-semibold',
           state === 'current' ? 'text-[var(--color-primary)]' : state === 'done' ? 'text-[var(--color-success)]' : 'text-[var(--color-foreground)]',
@@ -193,7 +194,7 @@ function Tile({ n, state, label, status, statusTone, action }: {
           {status}
         </span>
       </span>
-      {action && <span className="shrink-0">{action}</span>}
+      {action && <span className="ml-auto shrink-0">{action}</span>}
     </li>
   )
 }

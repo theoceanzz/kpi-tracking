@@ -1,6 +1,5 @@
 import { useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { BarChart3 } from 'lucide-react'
 import { usePageTitle } from '@/features/organization/hooks/usePageTitle'
 import { useAuthStore } from '@/store/authStore'
 import { useOrganization } from '@/features/orgunits/hooks/useOrganization'
@@ -149,7 +148,7 @@ export default function AnalyticsPage() {
   // bộ khác ngay sau đó, và `hydrate` đã chốt bố cục theo bộ sai mất rồi.
   if (loadingOrg) {
     return (
-      <div className="max-w-[1600px] mx-auto px-4 md:px-0 pb-20 space-y-8 animate-pulse">
+      <div className="max-w-[1600px] mx-auto pb-20 space-y-8 animate-pulse">
         <div className="h-9 w-48 bg-[var(--color-muted)] rounded-lg" />
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
           {[1, 2].map(i => <div key={i} className="h-80 bg-[var(--color-muted)] rounded-2xl" />)}
@@ -159,13 +158,13 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 md:px-0 pb-20 space-y-6">
+    <div className="max-w-[1600px] mx-auto pb-20 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-[var(--color-foreground)] flex items-center gap-2">
-            <BarChart3 size={20} className="text-slate-400" /> {pageTitle}
+          <h1 className="text-page-title">
+            {pageTitle}
           </h1>
-          <p className="mt-0.5 text-sm text-slate-400">{t('AnalyticsPage.pickMoreCharts')}</p>
+          <p className="mt-0.5 text-sm text-[var(--color-muted-foreground)]">{t('AnalyticsPage.pickMoreCharts')}</p>
         </div>
         <div id="tour-analytics-customize" {...tourAnchor('analytics.toolbar')} className="flex items-center gap-3 flex-wrap">
           {/* Hai tab cũ mỗi tab một nút AI; gộp trang thì còn một nút, hỏi đúng câu hay hỏi nhất. */}

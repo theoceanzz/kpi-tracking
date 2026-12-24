@@ -591,7 +591,7 @@ export function PerformanceMatrixSection({ org }: { org: any }) {
             <Button {...tourAnchor('matrix.reset')} variant="outline" size="icon" aria-label={t('ScoringSections.resetToDefault')} onClick={handleResetToDefault} title={t('ScoringSections.resetToDefault')}>
               <RotateCcw aria-hidden="true" />
             </Button>
-            <Button {...tourAnchor('matrix.edit')} variant="outline" onClick={() => setIsEditing(true)}>
+            <Button {...tourAnchor('matrix.edit')} onClick={() => setIsEditing(true)}>
               <Edit3 aria-hidden="true" /> {t('ScoringSections.edit')}
             </Button>
           </div>

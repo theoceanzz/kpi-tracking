@@ -30,7 +30,9 @@ function MetricGrid({ children }: { children: React.ReactNode; cols: 4 | 5 }) {
   return (
     // `@container`: thẻ co đệm/chữ theo bề rộng CỦA Ô (khi bảng cấu hình mở, lưới hẹp lại còn
     // ~1000px mà viewport không đổi — breakpoint theo viewport không biết điều đó).
-    <div className="@container grid grid-flow-col auto-cols-[minmax(172px,1fr)] gap-3 sm:gap-4 overflow-x-auto custom-scrollbar pb-1">
+    // `-mx-2 px-2`: thẻ đầu vẫn thẳng mép tiêu đề, nhưng khung cuộn rộng hơn mỗi bên 8px nên góc bo
+    // của thẻ không bị mép khung cắt cụt khi hàng dài hơn ô.
+    <div className="@container -mx-2 grid grid-flow-col auto-cols-[minmax(172px,1fr)] gap-3 sm:gap-4 overflow-x-auto custom-scrollbar px-2 pb-1">
       {children}
     </div>
   )

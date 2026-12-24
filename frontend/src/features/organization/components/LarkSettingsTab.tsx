@@ -88,7 +88,7 @@ function StepCard({
         <div className="min-w-0 flex-1">
           <h3 className="text-section-title">{title}</h3>
           {description && (
-            <p className="mt-1 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
+            <p className="mt-1 max-w-[62ch] text-xs leading-relaxed text-[var(--color-muted-foreground)]">
               {description}
             </p>
           )}
@@ -335,7 +335,7 @@ export default function LarkSettingsTab() {
           >
             <div className="mb-3 flex items-start gap-2 rounded-card bg-[var(--color-warning-bg)] p-3">
               <AlertCircle size={15} className="mt-0.5 shrink-0 text-[var(--color-warning)]" />
-              <p className="text-xs leading-relaxed text-[var(--color-warning)]">
+              <p className="max-w-[62ch] text-xs leading-relaxed text-[var(--color-warning)]">
                 {t('LarkSettingsTab.theAppMustBeCreated')} <span className="font-semibold">{t('LarkSettingsTab.insideThisCompanysOwnLarkOrganization')}</span>{t('LarkSettingsTab.ifYouUseAnAppFrom')}
               </p>
             </div>
@@ -372,7 +372,7 @@ export default function LarkSettingsTab() {
                   <p className="text-xs font-medium text-[var(--color-foreground)]">
                     {t('LarkSettingsTab.availability')}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
+                  <p className="mt-1 max-w-[62ch] text-xs leading-relaxed text-[var(--color-muted-foreground)]">
                     {t('LarkSettingsTab.openTheSection')} <span className="font-semibold">Availability</span> {t('LarkSettingsTab.andChoose')}{' '}
                     <span className="font-semibold">{t('LarkSettingsTab.allEmployees')}</span> {t('LarkSettingsTab.orTheDepartmentsThatNeedKeygo')} <span className="font-mono">"You don't have the access"</span>.
                   </p>
@@ -385,7 +385,7 @@ export default function LarkSettingsTab() {
                   <p className="text-xs font-medium text-[var(--color-foreground)]">
                     {t('LarkSettingsTab.publishAVersion')}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
+                  <p className="mt-1 max-w-[62ch] text-xs leading-relaxed text-[var(--color-muted-foreground)]">
                     {t('LarkSettingsTab.goTo')} <span className="font-semibold">Version Management &amp; Release</span>{t('LarkSettingsTab.createAVersionRequestPublishingAnd')} <span className="font-semibold">{t('LarkSettingsTab.doNotTakeEffect')}</span> {t('LarkSettingsTab.untilTheVersionIsApprovedJust')}
                   </p>
                 </div>

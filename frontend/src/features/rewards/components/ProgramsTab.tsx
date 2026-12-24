@@ -57,7 +57,7 @@ export default function ProgramsTab() {
     <div id="tour-programs-root">
       <div {...tourAnchor('programs.note')} id="tour-programs-note" className="mb-4 flex items-start gap-2.5 rounded-card border border-[var(--color-border)] bg-[var(--color-muted)]/40 px-4 py-3 text-sm">
         <Info size={16} className="mt-0.5 flex-shrink-0 text-[var(--color-muted-foreground)]" />
-        <p className="text-[var(--color-muted-foreground)]">
+        <p className="max-w-[62ch] text-[var(--color-muted-foreground)]">
           {t('ProgramsTab.programs')} <b>{t('ProgramsTab.doesNotRunByItself')}</b>{t('ProgramsTab.modeClick')} <b>{t('ProgramsTab.run')}</b> {t('ProgramsTab.toChooseAPeriodCycleEdit')}
           <b> {t('ProgramsTab.default')}</b>{t('ProgramsTab.pointsFromProgramsComeFromThe')}
         </p>
@@ -68,7 +68,7 @@ export default function ProgramsTab() {
           {(data ?? []).length > 0 && t('ProgramsTab.programs2', { count: (data ?? []).length })}
         </span>
         <WorkspaceHeaderActions>
-          <Button {...tourAnchor('programs.add')} onClick={() => {
+          <Button {...tourAnchor('programs.add')} variant={!isLoading && !data?.length ? 'outline' : 'default'} onClick={() => {
               setEditing(null)
               setFormOpen(true)
             }}>

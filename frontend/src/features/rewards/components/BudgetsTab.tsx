@@ -72,7 +72,7 @@ export default function BudgetsTab() {
             })()}
         </span>
         <WorkspaceHeaderActions>
-          <Button {...tourAnchor('budgets.add')} onClick={() => {
+          <Button {...tourAnchor('budgets.add')} variant={!isLoading && !data?.length ? 'outline' : 'default'} onClick={() => {
               setEditing(null)
               setFormOpen(true)
             }}>

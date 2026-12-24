@@ -145,7 +145,7 @@ export default function CodeRuleSection({ organizationId }: { organizationId: st
               {draft.autoGenerate && (
                 <div className="pl-0 sm:pl-14 space-y-3">
                   <div className="space-y-1.5">
-                    <label className="text-label ml-1">
+                    <label className="text-label">
                       {t('CodeRuleSection.codePattern')}
                     </label>
                     <div className="flex flex-wrap items-center gap-3">

@@ -183,7 +183,7 @@ export default function VerifyEmailPage() {
               value={value}
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
-              className="w-12 h-14 sm:w-14 sm:h-16 text-center text-xl font-semibold border-2 rounded-card border-[var(--color-border)] bg-[var(--color-background)] focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10 outline-none transition-all shadow-sm"
+              className="no-edit-hint w-12 h-14 sm:w-14 sm:h-16 text-center text-xl font-semibold border-2 rounded-card border-[var(--color-border)] bg-[var(--color-background)] focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10 outline-none transition-all shadow-sm"
               autoComplete="one-time-code"
             />
           ))}

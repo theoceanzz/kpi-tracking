@@ -57,7 +57,7 @@ export default function DatasourcesPage() {
         title={t('DatasourcesPage.dataSources')}
         description={t('DatasourcesPage.manuallyEnteredTablesLikeExcelUsed')}
         stats={[{ label: t('DatasourcesPage.dataSources'), value: data?.totalElements ?? 0, icon: Database }]}
-        actions={<Button onClick={() => setShowCreate(true)}><Plus aria-hidden="true" /> {t('DatasourcesPage.createDataSource')}</Button>}
+        actions={<Button variant={!isLoading && !search && filtered.length === 0 ? 'outline' : 'default'} onClick={() => setShowCreate(true)}><Plus aria-hidden="true" /> {t('DatasourcesPage.createDataSource')}</Button>}
       />
 
       <FilterBar search={{ value: search, onChange: setSearch, placeholder: t('DatasourcesPage.searchDataSources') }} />

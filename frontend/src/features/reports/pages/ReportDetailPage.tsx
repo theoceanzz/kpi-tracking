@@ -631,6 +631,7 @@ export default function ReportDetailPage() {
                   }}
                   draggableHandle=".drag-handle"
                   margin={[16, 16]}
+                  containerPadding={[0, 0]}
                 >
                   {report.widgets.map(widget => (
                     <div key={widget.id} className={`group relative overflow-visible rounded-widget border bg-[var(--color-card)] transition-colors ${activeWidgetId === widget.id ? 'border-[var(--color-primary)] ring-2 ring-[var(--color-ring)]' : 'border-[var(--color-border)]'}`}>

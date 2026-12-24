@@ -44,7 +44,7 @@ export default function MyProcessesPage() {
   const switchTo = (next: boolean) => { setActive(next); setPage(0) }
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-4">
+    <div className="mx-auto max-w-[1600px] space-y-4">
       <WorkspaceHeader
         title={t('mine.title')}
         description={t('mine.description')}
@@ -71,7 +71,7 @@ export default function MyProcessesPage() {
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">{t(`objects.${OBJECT_OF_SUBJECT[item.subjectType]}`)}</Badge>
-                    <h3 className="truncate text-sm font-semibold text-[var(--color-foreground)]">{item.subjectName}</h3>
+                    <h2 className="truncate text-sm font-semibold text-[var(--color-foreground)]">{item.subjectName}</h2>
                     <Badge variant={STATUS_VARIANT[item.status]}>{t(`mine.status.${item.status}`)}</Badge>
                   </div>
                   <p className="text-caption">

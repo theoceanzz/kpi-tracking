@@ -347,9 +347,9 @@ export default function UnitClassificationConfigSection({ org }: { org: Organiza
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-[260px_minmax(0,1fr)]">
+      <div className="grid xl:grid-cols-[260px_minmax(0,1fr)]">
         {/* ── Cột trái: danh sách hồ sơ ─────────────────────────────── */}
-        <div className="border-b border-[var(--color-border)] bg-[var(--color-muted)]/40 p-3 lg:border-b-0 lg:border-r">
+        <div className="border-b border-[var(--color-border)] bg-[var(--color-muted)]/40 p-3 xl:border-b-0 xl:border-r">
           <p className="px-2 pb-2 text-eyebrow">{t('UnitClassificationConfigSection.profiles')}{profiles.length})</p>
           <ul {...tourAnchor('unitclass.profiles')} id="tour-unitclass-profiles" className="space-y-1">
             {profiles.map(p => {
