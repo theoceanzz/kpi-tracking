@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogFooter } from '@/components/ui/dialog'
 import LoadingSkeleton from '@/components/common/LoadingSkeleton'
 import { useTranslation } from 'react-i18next'
+import { configTextColor } from '@/lib/configColor'
 
 /**
  * Bước 3 của luồng đánh giá kỳ: ĐỀ XUẤT HIỆU CHỈNH theo khung bell curve — hộp thoại mở từ
@@ -259,7 +260,7 @@ function LevelChip({ label, color }: { label: string; color: string }) {
   return (
     <span
       className="inline-flex items-center gap-1 rounded-control border px-2 py-0.5"
-      style={{ color, backgroundColor: `${color}14`, borderColor: `${color}33` }}
+      style={{ color: configTextColor(color), backgroundColor: `${color}14`, borderColor: `${color}33` }}
     >
       {label}
     </span>

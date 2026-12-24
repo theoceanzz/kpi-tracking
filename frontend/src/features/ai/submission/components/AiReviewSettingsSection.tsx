@@ -158,7 +158,7 @@ export default function AiReviewSettingsSection() {
             </div>
           </div>
         ) : levels.length > 0 && (
-          <ol className="divide-y divide-[var(--color-border)] overflow-hidden rounded-card border border-[var(--color-border)]">
+          <ol className="divide-y divide-[var(--color-border)] overflow-hidden rounded-card">
             {levels.map(l => (
               <li key={l.name} className="flex items-center gap-3 px-4 py-2.5">
                 <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: l.color || '#cbd5e1' }} aria-hidden="true" />

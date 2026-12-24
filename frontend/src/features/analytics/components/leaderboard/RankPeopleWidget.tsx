@@ -38,7 +38,7 @@ export default function RankPeopleWidget({ scope, cycleId, limit, sortBy, dir, o
     <div className="flex-1 min-h-0 flex flex-col gap-2">
       {meta}
       {data?.anonymized && (
-        <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
+        <p className="text-xs font-medium text-amber-700 dark:text-amber-400">
           {t('leaderboard.anonymizedNotice')}
         </p>
       )}

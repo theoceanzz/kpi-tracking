@@ -64,8 +64,6 @@ export function LeadForm() {
   return (
     <section id="contact" className="lp-section-alt relative scroll-mt-24 overflow-hidden border-t border-slate-200 px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="lp-aurora left-[-5%] top-[10%] h-[420px] w-[700px] bg-blue-200 opacity-60" />
-        <div className="lp-aurora right-[-5%] bottom-[0%] h-[360px] w-[560px] bg-sky-200 opacity-60" style={{ animationDelay: '-9s' }} />
       </div>
 
       <div className="mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
@@ -88,19 +86,19 @@ export function LeadForm() {
               [tr('LeadForm.noCommitmentNoCardNeeded'), tr('LeadForm.weOnlyContactYouAboutWhat')],
             ].map(([t, d], i) => (
               <Reveal key={t} as="li" delay={300 + i * 90} from="left" className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                   <CheckCircle2 className="h-4 w-4" />
                 </span>
                 <span>
                   <span className="block font-bold text-slate-900">{t}</span>
-                  <span className="block text-sm text-slate-500">{d}</span>
+                  <span className="block text-sm text-slate-600">{d}</span>
                 </span>
               </Reveal>
             ))}
           </ul>
           <Reveal delay={600} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-slate-700">
             <a href="tel:0904871813" className="inline-flex items-center gap-2 hover:text-blue-700">
-              <Phone className="h-4 w-4 text-emerald-600" /> Hotline 090 4871813
+              <Phone className="h-4 w-4 text-emerald-700" /> Hotline 090 4871813
             </a>
             <a href="https://zalo.me/0904871813" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-blue-700">
               <Mail className="h-4 w-4 text-blue-600" /> Chat Zalo
@@ -111,14 +109,13 @@ export function LeadForm() {
         {/* Cột phải: form */}
         <Reveal from="right" delay={150}>
           <div className="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_30px_80px_-24px_rgba(30,64,175,0.25)] sm:p-8">
-            <div className="lp-border-glow" aria-hidden />
             {sent ? (
               <SentPanel />
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
                 <div>
                   <h3 className="text-xl font-black text-slate-900">{tr('LeadForm.requestAConsultationTrial')}</h3>
-                  <p className="mt-1 text-sm text-slate-500">{tr('LeadForm.aTrialAccountIsSentTo')}</p>
+                  <p className="mt-1 text-sm text-slate-600">{tr('LeadForm.aTrialAccountIsSentTo')}</p>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -169,15 +166,15 @@ export function LeadForm() {
                   type="submit"
                   disabled={isSubmitting}
                   className={cn(
-                    'lp-sheen relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl py-3.5 text-base font-bold text-white',
-                    'bg-gradient-to-r from-blue-600 via-sky-500 to-blue-600 bg-[length:200%_auto] shadow-lg shadow-blue-500/30 transition-all hover:bg-right hover:shadow-blue-500/50 active:scale-[0.99] disabled:opacity-70',
+                    'relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl py-3.5 text-base font-bold text-white',
+                    'bg-blue-700 transition-colors hover:bg-blue-800 active:scale-[0.99] disabled:opacity-70',
                   )}
                 >
                   {isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
                   {isSubmitting ? tr('LeadForm.sending') : tr('LeadForm.getATrialAccount')}
                 </button>
-                <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate-600">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
                   {tr('LeadForm.yourInformationIsOnlyUsedTo')}
                 </p>
               </form>
@@ -196,7 +193,7 @@ function Field({ label, required, error, children }: { label: string; required?:
         {label} {required && <span className="text-rose-500">*</span>}
       </span>
       {children}
-      {error && <span className="mt-1 block text-xs font-medium text-rose-600">{error}</span>}
+      {error && <span className="mt-1 block text-xs font-medium text-rose-700">{error}</span>}
     </label>
   )
 }
@@ -205,14 +202,14 @@ function SentPanel() {
   const { t } = useTranslation('landing')
   return (
     <div className="lp-pop flex flex-col items-center py-8 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
         <CheckCircle2 className="h-8 w-8" />
       </div>
       <h3 className="mt-5 text-2xl font-black text-slate-900">{t('LeadForm.registrationReceived')}</h3>
       <p className="mt-2 max-w-sm text-slate-600">
         {t('LeadForm.aTrialAccountHasBeenSent')}
       </p>
-      <a href="tel:0904871813" className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 font-bold text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-600">
+      <a href="tel:0904871813" className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 font-bold text-white hover:bg-emerald-800">
         <Phone className="h-4 w-4" /> 090 4871813
       </a>
     </div>

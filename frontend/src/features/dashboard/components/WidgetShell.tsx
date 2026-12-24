@@ -78,10 +78,10 @@ export function WidgetShell({
       )}
     >
       <div className="mb-3 flex shrink-0 items-center justify-between gap-3">
-        <h3 className="flex min-w-0 items-center gap-2 text-section-title">
+        <h2 className="flex min-w-0 items-center gap-2 text-section-title">
           {icon && <span className="shrink-0 text-[var(--color-muted-foreground)]" aria-hidden="true">{icon}</span>}
           <span className="truncate">{title}</span>
-        </h3>
+        </h2>
         {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
       </div>
       <div className="flex min-h-0 flex-1 flex-col">{body}</div>

@@ -35,9 +35,9 @@ function WelcomeTooltip({
         {/* Content */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain space-y-3">
           {step.title && (
-            <h3 className="text-section-title text-[var(--color-foreground)] tracking-tight leading-tight">
+            <h2 className="text-section-title text-[var(--color-foreground)] tracking-tight leading-tight">
               {step.title}
-            </h3>
+            </h2>
           )}
           <div className="text-[15px] text-[var(--color-muted-foreground)] font-medium leading-relaxed">
             {step.content}
@@ -48,7 +48,7 @@ function WelcomeTooltip({
         <div className="flex items-center justify-end pt-4 shrink-0 border-t border-[var(--color-border)]">
           <button
             {...primaryProps}
-            className="flex items-center gap-3 px-8 py-3 rounded-card bg-[var(--color-primary)] text-[var(--color-primary-foreground)] text-xs font-semibold uppercase tracking-wider shadow-lg hover:bg-[var(--color-primary-hover)] transition-all group"
+            className="flex items-center gap-3 px-8 py-3 rounded-card bg-[var(--color-primary)] text-[var(--color-primary-foreground)] text-xs font-semibold tracking-wide shadow-lg hover:bg-[var(--color-primary-hover)] transition-all group"
           >
             <span>{t('OnboardingTour.startExploring')}</span>
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -74,7 +74,7 @@ export default function OnboardingTour() {
       title: t('OnboardingTour.welcome', { fullName: user?.fullName }),
       content: (
         <div className="space-y-4">
-          <div className="w-16 h-16 bg-[var(--color-primary-soft)] rounded-card flex items-center justify-center text-3xl mb-2 animate-bounce">👋</div>
+          <div className="w-16 h-16 bg-[var(--color-primary-soft)] rounded-card flex items-center justify-center text-3xl mb-2">👋</div>
           <p>{t('OnboardingTour.welcomeTo')} <strong>{t('OnboardingTour.theKpiManagementSystem')}</strong>.</p>
           <p className="text-sm">{t('OnboardingTour.eachPageHasItsOwnGuide')} <strong>💡</strong> {t('OnboardingTour.onTheTitleBar')}</p>
         </div>

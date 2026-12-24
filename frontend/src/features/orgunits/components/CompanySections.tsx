@@ -462,7 +462,7 @@ function Field({
       {editing ? (
         <div className="space-y-1">{children}</div>
       ) : (
-        <div className="flex h-9 items-center truncate rounded-control border border-[var(--color-border)] bg-[var(--color-muted)] px-3 text-sm text-[var(--color-foreground)]">
+        <div className="flex h-9 items-center truncate rounded-control bg-[var(--color-muted)] px-3 text-sm text-[var(--color-foreground)]">
           {value || <span className="text-[var(--color-subtle-foreground)]">{t('CompanySections.notUpdated')}</span>}
         </div>
       )}
@@ -633,7 +633,7 @@ export function CompanyHierarchySection() {
         ) : (
           // Danh sách cấp bậc là một cái thang: mỗi bậc chỉ có tên đơn vị và chức danh.
           // Ràng bề ngang lại thay vì để tràn 1500px — đọc thành một thang liền mạch.
-          <ol {...tourAnchor('ranks.list')} className="divide-y divide-[var(--color-border)] overflow-hidden rounded-card border border-[var(--color-border)]">
+          <ol {...tourAnchor('ranks.list')} className="divide-y divide-[var(--color-border)] overflow-hidden rounded-card">
             {levels.map((level, idx) => {
               const isLast = idx === levels.length - 1
               return (

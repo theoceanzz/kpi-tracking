@@ -18,10 +18,12 @@
 :root {
   /* ── Màu chủ đạo ─────────────────────────────────────────────────────────
      Do người dùng chọn (themeStore.applyTheme). Ba giá trị bên dưới là mặc định
-     và bị JS ghi đè ngay khi app khởi động; tông đặt ở đây là indigo-600 chứ không
-     phải indigo-500 như trước — chữ trắng trên #6366f1 chỉ đạt 4.47:1, dưới AA. */
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
+     và bị JS ghi đè ngay khi app khởi động (themeStore.DEFAULT_COLOR = #3b82f6 "Blue").
+     Màu chủ đạo đổi từ indigo sang blue ngày 2026-11-16: tím/indigo là dấu hiệu giao diện
+     máy sinh (Impeccable `ai-color-palette`). Dùng blue-600 chứ không blue-500 — chữ trắng
+     trên #3b82f6 chỉ đạt 3.68:1, dưới AA; #2563eb đạt 5.17:1. */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
   --color-primary-foreground: #ffffff;
   /* Nền nhạt cho mục đang chọn / hàng đang active. Suy từ primary bằng color-mix nên
      đổi màu chủ đạo là tự đổi theo, không cần JS. */
@@ -34,8 +36,11 @@
   --color-card: #ffffff;
   --color-card-foreground: #0f172a;
   --color-muted: #f1f5f9;
-  --color-muted-foreground: #64748b;
-  --color-subtle-foreground: #94a3b8;
+  /* Thang chữ phụ đã đẩy đậm để đạt WCAG AA (4.5:1) — Impeccable bắt bản cũ trượt:
+     subtle #94a3b8 trên nền trắng chỉ 2.56:1 (placeholder mọi ô nhập), và muted #64748b
+     trên nền muted #f1f5f9 chỉ 4.34:1. Giữ nguyên ba bậc, chỉ dịch đậm hơn. */
+  --color-muted-foreground: #55616f;
+  --color-subtle-foreground: #5b6776; /* 4.3:1 trên nền muted là trượt AA — đẩy đậm một bậc */
   --color-border: #e2e8f0;
   --color-border-strong: #cbd5e1;
   --color-input: #e2e8f0;
@@ -99,8 +104,13 @@
 }
 
 .dark {
-  --color-primary: #818cf8;
-  --color-primary-hover: #a5b4fc;
+  /* Trả slate-400/500 về giá trị gốc: trên nền đậm chúng đã đủ tương phản, đẩy đậm thêm
+     như bản sáng thì chữ phụ chìm hẳn. */
+  --color-slate-400: #90a1b9;
+  --color-slate-500: #62748e;
+
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
   --color-primary-foreground: #0f172a;
   --color-primary-soft: color-mix(in srgb, var(--color-primary) 16%, var(--color-card));
   --color-primary-deep: color-mix(in srgb, var(--color-primary) 30%, var(--color-card));
@@ -110,8 +120,9 @@
   --color-card: #1e293b;
   --color-card-foreground: #f8fafc;
   --color-muted: #1e293b;
-  --color-muted-foreground: #94a3b8;
-  --color-subtle-foreground: #64748b;
+  /* Cùng lý do, chiều ngược lại: subtle #64748b trên card #1e293b chỉ 3.07:1. */
+  --color-muted-foreground: #cbd5e1;
+  --color-subtle-foreground: #94a3b8;
   --color-border: #334155;
   --color-border-strong: #475569;
   --color-input: #334155;
@@ -175,6 +186,11 @@
    kéo tất cả về hệ thống. Tailwind v4 sinh utility từ chính các biến này nên
    `bg-indigo-600` giờ = màu chủ đạo, `rounded-2xl` = 12px, `shadow-2xl` = mức 3. */
 @theme {
+  /* Bỏ hẳn `animate-bounce` khỏi bộ utility: hiệu ứng nảy (bounce/elastic) trông cũ và giả —
+     Impeccable bắt luật `bounce-easing` ngay cả khi chỉ có biến trong stylesheet. Chấm chờ và
+     biểu tượng trước đây nảy giờ dùng `animate-pulse`. */
+  --animate-bounce: initial;
+
   /* Bo góc: xs/sm giữ nhỏ; md/lg → control, xl/2xl → card, 3xl/4xl → widget. */
   --radius-xs: 3px;
   --radius-sm: 4px;
@@ -199,12 +215,19 @@
   --shadow-xl: var(--shadow-3);
   --shadow-2xl: var(--shadow-3);
 
-  /* Inter chỉ nạp tới 700; font-black/extrabold trước giờ vốn được trình duyệt
+  /* Be Vietnam Pro chỉ nạp tới 700; font-black/extrabold trước giờ vốn được trình duyệt
      giả lập — chốt hẳn 700 để thang đậm chỉ còn 400/500/600/700. */
   --font-weight-extrabold: 700;
   --font-weight-black: 700;
   /* Nhãn chữ hoa giãn 0.1em đọc rất "gào"; 0.06em đủ tách chữ mà vẫn êm. */
   --tracking-widest: 0.06em;
+
+  /* Hai bậc xám nhạt của Tailwind bị dùng rất nhiều làm CHỮ phụ (nhãn bảng, chú thích,
+     badge) và trượt WCAG AA trên nền sáng: slate-400 #90a1b9 chỉ 2.5:1 trên trắng,
+     slate-500 #62748e chỉ 4.3:1 trên nền muted #f1f5f9. Đẩy đậm ở bản SÁNG; bản tối trả
+     lại giá trị gốc (ở đó chúng nằm trên nền đậm nên vốn đã đạt). */
+  --color-slate-400: #5b6776;
+  --color-slate-500: #4a5565;
 
   /* indigo-* → màu chủ đạo. Bậc 50–100 là nền nhạt, 200–400 là các mức pha, 500–600
      là chính màu, 700 là hover, 800+ là tông sâu. Bản tối ghi đè riêng bên dưới. */
@@ -300,9 +323,12 @@
 }
 
 /* ── Thang chữ ───────────────────────────────────────────────────────────────
-   Inter giữ lại có chủ đích: đủ dấu tiếng Việt ở mọi độ đậm, có số tabular, và là font
-   đang chạy nên không có rủi ro vỡ layout. Phân cấp đến từ CỠ + ĐẬM + MÀU, không từ
-   việc đổi font. Dùng các utility này thay cho tổ hợp `text-[10px] font-black uppercase`. */
+   Chữ chạy bằng Be Vietnam Pro (đổi khỏi Inter 2026-11-16 theo luật `overused-font` của
+   Impeccable): font Việt, đủ dấu ở mọi độ đậm. KHÔNG có bảng số tabular nên mọi cột số —
+   bảng KPI, điểm, tiền — phải tự giữ `font-variant-numeric: tabular-nums` qua lớp
+   `.tabular-nums`; nơi nào số nhảy cột thì đặt lại chữ số bằng `ui-monospace`.
+   Phân cấp đến từ CỠ + ĐẬM + MÀU, không từ việc đổi font. Dùng các utility này thay cho tổ
+   hợp `text-[10px] font-black uppercase`. */
 /* Hai utility tiêu đề KHÔNG đặt màu: tiêu đề kế thừa màu chữ của khối chứa nó, nên vẫn
    đúng khi nằm trên nền màu (panel đăng nhập, banner). Màu chữ chính đã là mặc định của body. */
 @utility text-page-title {
@@ -312,8 +338,10 @@
   letter-spacing: -0.01em;
 }
 @utility text-section-title {
-  font-size: 16px;
-  line-height: 24px;
+  /* 18px chứ không 16px: chữ thân 14px thì 16px chỉ hơn 1.14 lần — Impeccable gọi đó là thang
+     chữ phẳng (`flat-type-hierarchy`), tiêu đề không tách khỏi nội dung. 18/14 = 1.29. */
+  font-size: 18px;
+  line-height: 26px;
   font-weight: 600;
 }
 @utility text-label {
@@ -328,13 +356,15 @@
   font-weight: 400;
   color: var(--color-muted-foreground);
 }
-/* Nhãn nhỏ chữ hoa (đầu cột bảng, nhãn thẻ số liệu). 11px là sàn đọc được. */
+/* Nhãn nhỏ (đầu cột bảng, nhãn thẻ số liệu). */
 @utility text-eyebrow {
-  font-size: 11px;
+  /* Bỏ text-transform: uppercase (2026-11-18). Chữ hoa toàn bộ mất hình dạng từ nên đọc chậm;
+     Impeccable bắt mọi đoạn chữ hoa dài hơn ~30 ký tự. Phân cấp giờ do CỠ + ĐẬM + MÀU.
+     12px chứ không 11px: chữ thường dưới 12px là khó đọc (`tiny-text`), chỉ chữ hoa mới được miễn. */
+  font-size: 12px;
   line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--color-muted-foreground);
 }
 /* Số liệu lớn trên thẻ/KPI. Tabular để số không nhảy ngang khi dữ liệu đổi. */
@@ -347,14 +377,43 @@
   color: var(--color-foreground);
 }
 
+/* CHỮ SỐ lấy riêng từ Inter, chữ cái vẫn là Be Vietnam Pro.
+   Lý do: Be Vietnam Pro KHÔNG có bảng số tabular (đo thật: "1111" rộng 61.6px còn "0000" rộng
+   108.2px, `font-variant-numeric: tabular-nums` không đổi được gì) nên mọi cột số — điểm KPI,
+   trọng số, tiền, ngày — sẽ nhảy qua nhảy lại giữa các dòng. Khai báo này chỉ nhận chữ số và
+   mấy dấu đi kèm số qua `unicode-range`; tệp hỏng thì chữ số rơi về Be Vietnam Pro (xấu hơn
+   chứ không vỡ). Đây cũng là lý do Inter vẫn còn trong dự án sau khi đổi font 2026-11-16. */
+@font-face {
+  font-family: 'KeyGo Numerals';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local('Inter'),
+    url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+  unicode-range: U+0025, U+002B, U+002C-002E, U+0030-0039;
+}
+
 body {
-  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'KeyGo Numerals', 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 14px;
   line-height: 20px;
   background-color: var(--color-background);
   color: var(--color-foreground);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Chống chữ mồ côi (một từ rơi trơ trọi xuống dòng cuối) trên mọi màn — Impeccable bắt luật
+   `straggler` ở các trang đăng nhập/đăng ký. Trình duyệt tự cân lại điểm ngắt dòng. */
+h1, h2, h3, h4, p, li {
+  text-wrap: pretty;
+}
+
+/* Màu chữ gợi ý trong ô nhập. Không đặt thì Chrome tự tô xám nhạt (~#808692 = 3.3:1 trên nền
+   muted) — các ô `<input>` thô chưa chuyển sang component Input đều dính. */
+::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 1;
 }
 
 /* Màu viền mặc định. PHẢI nằm trong @layer base: Tailwind v4 đặt mọi class vào @layer, còn CSS ngoài
@@ -487,10 +546,10 @@ input[type=number] {
    để giữ padding riêng và không đè lên nhau. Ô tìm kiếm (type=search hoặc placeholder
    "Tìm…") không phải ô "sửa" nên cũng không vẽ. */
 :root {
-  --edit-hint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E");
+  --edit-hint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E");
 }
 .dark {
-  --edit-hint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E");
+  --edit-hint-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E");
 }
 input:where(:not([type]), [type="text"], [type="email"], [type="tel"], [type="url"], [type="number"], [type="password"]):not(:disabled, [readonly], :focus, .no-edit-hint, [placeholder^="Tìm"]),
 textarea:not(:disabled, [readonly], :focus, .no-edit-hint) {
@@ -509,10 +568,12 @@ textarea:not(:disabled, [readonly], :focus, .no-edit-hint) {
 /* react-grid-layout required styles */
 .react-grid-layout {
   position: relative;
-  transition: height 200ms ease;
+  /* KHÔNG transition chiều cao: hoạt hoá thuộc tính bố cục bắt trình duyệt tính lại layout mỗi
+     khung hình (Impeccable `layout-property-animation`). Lưới vẫn đổi cao tức thì, ô bên trong
+     đã chạy mượt bằng transform. */
 }
 .react-grid-item {
-  transition: all 200ms ease;
+  transition: transform 200ms ease;
   /* Lưới định vị ô bằng `transform` (useCSSTransforms mặc định bật), nên chỉ liệt kê left/top là
      transition không bao giờ chạy — ô nhảy cóc sang vị trí mới. */
   transition-property: left, top, transform;
@@ -764,4 +825,11 @@ body[data-tour-active] .react-grid-item:first-child [data-tour-reveal] {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+}
+
+/* Chữ ký "React Flow" ở góc sơ đồ tổ chức: thư viện đặt 10px màu #999 (2.7:1). Giữ attribution
+   nhưng cho đủ cỡ và đủ tương phản theo luật `undersized-ui-text` + `low-contrast`. */
+.react-flow__attribution a {
+  font-size: 11px;
+  color: var(--color-muted-foreground);
 }

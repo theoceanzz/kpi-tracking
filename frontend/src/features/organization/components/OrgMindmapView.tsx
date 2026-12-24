@@ -64,7 +64,7 @@ function CustomNode({ data }: NodeProps<AppNode>) {
 
   return (
     <div 
-      className="px-4 py-3 shadow-md rounded-control bg-[var(--color-card)] border border-[var(--color-border)] w-[220px] relative group hover:border-[var(--color-info-border)] hover:shadow-lg transition-all cursor-pointer z-0 hover:z-[1000]"
+      className="px-4 py-3 shadow-md rounded-control bg-[var(--color-card)] ring-1 ring-[var(--color-border)] w-[220px] relative group hover:ring-[var(--color-info-border)] hover:shadow-lg transition-all cursor-pointer z-0 hover:z-[1000]"
       onClick={() => {
         if (isMenuOpen) {
           setIsMenuOpen(false);
@@ -84,7 +84,7 @@ function CustomNode({ data }: NodeProps<AppNode>) {
           </div>
           <div className="text-sm font-medium text-[var(--color-foreground)] truncate">{data.name}</div>
           {data.code && (
-            <div className="text-xs font-mono text-[var(--color-subtle-foreground)] mt-0.5 truncate bg-[var(--color-muted)] px-1.5 py-0.5 rounded border border-[var(--color-border)] w-fit">
+            <div className="text-xs font-mono text-[var(--color-subtle-foreground)] mt-0.5 truncate bg-[var(--color-muted)] px-1.5 py-0.5 rounded w-fit">
               {data.code}
             </div>
           )}
@@ -203,7 +203,7 @@ export function OrgMindmapView({ data, maxDepth, onAddChild, onEdit, onDelete }:
     // Chiều cao theo viewport chứ KHÔNG dùng h-full: canvas này giờ nằm trong trang
     // "Thiết lập công ty", mà height:100% chỉ giải được khi MỌI tổ tiên đều có chiều cao
     // xác định — chuỗi đó đứt ở khung trang gộp nên ReactFlow tính ra 0 và không vẽ gì.
-    <div className="w-full h-[calc(100vh-320px)] min-h-[420px] border rounded-card bg-[var(--color-muted)] overflow-hidden relative group/mindmap">
+    <div className="w-full h-[calc(100vh-320px)] min-h-[420px] bg-[var(--color-muted)] overflow-hidden relative group/mindmap">
       <style>{`
         .react-flow__pane {
           cursor: crosshair !important;

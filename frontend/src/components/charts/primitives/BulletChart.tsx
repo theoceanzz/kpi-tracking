@@ -129,7 +129,7 @@ function BulletTooltip({ active, payload }: { active?: boolean; payload?: { payl
         <Row label={t('BulletChart.actual')} value={`${r1(d.actual)}${u}`} />
         <Row label={t('BulletChart.target')} value={`${r1(d.target)}${u}`} />
         {d.minimum != null && <Row label={t('BulletChart.minimumThreshold')} value={`${r1(d.minimum)}${u}`} />}
-        {d.isReverse && <p className="text-xs text-amber-600 font-semibold pt-1">{t('BulletChart.inverseKpiLowerIsBetter')}</p>}
+        {d.isReverse && <p className="text-xs text-amber-700 font-semibold pt-1">{t('BulletChart.inverseKpiLowerIsBetter')}</p>}
       </div>
     </div>
   )

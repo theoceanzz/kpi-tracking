@@ -1,5 +1,5 @@
 import { type CSSProperties } from 'react'
-import { ChevronDown, Sparkles } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { GhostButton, PrimaryButton, Screenshot } from './primitives'
 import { useTranslation } from 'react-i18next'
 
@@ -8,25 +8,14 @@ export function HeroScene() {
   const { t } = useTranslation('landing')
   return (
     <section
-      className="relative isolate overflow-hidden px-5 pb-16 pt-32 sm:px-8 sm:pt-40 lg:px-12 lg:pt-44"
+      className="relative isolate overflow-hidden px-5 pb-16 pt-24 sm:px-8 sm:pt-28 lg:px-12 lg:pt-32"
     >
-      {/* Nền: cực quang & lưới */}
+      {/* Nền: chỉ còn lớp phủ trắng mềm ở mép trên — các vệt sáng cực quang và lưới kẻ đã bỏ (Impeccable: radial-spotlight-glow, codex-grid-background). */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="lp-aurora left-[10%] top-[-10%] h-[420px] w-[620px] bg-blue-300 opacity-60" />
-        <div className="lp-aurora right-[5%] top-[5%] h-[380px] w-[520px] bg-sky-200 opacity-70" style={{ animationDelay: '-8s' }} />
-        <div className="lp-aurora left-[35%] top-[35%] h-[300px] w-[420px] bg-violet-200 opacity-50" style={{ animationDelay: '-15s' }} />
-        <div className="lp-grid absolute inset-x-0 top-[30%] h-[80vh]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_0%,#ffffff_80%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white" />
       </div>
 
       <div className="mx-auto max-w-5xl text-center">
-        <div
-          className="lp-word mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-bold uppercase leading-none tracking-[0.2em] text-blue-700 shadow-sm"
-          style={{ '--lp-delay': '0ms' } as CSSProperties}
-        >
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
-          <span>{t('HeroScene.okrKpiBscPlatformWithAn')}</span>
-        </div>
 
         {/* Khẩu hiệu thương hiệu, CỐ Ý không dịch: mọi ngôn ngữ đều hiện nguyên câu tiếng Anh;
             phần giải nghĩa theo ngôn ngữ nằm ở dòng mô tả nhỏ bên dưới.
@@ -44,7 +33,7 @@ export function HeroScene() {
               AI-powered goals, performance,
             </span>
             <span
-              className="lp-word lp-gradient-text block px-[0.05em] pb-[0.18em] -mb-[0.1em]"
+              className="lp-word block px-[0.05em] pb-[0.18em] -mb-[0.1em] text-[color:var(--lp-ink-accent)]"
               style={{ '--lp-delay': '300ms' } as CSSProperties}
             >
               competency mapping, recognition &amp; rewards.
@@ -74,7 +63,6 @@ export function HeroScene() {
 
       {/* Ảnh dashboard thật — không nghiêng, không đè gì lên để giữ nét và đúng nội dung */}
       <div className="lp-frame-in relative mx-auto mt-16 max-w-[1440px] sm:mt-24">
-        <div className="pointer-events-none absolute -inset-x-10 -bottom-10 top-1/3 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.28),transparent_65%)] blur-2xl" />
         <Screenshot
           src="dashboard.webp"
           alt={t('HeroScene.keygosOverviewScreenUnitKpiMetrics')}
@@ -85,7 +73,7 @@ export function HeroScene() {
 
       <a
         href="#story"
-        className="mx-auto mt-14 flex w-fit flex-col items-center gap-1 text-[11px] font-bold uppercase tracking-[0.3em] text-slate-400 transition-colors hover:text-slate-700"
+        className="mx-auto mt-14 flex w-fit flex-col items-center gap-1 text-xs font-bold tracking-wide text-slate-600 transition-colors hover:text-slate-700"
       >
         {t('HeroScene.scrollToSeeTheStory')}
         <ChevronDown className="lp-scroll-hint h-5 w-5" />

@@ -45,7 +45,7 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.25em] text-blue-600/90',
+        'inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wide text-blue-700',
         className,
       )}
     >
@@ -92,10 +92,9 @@ export function PrimaryButton({
     <Link
       to={to}
       className={cn(
-        'lp-sheen group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-bold text-white',
-        'bg-gradient-to-r from-blue-600 via-sky-500 to-blue-600 bg-[length:200%_auto] hover:bg-right',
-        'shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset,0_20px_50px_-12px_rgba(37,99,235,0.55)]',
-        'transition-[background-position,transform,box-shadow] duration-500 active:scale-95',
+        'group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-bold text-white',
+        'bg-blue-700 hover:bg-blue-800',
+        'transition-colors duration-200 active:scale-95',
         size === 'lg' ? 'px-8 py-4 text-base' : 'px-6 py-3 text-sm',
         className,
       )}
@@ -121,8 +120,8 @@ export function GhostButton({
     <a
       href={href}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full font-bold text-slate-800',
-        'border border-slate-200 bg-white shadow-sm hover:border-blue-300 hover:text-blue-700 hover:bg-blue-50',
+        'inline-flex items-center justify-center gap-2 rounded-full font-bold text-blue-800',
+        'border border-blue-200 bg-white hover:border-blue-400 hover:bg-blue-50',
         'transition-all active:scale-95',
         size === 'lg' ? 'px-8 py-4 text-base' : 'px-6 py-3 text-sm',
         className,
@@ -134,16 +133,14 @@ export function GhostButton({
 }
 
 /** Khung kính (glass) dùng cho mọi mock sản phẩm. */
-export function GlassFrame({ children, className, glow = true }: { children: ReactNode; className?: string; glow?: boolean }) {
+export function GlassFrame({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div
       className={cn(
-        'relative rounded-2xl sm:rounded-3xl border border-slate-200 bg-white',
-        'shadow-[0_30px_80px_-24px_rgba(30,64,175,0.25),0_1px_0_rgba(255,255,255,0.9)_inset]',
+        'relative rounded-2xl sm:rounded-3xl border border-slate-300 bg-white',
         className,
       )}
     >
-      {glow && <div className="lp-border-glow" aria-hidden />}
       {children}
     </div>
   )
@@ -158,7 +155,7 @@ export function WindowBar({ title }: { title: string }) {
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
       </div>
-      <div className="mx-auto hidden sm:block rounded-md bg-slate-100 px-3 py-0.5 text-[10px] font-medium text-slate-500">
+      <div className="mx-auto hidden sm:block rounded-md bg-slate-100 px-3 py-0.5 text-xs font-medium text-slate-600">
         {title}
       </div>
     </div>

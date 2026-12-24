@@ -80,7 +80,7 @@ export function LandingNav() {
             </Link>
             <Link
               to="/login"
-              className="group inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-700 hover:shadow-blue-600/40 active:scale-95"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-blue-800 active:scale-95"
             >
               {t('LandingNav.trial')}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -100,7 +100,7 @@ export function LandingNav() {
       {/* Menu di động */}
       <div
         className={cn(
-          'fixed inset-x-4 top-[68px] z-40 origin-top rounded-3xl border border-slate-200 bg-white/95 p-3 shadow-2xl backdrop-blur-xl transition-all duration-300 md:hidden',
+          'fixed inset-x-4 top-[68px] z-40 origin-top rounded-3xl border border-slate-300 bg-white/95 p-3 backdrop-blur-xl transition-all duration-300 md:hidden',
           open ? 'scale-100 opacity-100' : 'pointer-events-none scale-95 opacity-0',
         )}
       >
@@ -116,7 +116,7 @@ export function LandingNav() {
         ))}
         <a
           href="tel:0904871813"
-          className="mt-1 flex items-center gap-2 rounded-2xl px-4 py-3 text-base font-semibold text-emerald-600 hover:bg-slate-100"
+          className="mt-1 flex items-center gap-2 rounded-2xl px-4 py-3 text-base font-semibold text-emerald-700 hover:bg-slate-100"
         >
           <Phone className="h-4 w-4" /> 090 4871813
         </a>
@@ -137,15 +137,14 @@ export function FloatingContact() {
         className="group relative flex items-center justify-center"
         aria-label="Chat Zalo"
       >
-        <div className="absolute inset-0 animate-ping rounded-full bg-[#0068ff] opacity-20" />
-        <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#0068ff] shadow-lg shadow-blue-600/40 transition-all duration-300 group-hover:-rotate-12 group-hover:scale-110 sm:h-14 sm:w-14">
+        <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#0068ff] shadow-md transition-all duration-300 group-hover:-rotate-12 group-hover:scale-110 sm:h-14 sm:w-14">
           <svg viewBox="0 0 24 24" className="h-7 w-7 fill-white sm:h-8 sm:w-8">
             <path d="M12.015 2c-5.523 0-10 4.029-10 9s4.477 9 10 9c.594 0 1.173-.046 1.733-.133l4.316 2.054a.5.5 0 0 0 .708-.553l-.841-3.693C19.782 16.34 22.015 13.88 22.015 11c0-4.971-4.477-9-10-9zm5.342 12.06c-.145.145-.34.226-.542.226-.203 0-.397-.081-.542-.226l-1.5-1.5a.765.765 0 0 1 0-1.085l1.5-1.5c.3-.3.784-.3 1.085 0 .299.3.299.784 0 1.085L16.35 12l1.007.915c.3.3.3.784 0 1.085v.06z" />
           </svg>
         </div>
-        <div className="pointer-events-none absolute bottom-full right-0 mb-3 w-52 translate-y-3 rounded-2xl border border-slate-200 bg-white p-3 opacity-0 shadow-2xl transition-all group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="pointer-events-none absolute bottom-full right-0 mb-3 w-52 translate-y-3 rounded-2xl border border-slate-300 bg-white p-3 opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">
           <img src="/zalo-qr.png" alt="Zalo QR" className="mb-2 w-full rounded-lg" />
-          <div className="text-center text-[10px] font-bold uppercase tracking-wider text-slate-400">{t('LandingNav.scanTheCodeToMessageUs')}</div>
+          <div className="text-center text-xs font-bold tracking-wide text-slate-600">{t('LandingNav.scanTheCodeToMessageUs')}</div>
         </div>
       </a>
       <a
@@ -153,11 +152,10 @@ export function FloatingContact() {
         className="group relative flex items-center justify-center"
         aria-label={t('LandingNav.callTheHotline')}
       >
-        <div className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-25" />
-        <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 shadow-lg shadow-emerald-600/40 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110 sm:h-14 sm:w-14">
+        <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 shadow-md transition-all duration-300 group-hover:rotate-12 group-hover:scale-110 sm:h-14 sm:w-14">
           <Phone className="h-[22px] w-[22px] fill-white/20 text-white sm:h-[26px] sm:w-[26px]" />
         </div>
-        <div className="pointer-events-none absolute right-full mr-3 translate-x-3 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-900 opacity-0 shadow-xl transition-all group-hover:translate-x-0 group-hover:opacity-100">
+        <div className="pointer-events-none absolute right-full mr-3 translate-x-3 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
           Hotline: 090 4871813
         </div>
       </a>

@@ -82,7 +82,7 @@ export default function FishboneWidget({ scope, limit, status, presenting, head,
             </Select>
           </label>
         )}
-        {graph?.provisional && <span className="text-amber-600 dark:text-amber-400">{t('goalGraph.draftResult')}</span>}
+        {graph?.provisional && <span className="text-amber-700 dark:text-amber-400">{t('goalGraph.draftResult')}</span>}
         {graph && <span title={t('goalGraph.thresholdsComeFromServer')}>{thresholdHint(graph.thresholds)}</span>}
         {(graph?.hiddenObjectiveCount ?? 0) > 0 && (
           <span>{t('goalGraph.objectivesHidden', { count: graph?.hiddenObjectiveCount })}</span>
@@ -371,7 +371,7 @@ function HeadBlock({ head, x, y, pct }: {
         className="fill-[var(--color-card)] stroke-current"
         strokeWidth="2.5"
       />
-      <text x={x + HEAD_W / 2} y={y - HEAD_H / 2 + 22} textAnchor="middle" className="text-[11px] font-semibold fill-slate-400 uppercase">
+      <text x={x + HEAD_W / 2} y={y - HEAD_H / 2 + 22} textAnchor="middle" className="text-xs font-semibold fill-slate-400">
         {t('goalGraph.northStar')}
       </text>
       {wrapWords(head.title, 20, 2).map((line, i) => (

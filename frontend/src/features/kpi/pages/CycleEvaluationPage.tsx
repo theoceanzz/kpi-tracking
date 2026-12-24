@@ -54,6 +54,7 @@ import { useStateDraft } from '@/hooks/useFormDraft'
 import DraftNotice from '@/components/common/DraftNotice'
 import { tourAnchor } from '@/components/common/tours/anchors'
 import { useTourModal } from '@/components/common/tours/actions'
+import { configTextColor } from '@/lib/configColor'
 
 const MODE_LABEL = perLanguage((): Record<CycleEvaluationMode, string> => ({
   QUANTITATIVE: i18n.t('kpi:CycleEvaluationPage.quantitative'),
@@ -306,7 +307,7 @@ export default function CycleEvaluationPage() {
                   value: (
                     <span
                       className="inline-flex items-center gap-1.5"
-                      style={{ color: summary.classificationColor ?? undefined }}
+                      style={{ color: configTextColor(summary.classificationColor) }}
                       title={[
                         summary.status === 'FINALIZED' ? t('CycleEvaluationPage.ratingCapturedWhenTheCycleWas') : t('CycleEvaluationPage.provisionalRatingFromTheCurrentCycle'),
                         summary.classificationProfileName && t('CycleEvaluationPage.profile', { classificationProfileName: summary.classificationProfileName }),

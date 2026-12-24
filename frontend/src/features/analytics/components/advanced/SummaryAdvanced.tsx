@@ -9,6 +9,7 @@ import Histogram from '@/components/charts/primitives/Histogram'
 import { useScoreHistogram, useSelfVsManager } from '../../hooks/useAdvancedAnalytics'
 import type { AdvancedFilter } from '../../api/advancedAnalyticsApi'
 import { useTranslation } from 'react-i18next'
+import { configTextColor } from '@/lib/configColor'
 
 /** Props chung cho mọi widget của tab, khớp chữ ký các section sẵn có trong SummaryTab. */
 export interface AdvancedWidgetProps {
@@ -107,7 +108,7 @@ export function SelfVsManagerWidget(p: AdvancedWidgetProps) {
       ) : (
         <>
           <ResponsiveContainer width="100%" height={Math.max(240, Math.min(rows.length * 44 + 50, 420))}>
-            <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 20, left: 8, bottom: 8 }}>
+            <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 20, left: 8, bottom: 30 }}>
               <CartesianGrid stroke="var(--color-border)" horizontal={false} />
               <XAxis
                 label={xAxisLabel(t('SummaryAdvanced.points2'))}
@@ -160,7 +161,7 @@ function GapTooltip({ active, payload }: {
         <p><span className="text-slate-500 font-medium">{t('SummaryAdvanced.managerScore2')} </span><span className="font-semibold tabular-nums">{d.managerScore}</span></p>
         <p className="pt-1.5 border-t border-[var(--color-border)] mt-1.5">
           <span className="text-slate-500 font-medium">{t('SummaryAdvanced.gap')} </span>
-          <span className="font-semibold tabular-nums" style={{ color: d.gap > 0 ? '#f59e0b' : d.gap < 0 ? '#3b82f6' : '#64748b' }}>
+          <span className="font-semibold tabular-nums" style={{ color: configTextColor(d.gap > 0 ? '#f59e0b' : d.gap < 0 ? '#3b82f6' : '#64748b') }}>
             {d.gap > 0 ? '+' : ''}{d.gap}
           </span>
         </p>

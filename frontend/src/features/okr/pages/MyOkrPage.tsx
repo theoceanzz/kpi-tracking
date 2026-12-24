@@ -269,7 +269,7 @@ function ObjectiveCard({ objective: o, open, onToggle, kpisByKr, directKpis, isM
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             {o.code && <span className="font-mono text-caption">{o.code}</span>}
-            <h3 className="text-sm font-semibold text-[var(--color-foreground)]">{o.name}</h3>
+            <h2 className="text-sm font-semibold text-[var(--color-foreground)]">{o.name}</h2>
             <Badge variant={st.variant}>{st.label}</Badge>
             {myCount > 0 && <Badge>{t('MyOkrPage.youContribute')} {myCount} KPI</Badge>}
             {isMyUnit && myCount === 0 && <Badge variant="outline">{t('MyOkrPage.myUnit')}</Badge>}
@@ -336,7 +336,7 @@ function KeyResultBlock({ kr, kpis, onOpenKpi, now }: {
         </div>
       </div>
       {kpis.length > 0 ? (
-        <div className="mt-2 divide-y divide-[var(--color-border)] rounded-card border border-[var(--color-border)] bg-[var(--color-muted)]/40">
+        <div className="mt-2 divide-y divide-[var(--color-border)] rounded-card bg-[var(--color-muted)]/40">
           {kpis.map(k => <MyKpiMiniRow key={k.id} kpi={k} onOpen={onOpenKpi} now={now} />)}
         </div>
       ) : (

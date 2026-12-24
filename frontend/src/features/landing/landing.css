@@ -12,9 +12,9 @@
   --lp-text: #0f172a;
   --lp-muted: #64748b;
   --lp-a: #2563eb;   /* blue-600  */
-  --lp-b: #7c3aed;   /* violet-600 */
   --lp-c: #0ea5e9;   /* sky-500   */
   --lp-d: #059669;   /* emerald-600 */
+  --lp-ink-accent: #1d4ed8; /* blue-700 — chữ nhấn (thay chữ gradient cũ), 6.3:1 trên nền trắng */
   background: var(--lp-bg);
   color: var(--lp-text);
   color-scheme: light;
@@ -48,21 +48,8 @@
   will-change: transform;
 }
 
-/* Lưới phối cảnh chạy về phía chân trời. */
-@keyframes lp-grid-move {
-  from { background-position: 0 0; }
-  to   { background-position: 0 48px; }
-}
-.lp-grid {
-  background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.10) 1px, transparent 1px);
-  background-size: 48px 48px;
-  transform: perspective(600px) rotateX(60deg) translateY(-20%);
-  transform-origin: top center;
-  mask-image: linear-gradient(to bottom, transparent, #000 30%, transparent 95%);
-  animation: lp-grid-move 3s linear infinite;
-}
+/* Lưới phối cảnh chạy về phía chân trời: ĐÃ BỎ (Impeccable `codex-grid-background` — nền kẻ ô
+   hairline là dấu hiệu giao diện máy sinh). Nền hero giờ chỉ còn các vệt sáng `.lp-aurora`. */
 
 /* ── Xuất hiện khi cuộn tới (Reveal) ────────────────────────────────────── */
 /* Chỉ opacity + transform, KHÔNG filter: blur trên chữ làm Chrome raster chữ mờ
@@ -95,28 +82,17 @@
   animation-delay: var(--lp-delay, 0ms);
 }
 
-/* Chữ gradient chảy liên tục. */
-@keyframes lp-shimmer {
-  to { background-position: 200% center; }
-}
+/* Chữ nhấn: MỘT màu đặc, không gradient, không shimmer (Impeccable `gradient-text` — chữ gradient
+   là dấu hiệu giao diện máy sinh, lại không đo được tương phản). #1d4ed8 = blue-700, 6.3:1 trên nền
+   trắng nên đạt AA cả khi cỡ chữ nhỏ. */
 .lp-gradient-text {
-  background: linear-gradient(90deg, var(--lp-a), var(--lp-c), var(--lp-b), var(--lp-a));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: lp-shimmer 6s linear infinite;
+  color: var(--lp-ink-accent);
 }
 
-/* <em> trong tiêu đề = cụm chữ được tô gradient, không nghiêng */
+/* <em> trong tiêu đề = cụm chữ được nhấn màu, không nghiêng */
 .lp-headline em {
   font-style: normal;
-  background: linear-gradient(90deg, var(--lp-a), var(--lp-c), var(--lp-b), var(--lp-a));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: lp-shimmer 6s linear infinite;
+  color: var(--lp-ink-accent);
 }
 
 @keyframes lp-frame-in {
@@ -125,27 +101,8 @@
 }
 .lp-frame-in { animation: lp-frame-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both; }
 
-/* Viền sáng chạy vòng quanh khung (conic gradient xoay). */
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes lp-angle { to { --angle: 360deg; } }
-.lp-border-glow {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(from var(--angle, 0deg), transparent 0 60%, var(--lp-a) 75%, var(--lp-c) 85%, transparent 100%);
-  opacity: 0.8;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: lp-angle 6s linear infinite;
-}
+/* Viền sáng xoay quanh khung: ĐÃ BỎ (Impeccable `dark-glow` — hào quang màu quanh thẻ).
+   Khung mock giờ chỉ có viền đặc. */
 
 /* ── Thanh tiến độ KPI tự đầy ───────────────────────────────────────────── */
 @keyframes lp-fill { from { width: 0; } }
@@ -204,14 +161,11 @@
 }
 .lp-cursor { animation: lp-cursor 9s ease-in-out infinite; }
 
-/* Dải chữ chạy ngang (marquee) — hai nửa giống nhau nên -50% là khớp vòng lặp */
-@keyframes lp-marquee { to { transform: translateX(-50%); } }
-.lp-marquee { animation: lp-marquee 32s linear infinite; }
-.lp-marquee:hover { animation-play-state: paused; }
+/* Dải chữ chạy ngang: ĐÃ BỎ (Impeccable `marquee` — chữ tự trôi vô hạn thì không đọc kịp và
+   không dừng được bằng bàn phím). Danh sách module giờ xuống dòng tĩnh, xem StatsBand.tsx. */
 
 /* Chat K.AI: con trỏ nhấp nháy */
-@keyframes lp-blink { 50% { opacity: 0; } }
-.lp-caret { animation: lp-blink 1s steps(1) infinite; }
+/* Con trỏ nhấp nháy trong khung chat demo: ĐÃ BỎ (Impeccable `blinking-cursor`). */
 
 /* Lơ lửng nhẹ */
 @keyframes lp-float {
@@ -228,17 +182,8 @@
 }
 .lp-scroll-hint { animation: lp-scroll-hint 1.8s ease-in-out infinite; }
 
-/* Quét sáng ngang qua nút CTA */
-@keyframes lp-sheen { to { transform: translateX(250%) skewX(-20deg); } }
-.lp-sheen::after {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0; left: 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-  transform: translateX(-150%) skewX(-20deg);
-  animation: lp-sheen 3.2s ease-in-out infinite;
-}
+/* Quét sáng ngang qua nút CTA: ĐÃ BỎ (Impeccable bắt đây là vòng lặp vô hạn thứ hai trên trang —
+   cùng nhóm với marquee). Nút CTA giờ chỉ đổi nền khi rê chuột. */
 
 /* Thanh tiến độ cuộn ở mép trên */
 .lp-progress {
@@ -295,18 +240,17 @@
 .lp-shot img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .lp-shot:hover img { transform: scale(1.025); }
 
-/* Người dùng bật "Giảm chuyển động": hiện thẳng các hiệu ứng trang trí (bay vào, cực
-   quang, lấp lánh…). CỐ Ý KHÔNG tắt .lp-marquee và cuộn cảnh demo (.lp-kenburns,
-   .lp-fade-in, .lp-fill) — cùng lý do với bảng tin thưởng (xem index.css,
-   RewardActivityTicker): dải chữ đứng yên thì mất lý do tồn tại, và trên Windows phần
-   lớn máy bật thiết lập này vì hiệu năng chứ không vì nhạy cảm với chuyển động. Lối
-   thoát vẫn còn: rê chuột vào là marquee dừng, bấm thanh tiến độ là đổi cảnh. */
+/* Người dùng bật "Giảm chuyển động": hiện thẳng các hiệu ứng trang trí (bay vào, cực quang…).
+   Dải chữ chạy và quét sáng CTA đã bị bỏ hẳn nên không còn phải liệt kê ở đây; cuộn cảnh demo
+   (.lp-kenburns, .lp-fade-in, .lp-fill) vẫn giữ — cùng lý do với bảng tin thưởng (xem index.css,
+   RewardActivityTicker): trên Windows phần lớn máy bật thiết lập này vì hiệu năng chứ không vì
+   nhạy cảm với chuyển động, và bấm thanh tiến độ vẫn đổi được cảnh. */
 @media (prefers-reduced-motion: reduce) {
   .lp-reveal { opacity: 1; transform: none; transition: none; }
   .lp-expand { transition: none; }
   .lp-word, .lp-frame-in, .lp-ring, .lp-draw, .lp-pop, .lp-toast,
-  .lp-cursor, .lp-float, .lp-scroll-hint, .lp-aurora, .lp-grid,
-  .lp-gradient-text, .lp-border-glow, .lp-sheen::after, .lp-scan, .lp-bar {
+  .lp-cursor, .lp-float, .lp-scroll-hint, .lp-aurora,
+  .lp-border-glow, .lp-scan, .lp-bar {
     animation: none !important;
   }
   .lp-draw { stroke-dashoffset: 0; }
@@ -316,4 +260,10 @@
 /* Khối nền xanh nhạt xen kẽ (như các dải section của 1office) */
 .lp-section-alt {
   background: linear-gradient(180deg, var(--lp-bg-2) 0%, #ffffff 100%);
+}
+
+/* Chống chữ mồ côi (một từ rơi trơ trọi xuống dòng cuối): trình duyệt tự cân lại điểm ngắt.
+   Chỉ trong trang giới thiệu — Impeccable bắt 4 chỗ `straggler` ở các đoạn mô tả. */
+.lp :is(h1, h2, h3, h4, p, li) {
+  text-wrap: pretty;
 }

@@ -128,9 +128,9 @@ export default function VerifyEmailPage() {
           </p>
         </div>
         <div className="flex justify-center gap-1.5">
-           <div className="w-2 h-2 rounded-full bg-[var(--color-success-solid)] animate-bounce [animation-delay:-0.3s]" />
-           <div className="w-2 h-2 rounded-full bg-[var(--color-success-solid)] animate-bounce [animation-delay:-0.15s]" />
-           <div className="w-2 h-2 rounded-full bg-[var(--color-success-solid)] animate-bounce" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-success-solid)] animate-pulse [animation-delay:-0.3s]" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-success-solid)] animate-pulse [animation-delay:-0.15s]" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-success-solid)] animate-pulse" />
         </div>
       </div>
     )
@@ -183,7 +183,7 @@ export default function VerifyEmailPage() {
               value={value}
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
-              className="w-12 h-14 sm:w-14 sm:h-16 text-center text-xl font-semibold border-2 rounded-card border-[var(--color-border)] bg-[var(--color-background)] focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10 outline-none transition-all shadow-sm uppercase"
+              className="w-12 h-14 sm:w-14 sm:h-16 text-center text-xl font-semibold border-2 rounded-card border-[var(--color-border)] bg-[var(--color-background)] focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10 outline-none transition-all shadow-sm"
               autoComplete="one-time-code"
             />
           ))}

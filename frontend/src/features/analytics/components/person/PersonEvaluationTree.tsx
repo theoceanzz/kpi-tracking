@@ -198,7 +198,7 @@ function EvaluatorList({ rows }: { rows: EvaluatorScore[] }) {
 
   return (
     <div className="mt-3">
-      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+      <p className="mb-1.5 text-xs font-semibold tracking-wide text-slate-500">
         {t('detail.evaluators')}
       </p>
       {rows.length === 0 ? (
@@ -239,7 +239,7 @@ function PeriodKpis({ period }: { period: PersonPeriod }) {
 
   return (
     <section>
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+      <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500">
         {t('detail.kpiOfPeriod')}
       </p>
       {period.kpis.length === 0 ? (
@@ -250,7 +250,7 @@ function PeriodKpis({ period }: { period: PersonPeriod }) {
         <div className="overflow-auto custom-scrollbar">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <tr className="text-xs font-semibold tracking-wide text-slate-500">
                 <th className="px-3 py-2 text-left">{t('detail.kpiName')}</th>
                 <th className="px-3 py-2 text-right">{t('detail.weight')}</th>
                 <th className="px-3 py-2 text-right">{t('detail.actualTarget')}</th>

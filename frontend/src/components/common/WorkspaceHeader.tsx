@@ -145,7 +145,7 @@ export default function WorkspaceHeader({
             {(ctx || stats?.length || actions) && (
               <div className="flex flex-wrap items-center gap-3 lg:ml-auto lg:justify-end">
                 {!!stats?.length && (
-                  <dl id="tour-workspace-stats" {...tourAnchor('ws.stats')} className="custom-scrollbar flex max-w-full items-stretch divide-x divide-[var(--color-border)] overflow-x-auto rounded-card border border-[var(--color-border)] bg-[var(--color-muted)]">
+                  <dl id="tour-workspace-stats" {...tourAnchor('ws.stats')} className="custom-scrollbar flex max-w-full items-stretch divide-x divide-[var(--color-border)] overflow-x-auto rounded-card bg-[var(--color-muted)]">
                     {stats.map((stat, i) => {
                       const Icon = stat.icon
                       return (

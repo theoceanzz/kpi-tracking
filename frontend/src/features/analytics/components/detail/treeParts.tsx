@@ -51,7 +51,7 @@ export function ScoreBlock({ title, tiles, footer }: {
 
   return (
     <section>
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{title}</p>
+      <p className="mb-2 text-xs font-semibold tracking-wide text-slate-500">{title}</p>
       {filled.length === 0 ? (
         <p className="rounded-widget border border-dashed border-[var(--color-border)] px-3 py-4 text-center text-sm text-slate-400">
           {t('detail.noEval')}

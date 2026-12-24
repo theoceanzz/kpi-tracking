@@ -1336,7 +1336,7 @@
     "tourDoesNotSubmit": "Đang trong hướng dẫn nên không tạo chỉ tiêu thật. Thoát hướng dẫn để tạo."
   },
   "KpiFormParts": {
-    "fromSource": "từ nguồn"
+    "fromSource": "Từ nguồn"
   },
   "KpiImportGuideModal": {
     "assignKpisToPeopleViaExcel": "Giao chỉ tiêu cho nhân sự qua Excel/CSV",

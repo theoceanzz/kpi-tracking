@@ -79,11 +79,11 @@ export default function EvidenceAttachments({ target, readOnly = false, title = 
     <div className={cn(!compact && 'rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-4', className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <h4 className="flex items-center gap-1.5 text-sm font-semibold text-[var(--color-foreground)]">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[var(--color-foreground)]">
             <Paperclip size={15} aria-hidden="true" className="text-[var(--color-muted-foreground)]" />
             {title}
             <span className="text-caption font-normal">{files.length}/{MAX_ATTACHMENT_FILES}</span>
-          </h4>
+          </h2>
           {!readOnly && <p className="mt-0.5 text-caption">{ATTACHMENT_HINT()}</p>}
         </div>
         {canAdd && (

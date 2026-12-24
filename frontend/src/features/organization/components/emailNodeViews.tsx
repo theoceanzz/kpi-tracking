@@ -134,7 +134,7 @@ export function AlertView({ node, updateAttributes, deleteNode }: NodeViewProps)
         {/* Vùng gõ được bên trong khung — dùng chung mọi định dạng của thanh công cụ */}
         <NodeViewContent
           className="rounded-card px-4 py-3 text-sm font-semibold [&_p]:my-1"
-          style={{ backgroundColor: bg, color, borderLeft: `4px solid ${color}` }}
+          style={{ backgroundColor: bg, color }}
         />
       </BlockShell>
     </NodeViewWrapper>
@@ -343,7 +343,7 @@ function BlockShell({ label, onDelete, toolbar, children }: {
 }) {
   const { t } = useTranslation('organization')
   return (
-    <div className="my-3 rounded-card border border-[var(--color-border)] bg-[var(--color-muted)] overflow-hidden">
+    <div className="my-3 rounded-card bg-[var(--color-muted)] overflow-hidden">
       <div
         contentEditable={false}
         className="flex items-center gap-2 px-3 py-1.5 border-b border-[var(--color-border)]"

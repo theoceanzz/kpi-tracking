@@ -341,10 +341,10 @@ export default function MyKpiPage() {
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-muted)] px-4 py-2.5">
         <div className="min-w-0">
-          <h3 className="flex items-center gap-2 truncate text-sm font-medium text-[var(--color-foreground)]">
+          <h2 className="flex items-center gap-2 truncate text-sm font-medium text-[var(--color-foreground)]">
             {period?.name || t('MyKpiPage.noPeriodLinked')}
             {periodLockReason(period) && <LockedBadge reason={periodLockReason(period)!} />}
-          </h3>
+          </h2>
           <p className="text-caption tabular-nums">{fmtDate(period?.startDate)} – {fmtDate(period?.endDate)} · {periodKpis.length} {t('MyKpiPage.kpis')}</p>
         </div>
         {isPeriodDone && !hasEvaluation && !periodLockReason(period) && (

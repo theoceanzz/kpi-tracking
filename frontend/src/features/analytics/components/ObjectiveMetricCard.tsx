@@ -9,11 +9,11 @@ interface ObjectiveMetricCardProps {
 
 export default function ObjectiveMetricCard({ title, value, subtitle, icon, isLoading }: ObjectiveMetricCardProps) {
   return (
-    <div className="bg-[var(--color-card)] border border-[var(--color-border)] rounded-2xl p-5 relative overflow-hidden">
+    <div className="bg-[var(--color-muted)] rounded-2xl p-5 relative overflow-hidden">
       <div className="flex justify-between items-start mb-4 relative">
-        <h3 className="text-xs font-medium text-[var(--color-muted-foreground)]">{title}</h3>
+        <p className="text-xs font-medium text-[var(--color-muted-foreground)]">{title}</p>
         {icon && (
-          <div className="p-2 bg-[var(--color-muted)] rounded-lg text-slate-500 dark:text-slate-300">
+          <div className="p-2 bg-[var(--color-card)] rounded-lg text-slate-500 dark:text-slate-300">
             {icon}
           </div>
         )}

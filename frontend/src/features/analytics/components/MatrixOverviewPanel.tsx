@@ -4,6 +4,7 @@ import { Star, Target, Activity, Users, Grid3x3 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { MatrixOverview } from '../api/matrixAnalyticsApi'
 import { useTranslation } from 'react-i18next'
+import { configTextColor } from '@/lib/configColor'
 
 /** Màu theo xếp loại 1..5 (đỏ → xanh). */
 const fmt1 = (v?: number | null) => (v == null ? '-' : (Math.round(v * 10) / 10).toString())
@@ -34,7 +35,7 @@ export function MatrixMetricCards({ overview }: { overview?: MatrixOverview }) {
         <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${ratingColor(overview?.averageRating)}22`, color: ratingColor(overview?.averageRating) }}><Star size={24} /></div>
         <div>
           <p className="text-xs font-medium text-slate-500">{t('MatrixOverviewPanel.averageRating')}</p>
-          <p className="text-2xl font-semibold tabular-nums" style={{ color: ratingColor(overview?.averageRating) }}>{fmt2(overview?.averageRating)}<span className="text-sm text-slate-400">/5</span></p>
+          <p className="text-2xl font-semibold tabular-nums" style={{ color: configTextColor(ratingColor(overview?.averageRating)) }}>{fmt2(overview?.averageRating)}<span className="text-sm text-slate-400">/5</span></p>
           <p className="text-xs font-medium text-slate-400">{overview?.personCount ?? 0} {t('MatrixOverviewPanel.people')}</p>
         </div>
       </div>
@@ -152,7 +153,7 @@ export function MatrixDistHeatmap({ overview, viewToggle, heatmapSlot }: {
                             title={t('MatrixOverviewPanel.ratingPeople', { value: rating ?? '-', count })}
                           >
                             <span className={cn('text-base font-semibold tabular-nums', count > 0 ? 'text-[var(--color-foreground)]' : 'text-slate-300 dark:text-slate-600')}>{count}</span>
-                            <span className="text-xs font-semibold" style={{ color }}>{t('MatrixOverviewPanel.rating2')} {rating ?? '-'}</span>
+                            <span className="text-xs font-semibold" style={{ color: configTextColor(color) }}>{t('MatrixOverviewPanel.rating2')} {rating ?? '-'}</span>
                           </div>
                         </td>
                       )

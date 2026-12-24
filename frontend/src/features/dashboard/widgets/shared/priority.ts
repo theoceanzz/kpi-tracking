@@ -31,19 +31,19 @@ export const PRIORITY_META = perLanguage((): Record<Priority, {
   URGENT: {
     label: i18n.t('dashboard:priority.urgent'), hint: i18n.t('dashboard:priority.handleToday'), icon: Flame,
     dot: 'bg-red-500',
-    chip: 'bg-red-50 text-red-600 border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/30',
+    chip: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/30',
     bar: 'bg-red-500',
   },
   REVIEW: {
     label: i18n.t('dashboard:priority.needsReview'), hint: i18n.t('dashboard:priority.handleThisWeek'), icon: Eye,
     dot: 'bg-amber-500',
-    chip: 'bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30',
+    chip: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30',
     bar: 'bg-amber-500',
   },
   MONITOR: {
     label: i18n.t('dashboard:priority.watch'), hint: i18n.t('dashboard:priority.notSeriousYetKeepAnEye'), icon: Activity,
     dot: 'bg-sky-500',
-    chip: 'bg-sky-50 text-sky-600 border-sky-200 dark:bg-sky-500/10 dark:text-sky-400 dark:border-sky-500/30',
+    chip: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/10 dark:text-sky-400 dark:border-sky-500/30',
     bar: 'bg-sky-500',
   },
 }))

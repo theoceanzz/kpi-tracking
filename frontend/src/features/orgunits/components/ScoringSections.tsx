@@ -210,7 +210,7 @@ export function ScoringConfigSection({ org }: { org: any }) {
               </ol>
             </div>
           ) : (
-            <ol className="mt-4 divide-y divide-[var(--color-border)] overflow-hidden rounded-card border border-[var(--color-border)]">
+            <ol className="mt-4 divide-y divide-[var(--color-border)] overflow-hidden rounded-card">
               {fields.map((field, index) => (
                 <li key={field.id} className="flex items-center gap-3 px-4 py-2.5">
                   <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: watchedLevels[index]?.color || '#cbd5e1' }} aria-hidden="true" />
@@ -582,7 +582,7 @@ export function PerformanceMatrixSection({ org }: { org: any }) {
       <div id="tour-matrix-header" className="flex flex-col gap-3 border-b border-[var(--color-border)] px-5 py-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <h3 className="text-section-title">{t('ScoringSections.ratingMatrix')}</h3>
-          <p {...tourAnchor('matrix.guide')} id="tour-matrix-guide" className="mt-1 max-w-2xl text-sm text-[var(--color-muted-foreground)]">
+          <p {...tourAnchor('matrix.guide')} id="tour-matrix-guide" className="mt-1 max-w-[65ch] text-sm text-[var(--color-muted-foreground)]">
             {t('ScoringSections.maps')} <b className="font-medium text-[var(--color-foreground)]">{t('ScoringSections.conductScore2')}</b> {t('ScoringSections.rowsAnd')} <b className="font-medium text-[var(--color-foreground)]">{t('ScoringSections.kpiCompletion2')}</b> {t('ScoringSections.columnsToTheFinalRatingLevel')}
           </p>
         </div>

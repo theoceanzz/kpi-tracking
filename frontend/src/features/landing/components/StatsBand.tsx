@@ -6,19 +6,21 @@ import { perLanguage } from '@/i18n/perLanguage'
 
 const TAGS = perLanguage(() => (['OKR', 'KPI', 'BSC', i18n.t('landing:StatsBand.conduct'), i18n.t('landing:StatsBand.kpiWaterfall'), i18n.t('landing:StatsBand.periodEvaluations'), i18n.t('landing:StatsBand.rewardsGifts'), i18n.t('landing:StatsBand.wallet'), 'K.AI', i18n.t('landing:StatsBand.customizableDashboard'), i18n.t('landing:StatsBand.excelImport'), i18n.t('landing:StatsBand.larkSignIn'), 'White label']))
 
-/** Dải chữ chạy ngang liệt kê module (như dòng credit cuối phim). */
+/** Dải liệt kê module. Trước đây chạy ngang vô hạn (marquee) — đã bỏ theo Impeccable: chữ trôi
+ *  thì không đọc kịp, không dừng được bằng bàn phím. Giờ là danh sách tĩnh tự xuống dòng. */
 export function Marquee() {
-  const list = [...TAGS(), ...TAGS()]
   return (
-    <div className="relative overflow-hidden border-y border-slate-200 bg-slate-50 py-4 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-      <div className="lp-marquee flex w-max gap-10 whitespace-nowrap">
-        {list.map((t, i) => (
-          <span key={`${t}-${i}`} className="flex items-center gap-10 text-sm font-bold uppercase tracking-[0.25em] text-slate-500">
+    <div className="border-y border-slate-200 bg-slate-50 px-5 py-5 sm:px-8 lg:px-12">
+      <ul className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-2">
+        {TAGS().map((t) => (
+          <li
+            key={t}
+            className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-slate-600"
+          >
             {t}
-            <span className="h-1 w-1 rounded-full bg-blue-500/70" />
-          </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }
@@ -51,11 +53,11 @@ function Stat({ to, suffix, label, active }: { to: number; suffix: string; label
   return (
     <div className="relative rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
       <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/60 to-transparent" />
-      <div className="lp-gradient-text text-4xl font-black tabular-nums sm:text-5xl lg:text-6xl">
+      <div className="text-4xl font-black tabular-nums text-slate-900 sm:text-5xl lg:text-6xl">
         {Math.round(v)}
         {suffix}
       </div>
-      <div className="mt-2 text-xs font-semibold uppercase tracking-wider text-slate-500 sm:text-sm">{label}</div>
+      <div className="mt-2 text-xs font-semibold tracking-wide text-slate-600 sm:text-sm">{label}</div>
     </div>
   )
 }

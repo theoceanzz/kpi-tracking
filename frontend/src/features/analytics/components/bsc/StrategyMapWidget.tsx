@@ -56,7 +56,7 @@ export default function StrategyMapWidget({ scope, limit, status, meta }: {
         {graph?.achievementPercent != null && (
           <span>{t('goalGraph.scorecardAchievement')} <span className="text-[var(--color-foreground)] font-semibold tabular-nums">{fmt(graph.achievementPercent)}</span></span>
         )}
-        {graph?.provisional && <span className="text-amber-600 dark:text-amber-400">{t('goalGraph.draftResult')}</span>}
+        {graph?.provisional && <span className="text-amber-700 dark:text-amber-400">{t('goalGraph.draftResult')}</span>}
         {graph && <span title={t('goalGraph.thresholdsComeFromServer')}>{thresholdHint(graph.thresholds)}</span>}
         {(graph?.hiddenObjectiveCount ?? 0) > 0 && (
           <span>{t('goalGraph.objectivesHidden', { count: graph?.hiddenObjectiveCount })}</span>
@@ -145,7 +145,7 @@ function ObjectiveCard({ objective: o, dimmed, onHover, onSelect }: {
           : t('goalGraph.noDataYet')}
       </p>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-slate-400">
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-slate-500">
         <span>{t('goalGraph.weight')} {fmt(o.weightPercentage)}</span>
         {o.orgUnitName && <span className="truncate max-w-[9rem]">{o.orgUnitName}</span>}
         {o.trend && <TrendMark trend={o.trend.direction} delta={o.trend.deltaPercent} />}
@@ -167,7 +167,7 @@ function TrendMark({ trend, delta }: { trend: string; delta?: number | null }) {
   const { number } = useFormat()
   if (trend === 'NEW') return <span>{t('goalGraph.firstPeriod')}</span>
   const Icon = trend === 'UP' ? ArrowUpRight : trend === 'DOWN' ? ArrowDownRight : Minus
-  const color = trend === 'UP' ? 'text-emerald-600' : trend === 'DOWN' ? 'text-rose-500' : ''
+  const color = trend === 'UP' ? 'text-emerald-700' : trend === 'DOWN' ? 'text-rose-500' : ''
   return (
     <span className={cn('inline-flex items-center gap-0.5 tabular-nums', color)}>
       <Icon size={11} aria-hidden="true" />

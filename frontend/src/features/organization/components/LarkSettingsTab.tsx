@@ -68,7 +68,7 @@ function StepCard({
       className={cn(
         'rounded-card border p-5 transition-all',
         disabled
-          ? 'border-[var(--color-border)] bg-[var(--color-muted)]/20 opacity-55'
+          ? 'border-[var(--color-border)] bg-[var(--color-muted)] text-[var(--color-muted-foreground)]'
           : 'border-[var(--color-border)] bg-[var(--color-card)]'
       )}
     >
@@ -115,7 +115,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
   }
 
   return (
-    <div className="flex items-center gap-2 rounded-control border border-[var(--color-border)] bg-[var(--color-background)] px-3 py-2">
+    <div className="flex items-center gap-2 rounded-control bg-[var(--color-muted)] px-3 py-2">
       <div className="min-w-0 flex-1">
         <p className="text-eyebrow">
           {label}
@@ -333,7 +333,7 @@ export default function LarkSettingsTab() {
             title={t('LarkSettingsTab.createAnAppOnLark')}
             description={t('LarkSettingsTab.aLarkAdminAccountIsRequired')}
           >
-            <div className="mb-3 flex items-start gap-2 rounded-card border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-3 dark:border-[var(--color-warning-border)] dark:bg-[var(--color-warning-bg)]">
+            <div className="mb-3 flex items-start gap-2 rounded-card bg-[var(--color-warning-bg)] p-3">
               <AlertCircle size={15} className="mt-0.5 shrink-0 text-[var(--color-warning)]" />
               <p className="text-xs leading-relaxed text-[var(--color-warning)]">
                 {t('LarkSettingsTab.theAppMustBeCreated')} <span className="font-semibold">{t('LarkSettingsTab.insideThisCompanysOwnLarkOrganization')}</span>{t('LarkSettingsTab.ifYouUseAnAppFrom')}
@@ -365,7 +365,7 @@ export default function LarkSettingsTab() {
               {t('LarkSettingsTab.thePermission')} <span className="font-mono">tenant:tenant:readonly</span> {t('LarkSettingsTab.isOptionalAndOnlyUsedTo')}
             </p>
 
-            <div className="mt-4 space-y-3 rounded-card border border-[var(--color-border)] bg-[var(--color-muted)]/25 p-3.5">
+            <div className="mt-4 space-y-3 rounded-card bg-[var(--color-muted)] p-3.5">
               <div className="flex items-start gap-2">
                 <Users size={15} className="mt-0.5 shrink-0 text-[var(--color-primary)]" />
                 <div>

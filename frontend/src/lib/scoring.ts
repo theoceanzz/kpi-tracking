@@ -34,18 +34,19 @@ export function getScoringFunctions(org?: OrganizationResponse | null) {
   const getScoreColor = (score: number | null) => {
     if (score == null) return 'text-slate-400'
     const level = getScoreLevel(score)
-    if (!level) return 'text-rose-600 dark:text-rose-400'
+    if (!level) return 'text-rose-700 dark:text-rose-400'
     
     // If color is a hex, we might need inline style, but for now map common ones or use default
     if (level.color?.startsWith('#')) {
        // Return a dummy class or we handle it in components. 
        // For simplicity, let's stick to a set of predefined colors if hex matches
        const hex = level.color.toLowerCase()
-       if (hex === '#10b981') return 'text-emerald-600 dark:text-emerald-400'
-       if (hex === '#3b82f6') return 'text-blue-600 dark:text-blue-400'
-       if (hex === '#f59e0b') return 'text-amber-600 dark:text-amber-400'
-       if (hex === '#6366f1') return 'text-indigo-600 dark:text-indigo-400'
-       if (hex === '#ef4444') return 'text-rose-600 dark:text-rose-400'
+       // Bậc 700 ở bản sáng: bậc 600 trên nền trắng/nền nhạt chỉ 3.1–4.1:1, dưới WCAG AA.
+       if (hex === '#10b981') return 'text-emerald-700 dark:text-emerald-400'
+       if (hex === '#3b82f6') return 'text-blue-700 dark:text-blue-400'
+       if (hex === '#f59e0b') return 'text-amber-700 dark:text-amber-400'
+       if (hex === '#6366f1') return 'text-indigo-700 dark:text-indigo-400'
+       if (hex === '#ef4444') return 'text-rose-700 dark:text-rose-400'
     }
     
     return 'text-[var(--color-primary)]'

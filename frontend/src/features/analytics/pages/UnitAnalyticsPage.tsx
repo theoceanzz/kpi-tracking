@@ -114,7 +114,7 @@ export default function UnitAnalyticsPage() {
                   {/* Trục không có chỉ tiêu nào bị Recharts vẽ về TÂM, nhìn y hệt "đạt 0%". Không
                       bỏ trục đi được (radar hai trục là một đoạn thẳng), nên nói thẳng ra. */}
                   {missingAxes.length > 0 && (
-                    <p className="mb-2 text-xs text-amber-600 dark:text-amber-400">
+                    <p className="mb-2 text-xs text-amber-700 dark:text-amber-400">
                       {t('detail.bscMissingAxes', { names: missingAxes.join(', ') })}
                     </p>
                   )}

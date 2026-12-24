@@ -192,7 +192,7 @@ export default function EmailTemplateSettingsTab({ onOpenNotificationSettings }:
         <div id="tour-email-editor" className="bg-[var(--color-card)] rounded-card border border-[var(--color-border)] p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-card bg-[var(--color-primary-soft)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[var(--color-primary-soft)] flex items-center justify-center shrink-0">
                 <Mail size={18} className="text-[var(--color-primary)]" />
               </div>
               <div className="min-w-0">
@@ -246,7 +246,7 @@ export default function EmailTemplateSettingsTab({ onOpenNotificationSettings }:
           )}
 
           {active.enabledControl === 'locked' && (
-            <div className="flex items-start gap-2.5 p-3.5 rounded-card bg-[var(--color-warning-bg)] border border-[var(--color-warning-border)]">
+            <div className="flex items-start gap-2.5 p-3.5 rounded-card bg-[var(--color-warning-bg)]">
               <Lock size={15} className="text-[var(--color-warning)] shrink-0 mt-0.5" />
               <p className="text-xs text-[var(--color-warning)] font-medium leading-relaxed">
                 {tr('EmailTemplateSettingsTab.thisIsASecurityEmailSo')} <b>{tr('EmailTemplateSettingsTab.cannotBeTurnedOff')}</b>{tr('EmailTemplateSettingsTab.theContentCanStillBeEdited')}
@@ -268,7 +268,7 @@ export default function EmailTemplateSettingsTab({ onOpenNotificationSettings }:
             <label className="text-label">{tr('EmailTemplateSettingsTab.emailSubject')}</label>
             <input
               {...register('subject')}
-              className="w-full mt-2 px-4 py-3 rounded-card border border-[var(--color-border)] bg-[var(--color-muted)] text-sm font-medium outline-none focus:ring-4 focus:ring-[var(--color-ring)] focus:border-[var(--color-primary)] transition-all"
+              className="w-full mt-2 px-4 py-3 rounded-card bg-[var(--color-muted)] ring-1 ring-[var(--color-border)] text-sm font-medium outline-none focus:ring-4 focus:ring-[var(--color-ring)] focus:ring-[var(--color-primary)] transition-all"
             />
             {errors.subject && <p className="mt-1 text-xs font-medium text-[var(--color-error)]">{errors.subject.message}</p>}
           </div>

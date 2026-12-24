@@ -39,6 +39,7 @@ import { useTranslation } from 'react-i18next'
 import i18n from 'i18next'
 import { perLanguage } from '@/i18n/perLanguage'
 import { tourAnchor } from '@/components/common/tours/anchors'
+import { configTextColor } from '@/lib/configColor'
 
 const SCOPE_OPTS = perLanguage((): { v: UnitClassScope; label: string }[] => ([
   { v: 'this', label: i18n.t('orgunits:UnitClassificationConfigSection.exactlyLevel') },
@@ -708,7 +709,7 @@ function RuleLadder({
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-muted)] text-xs font-semibold tabular-nums text-[var(--color-muted-foreground)]" aria-label={tr('UnitClassificationConfigSection.priority', { value: ri + 1 })}>{ri + 1}</span>
                 <span className="text-sm text-[var(--color-muted-foreground)]">{tr('UnitClassificationConfigSection.theUnitIsRated')}</span>
                 <Select value={r.levelName} onValueChange={v => patchRule(ri, { levelName: v, color: colorOf(v) })}>
-                  <SelectTrigger className="h-8 w-auto min-w-[8rem] rounded-control border-none bg-[var(--color-muted)] px-2 text-sm font-semibold" style={{ color: r.color }} aria-label={tr('UnitClassificationConfigSection.ratingLevel')}>
+                  <SelectTrigger className="h-8 w-auto min-w-[8rem] rounded-control border-none bg-[var(--color-muted)] px-2 text-sm font-semibold" style={{ color: configTextColor(r.color) }} aria-label={tr('UnitClassificationConfigSection.ratingLevel')}>
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: r.color }} aria-hidden="true" />
                     <SelectValue placeholder={tr('UnitClassificationConfigSection.chooseLevel')} />
                   </SelectTrigger>
@@ -775,7 +776,7 @@ function RuleLadder({
       </ol>
 
       {/* Thử nhanh */}
-      <aside className="h-fit rounded-card border border-[var(--color-border)] bg-[var(--color-muted)] p-3 xl:sticky xl:top-4">
+      <aside className="h-fit rounded-card bg-[var(--color-muted)] p-3 xl:sticky xl:top-4">
         <p className="text-label">{tr('UnitClassificationConfigSection.quickTest')}</p>
         <p className="mt-0.5 text-caption">{tr('UnitClassificationConfigSection.enterTheNumberOfPeopleAt')}</p>
         <div className="mt-3 space-y-1.5">
@@ -796,7 +797,7 @@ function RuleLadder({
         <div className="mt-3 flex items-center justify-between border-t border-[var(--color-border)] pt-3">
           <span className="text-caption">{total} {tr('UnitClassificationConfigSection.people')}</span>
           {result && (
-            <span className="inline-flex items-center gap-1.5 rounded-control bg-[var(--color-card)] px-2.5 py-1 text-sm font-semibold" style={{ color: colorOf(result.level) }}>
+            <span className="inline-flex items-center gap-1.5 rounded-control bg-[var(--color-card)] px-2.5 py-1 text-sm font-semibold" style={{ color: configTextColor(colorOf(result.level)) }}>
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: colorOf(result.level) }} aria-hidden="true" />
               {result.level}
             </span>

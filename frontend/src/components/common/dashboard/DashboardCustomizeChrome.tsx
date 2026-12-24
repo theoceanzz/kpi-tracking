@@ -128,7 +128,7 @@ function SaveStatusLabel({ status, onRetry }: { status?: AutosaveStatus; onRetry
     <span
       className={cn(
         'flex items-center gap-1.5 text-xs font-medium transition-opacity',
-        status === 'saved' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
+        status === 'saved' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400'
       )}
       aria-live="polite"
     >
@@ -445,7 +445,7 @@ export default function DashboardCustomizeChrome({
     <div {...tourAnchor('widgets.config')} className="w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] shadow-lg overflow-hidden flex flex-col max-h-[calc(100vh-8rem)]" style={{ width: pushing ? undefined : PANEL_W }}>
       <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--color-border)] shrink-0">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{t('DashboardCustomizeChrome.chartSettings')}</p>
+          <p className="text-xs font-medium tracking-wide text-slate-500">{t('DashboardCustomizeChrome.chartSettings')}</p>
           <p className="font-semibold text-sm truncate text-[var(--color-foreground)]">{configWidget.title}</p>
         </div>
         <button onClick={closeConfig} aria-label={t('DashboardCustomizeChrome.closeSettings')} className="p-2 rounded-lg hover:bg-[var(--color-accent)] cursor-pointer shrink-0">
@@ -601,7 +601,7 @@ export default function DashboardCustomizeChrome({
             {/* Bố cục gợi ý — lối tắt cho người không muốn tự dựng từng ô */}
             {presets?.length ? (
               <div {...tourAnchor('widgets.library.presets')} className="mb-6">
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">{t('DashboardCustomizeChrome.suggestedLayouts')}</p>
+                <p className="text-xs font-medium tracking-wide text-slate-500 mb-3">{t('DashboardCustomizeChrome.suggestedLayouts')}</p>
                 <div className="flex flex-wrap gap-2">
                   {presets.map(p => (
                     <button
@@ -651,7 +651,7 @@ export default function DashboardCustomizeChrome({
                 )}
                 {groupedCatalog.map(([groupLabel, entries]) => (
                   <section key={groupLabel} id={`chart-group-${slug(groupLabel)}`} className="scroll-mt-2">
-                    <h4 className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">{groupLabel}</h4>
+                    <h4 className="text-xs font-medium tracking-wide text-slate-500 mb-3">{groupLabel}</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {entries.map(({ template, icon, description, preview }) => {
                         // "Đã thêm" phải tính cả trạng thái hiện/ẩn: widget mặc định ẩn vẫn nằm

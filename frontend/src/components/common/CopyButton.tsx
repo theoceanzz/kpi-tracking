@@ -72,7 +72,7 @@ export function CopyButton({ targetRef, className, label }: CopyButtonProps) {
       title={t('CopyButton.copyImageToTheClipboard')}
     >
       {isCopying ? <Loader2 size={16} className="animate-spin text-[var(--color-primary)]" /> : <Copy size={16} />}
-      {label && <span className="text-xs font-semibold uppercase tracking-tight">{label}</span>}
+      {label && <span className="text-xs font-semibold tracking-tight">{label}</span>}
     </button>
   )
 }

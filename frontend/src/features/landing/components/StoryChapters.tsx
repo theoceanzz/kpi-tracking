@@ -77,12 +77,13 @@ function Chapter({
   const { t } = useTranslation('landing')
   return (
     <section className={cn('relative border-t border-slate-200 px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36', flip && 'lp-section-alt')}>
-      <div className="lp-dots pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_50%_60%_at_50%_50%,#000,transparent)]" />
+      <div className="lp-dots pointer-events-none absolute inset-0 -z-10" />
       <div className={cn('mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16', flip && 'lg:grid-cols-[3fr_2fr] lg:[&>*:first-child]:order-2')}>
         <div>
           <Reveal>
+            {/* Số chương khổng lồ mờ 6% đã bỏ (Impeccable `low-contrast` 1.1:1): nó là chữ thật
+                nhưng gần như vô hình, mà nhãn ngay cạnh đã ghi "Chương N" rồi. */}
             <div className="mb-5 flex items-center gap-4">
-              <span className="text-6xl font-black leading-none text-slate-900/[0.06] sm:text-7xl">{no}</span>
               <Eyebrow>{t('StoryChapters.chapter')} {no} · {eyebrow}</Eyebrow>
             </div>
           </Reveal>
@@ -98,7 +99,7 @@ function Chapter({
               <ul className="mt-4 space-y-2.5 pb-1">
                 {bullets.map((b) => (
                   <li key={b} className="flex items-center gap-3 text-sm font-semibold text-slate-700 sm:text-base">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                     </span>
                     {b}

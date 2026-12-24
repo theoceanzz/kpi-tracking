@@ -28,7 +28,7 @@ export function DashboardFilterWidget({ scope }: { scope: FilterScope }) {
           <SlidersHorizontal size={18} aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <h3 className="text-section-title text-[var(--color-foreground)] leading-tight">{title}</h3>
+          <h2 className="text-section-title text-[var(--color-foreground)] leading-tight">{title}</h2>
           <p className="text-xs text-[var(--color-muted-foreground)] font-medium mt-0.5">{hint}</p>
         </div>
       </div>

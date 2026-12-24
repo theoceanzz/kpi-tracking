@@ -27,13 +27,13 @@ export const STATUS_CONFIG = perLanguage((): Record<KpiStatus, { label: string; 
   },
   PENDING_APPROVAL: { 
     label: i18n.t('common:utils.pendingApproval'), 
-    color: 'text-amber-600 dark:text-amber-400', 
+    color: 'text-amber-700 dark:text-amber-400', 
     bgColor: 'bg-amber-100 border-amber-200 dark:bg-amber-900/30 dark:border-amber-900/40', 
     icon: Clock 
   },
   APPROVED: { 
     label: i18n.t('common:utils.approved'), 
-    color: 'text-emerald-600 dark:text-emerald-400', 
+    color: 'text-emerald-700 dark:text-emerald-400', 
     bgColor: 'bg-emerald-100 border-emerald-200 dark:bg-emerald-900/30 dark:border-emerald-900/40', 
     icon: CheckCircle2 
   },

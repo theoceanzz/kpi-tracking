@@ -260,7 +260,7 @@ function SubmissionBarPanel({
 const BADGE_STYLES: Record<string, string> = {
   violet: 'bg-indigo-50 text-[var(--color-primary)] border-indigo-200 dark:bg-indigo-900/20 dark:text-indigo-400 dark:border-indigo-900/40',
   slate: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-  blue: 'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-900/40',
+  blue: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-900/40',
 }
 function ContextBadge({ color, label }: { color: keyof typeof BADGE_STYLES; label: string }) {
   return (
@@ -350,7 +350,7 @@ export default function OrgUnitKpiDrawer({
     setActiveAssignees(prev => prev.includes(uid) ? prev.filter(x => x !== uid) : [...prev, uid])
 
   const kpiTypeBadge = data?.isBonusKpi
-    ? { label: t('OrgUnitKpiDrawer.bonusKpi'), cls: 'bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/30' }
+    ? { label: t('OrgUnitKpiDrawer.bonusKpi'), cls: 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/30' }
     : data?.isReverseKpi
     ? { label: t('OrgUnitKpiDrawer.inverseKpi'), cls: 'bg-indigo-100 dark:bg-indigo-900/40 text-[var(--color-primary)] dark:text-indigo-400 border-indigo-200 dark:border-[var(--color-primary)]/30' }
     : { label: t('OrgUnitKpiDrawer.regularKpi'), cls: 'bg-[var(--color-muted)] text-[var(--color-muted-foreground)] border-slate-200 dark:border-slate-700' }

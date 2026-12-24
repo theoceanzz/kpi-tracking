@@ -51,7 +51,7 @@ export default function UnitPeriodHeatmapWidget({ scope, meta }: {
         <table className="w-full border-separate border-spacing-[2px]">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 bg-[var(--color-card)] px-2 py-1 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <th className="sticky left-0 z-10 bg-[var(--color-card)] px-2 py-1 text-left text-xs font-semibold tracking-wide text-slate-500">
                 {t('leaderboard.unit')}
               </th>
               {periods.map(p => (
@@ -97,7 +97,7 @@ export default function UnitPeriodHeatmapWidget({ scope, meta }: {
       </div>
 
       {/* Chú giải: không có chú giải thì dải màu chỉ là trang trí. */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-slate-400">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-500">
         <span>{t('leaderboard.heatmapLegend')}</span>
         {[20, 50, 70, 90, 110].map(v => (
           <span key={v} className="inline-flex items-center gap-1">

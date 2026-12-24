@@ -81,19 +81,19 @@ Chỉ ở rãnh dọc, icon, nhãn, viền của khu vực trợ lý. Khi primar
 
 ## 3. Chữ
 
-Inter giữ lại có chủ đích: đủ dấu tiếng Việt ở mọi độ đậm, có số tabular, đang chạy
-nên không rủi ro vỡ layout. Phân cấp đến từ **cỡ + đậm + màu**, không từ đổi font.
+Chữ cái dùng Be Vietnam Pro, riêng chữ số lấy từ Inter (`KeyGo Numerals` trong `index.css`) vì
+Be Vietnam Pro không có số tabular. Phân cấp đến từ **cỡ + đậm + màu**, không từ chữ hoa hay đổi font.
 Thang đậm chỉ còn 400 / 500 / 600 / 700 (`font-black`, `font-extrabold` bị ép về 700
-vì Inter chỉ nạp tới 700 — trước giờ trình duyệt vẫn giả lập).
+vì font chỉ nạp tới 700 — trước giờ trình duyệt vẫn giả lập).
 
 | Utility | Cỡ / dòng | Đậm | Ghi chú |
 |---|---|---|---|
 | `text-page-title` | 22 / 28 | 600 | h1, `PageHeader`, `WorkspaceHeader`; tracking −0.01em |
-| `text-section-title` | 16 / 24 | 600 | h3 card, tiêu đề widget, hộp thoại |
+| `text-section-title` | 18 / 26 | 600 | h2 card, tiêu đề widget, hộp thoại |
 | `text-label` | 13 / 16 | 500 | nhãn form |
 | body | 14 / 20 | 400 | mặc định trên `body` |
 | `text-caption` | 12 / 16 | 400 | phụ chú, màu muted |
-| `text-eyebrow` | 11 / 16 | 500 | nhãn chữ hoa nhỏ (đầu cột, nhãn thẻ số liệu); thay cho `text-[10px] font-black uppercase tracking-widest` |
+| `text-eyebrow` | 12 / 16 | 600 | nhãn nhỏ, KHÔNG viết hoa toàn bộ (đầu cột, nhãn thẻ số liệu); thay cho `text-[10px] font-black uppercase tracking-widest` |
 | `text-stat` | 28 / 32 | 600 | số liệu lớn; tabular; tracking −0.02em |
 
 `<table>` và `<dd>` bật `tabular-nums` toàn cục.

@@ -342,7 +342,7 @@ export default function RoleManagementPage() {
                             info.color === 'amber' ? "bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning-border)]" :
                             "bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]"
                           )}>
-                            <div className={cn("w-1.5 h-1.5 rounded-full animate-pulse", 
+                            <div className={cn("w-1.5 h-1.5 rounded-full", 
                               info.color === 'rose' ? "bg-[var(--color-error-solid)]" : 
                               info.color === 'amber' ? "bg-[var(--color-warning-solid)]" : "bg-[var(--color-success-solid)]"
                             )} />

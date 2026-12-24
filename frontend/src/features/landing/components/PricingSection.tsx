@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Check, Key, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Eyebrow, Headline, Lead, MoreToggle, Reveal } from "./primitives";
+import { Headline, Lead, MoreToggle, Reveal } from "./primitives";
 import { useTranslation } from 'react-i18next'
 import i18n from 'i18next'
 import { perLanguage } from '@/i18n/perLanguage'
@@ -65,15 +65,13 @@ export function PricingSection() {
       className="relative scroll-mt-24 overflow-hidden border-t border-slate-200 px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36"
     >
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="lp-aurora left-[20%] top-[20%] h-[360px] w-[600px] bg-sky-200 opacity-60" />
       </div>
       <div className="mx-auto max-w-[1440px]">
         <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-          <Reveal>
-            <Eyebrow className="justify-center">{t('PricingSection.pricing')}</Eyebrow>
-          </Reveal>
+          {/* Nhãn "Bảng giá" phía trên tiêu đề đã bỏ (Impeccable `kicker-above-heading`):
+              nó chỉ lặp lại tiêu đề ngay dưới và đẩy tiêu đề thật xuống. */}
           <Reveal delay={100}>
-            <Headline className="mt-4">
+            <Headline>
               {t('PricingSection.chooseAPlanBy')} <em>{t('PricingSection.your')}</em> {t('PricingSection.size')}
             </Headline>
           </Reveal>
@@ -100,17 +98,17 @@ export function PricingSection() {
                 )}
               >
                 {p.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow-lg">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-700 px-3 py-1 text-xs font-bold tracking-wide text-white">
                     {t('PricingSection.mostPopular')}
                   </div>
                 )}
-                <div className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                <div className="text-sm font-bold tracking-wide text-slate-600">
                   {p.tier}
                 </div>
                 <div className="mt-2 text-4xl font-black text-slate-900">
                   {t('PricingSection.contact')}
                 </div>
-                <p className="mt-2 text-sm text-slate-500">{p.who}</p>
+                <p className="mt-2 text-sm text-slate-600">{p.who}</p>
 
                 {/* Chỉ hiện 4 dòng đầu, phần còn lại sau nút "Xem đầy đủ" */}
                 <ul className="mt-6 space-y-3">
@@ -135,7 +133,7 @@ export function PricingSection() {
                   className={cn(
                     "mt-8 rounded-2xl py-3.5 text-center text-sm font-bold transition-all active:scale-95",
                     p.popular
-                      ? "bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50"
+                      ? "bg-blue-700 text-white hover:bg-blue-800"
                       : "border border-slate-200 bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700",
                   )}
                 >
@@ -156,9 +154,9 @@ function FeatureRow({ f }: { f: Feature }) {
       <span
         className={cn(
           "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
-          f.included === true && "bg-emerald-50 text-emerald-600",
-          f.included === false && "bg-slate-100 text-slate-400",
-          typeof f.included === "string" && "bg-amber-50 text-amber-600",
+          f.included === true && "bg-emerald-50 text-emerald-700",
+          f.included === false && "bg-slate-100 text-slate-600",
+          typeof f.included === "string" && "bg-amber-50 text-amber-700",
         )}
       >
         {f.included === true ? (
@@ -172,13 +170,13 @@ function FeatureRow({ f }: { f: Feature }) {
       <span
         className={cn(
           f.included === false
-            ? "text-slate-400 line-through"
+            ? "text-slate-500 line-through"
             : "text-slate-700",
         )}
       >
         {f.text}
         {typeof f.included === "string" && (
-          <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-600">
+          <span className="ml-1.5 text-xs font-bold text-amber-700">
             ({f.included})
           </span>
         )}

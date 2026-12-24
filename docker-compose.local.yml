@@ -1,0 +1,126 @@
+# Bộ compose CHẠY MÁY LẬP TRÌNH — tách hẳn khỏi docker-compose.yml (bản đó dành cho Coolify:
+# cần mạng ngoài `coolify`, nhãn traefik, và bắt buộc khai DB_PASSWORD / JWT_SECRET /
+# DATA_ENCRYPTION_KEY). File này tự đủ: `docker compose -f docker-compose.local.yml up -d --build`.
+#
+# CỔNG đã chọn để KHÔNG đụng các stack khác đang chạy trên máy:
+#   cms-keyperson : 3000, 8080, 8333, 5432, 6379, 1025, 8025
+#   cms-ga4       : 3010, 5442, 8090, 6389, 8343, 1035, 8035
+#   KeyGo (file này): frontend 3100 · backend 8082 · PostgreSQL 5434
+# Đổi cổng bằng biến môi trường: KEYGO_WEB_PORT / KEYGO_API_PORT / KEYGO_DB_PORT.
+#
+# Mọi cổng đều bind 127.0.0.1 — stack dev không mở ra mạng LAN.
+
+name: keygo
+
+services:
+  keygo-db:
+    # Cùng image với prod: pgvector = postgres:15 + extension vector, kho vector RAG nằm chung
+    # DB ứng dụng nên không cần container thứ hai.
+    image: pgvector/pgvector:pg15
+    container_name: keygo-db
+    ports:
+      - "127.0.0.1:${KEYGO_DB_PORT:-5434}:5432"
+    environment:
+      POSTGRES_DB: kpitracking
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${KEYGO_DB_PASSWORD:-123456}
+      # BẮT BUỘC +07. `V2__seed_data.sql` sinh 12 kỳ bằng
+      # generate_series('2025-07-01 00:00:00+07' … '2026-03-01 00:00:00+07'): chạy trong phiên UTC
+      # thì mốc cuối lùi về 2026-02-28 17:00 ⇒ to_char(d,'YYYYMM') ra 202602, mất hẳn kỳ
+      # "Tháng 3/2026" và V53 (seed BSC) chết vì khoá ngoại bsc_scorecard_periods.
+      TZ: Asia/Ho_Chi_Minh
+      PGTZ: Asia/Ho_Chi_Minh
+    volumes:
+      - keygo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kpitracking"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    networks: [keygo]
+
+  keygo-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: keygo-backend
+    ports:
+      # 8081 là cổng trong container; ra ngoài đổi sang 8082 để không đụng cms-keyperson (8080).
+      - "127.0.0.1:${KEYGO_API_PORT:-8082}:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      # Cùng múi giờ với DB: hạn nộp, job theo cron và LocalDate.now() đều tính theo giờ VN.
+      TZ: Asia/Ho_Chi_Minh
+      DB_URL: jdbc:postgresql://keygo-db:5432/kpitracking
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${KEYGO_DB_PASSWORD:-123456}
+
+      # Khoá CHỈ DÙNG Ở MÁY DEV. Prod lấy từ Environment Variables của Coolify.
+      JWT_SECRET: ${KEYGO_JWT_SECRET:-ZGV2LW9ubHktc2VjcmV0LWRvLW5vdC11c2UtaW4tcHJvZC1LZXlHby1sb2NhbC1jb21wb3NlLTIwMjYtMTEtMTg=}
+      DATA_ENCRYPTION_KEY: ${KEYGO_DATA_KEY:-ZGV2LW9ubHktZGF0YS1rZXktS2V5R28tbG9jYWwtY29tcG9zZS1kby1ub3QtdXNl}
+
+      # Trình duyệt gọi qua nginx của frontend (http://localhost:3100) nên Origin là cổng đó.
+      # Thiếu dòng này mọi request đăng nhập trả 403 "Invalid CORS request".
+      # 3200 = chỗ cho `npm run dev` chạy song song khi cần sửa giao diện mà không build lại image.
+      CORS_ORIGINS: http://localhost:${KEYGO_WEB_PORT:-3100},http://127.0.0.1:${KEYGO_WEB_PORT:-3100},http://localhost:3200
+      APP_FRONTEND_URL: http://localhost:${KEYGO_WEB_PORT:-3100}
+      # http ở máy dev: cookie Secure sẽ không bao giờ được gửi đi.
+      COOKIE_SECURE: "false"
+      # Rỗng = host-only; SPA và API chung một host (nginx) nên không cần domain gốc.
+      COOKIE_DOMAIN: ""
+      COOKIE_SAME_SITE: Lax
+      SWAGGER_ENABLED: "true"
+
+      # Không có tài khoản Cloudinary ở máy dev: giữ tệp trên volume trong container.
+      DOCUMENTS_STORAGE: local
+      DOCUMENTS_STORAGE_DIR: /app/data/documents
+      RAG_IMAGE_STORE: local
+      RAG_ASSETS_DIR: /app/data/rag-assets
+
+      # Kho vector dùng chung DB ứng dụng (giống prod).
+      RAG_PG_HOST: keygo-db
+      RAG_PG_PORT: "5432"
+      RAG_PG_DATABASE: kpitracking
+      RAG_PG_USER: postgres
+      RAG_PG_PASSWORD: ${KEYGO_DB_PASSWORD:-123456}
+
+      # Khoá AI/mail để trống — K.AI và gửi thư sẽ báo lỗi, phần còn lại chạy bình thường.
+      HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    volumes:
+      - keygo_rag_assets:/app/data/rag-assets
+      - keygo_documents:/app/data/documents
+    depends_on:
+      keygo-db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      keygo:
+        # `frontend/nginx.conf` (dùng chung với prod) proxy thẳng tới http://backend:8081,
+        # nên container này phải trả lời cả tên `backend` trong mạng.
+        aliases: [backend]
+
+  keygo-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: keygo-frontend
+    ports:
+      - "127.0.0.1:${KEYGO_WEB_PORT:-3100}:80"
+    depends_on:
+      - keygo-backend
+    restart: unless-stopped
+    networks: [keygo]
+
+networks:
+  keygo:
+    name: keygo-net
+
+volumes:
+  keygo_pgdata:
+  keygo_rag_assets:
+  keygo_documents:

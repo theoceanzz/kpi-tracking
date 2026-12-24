@@ -62,7 +62,7 @@ export default function ScopeSelectItems<T extends DatedScope>({
         <>
           {upcoming.length > 0 && <SelectSeparator />}
           {showPast && (
-            <div className="text-eyebrow px-2 py-1">
+            <div className="text-eyebrow px-2 py-1 first-letter:uppercase">
               {noun} {t('ScopeSelectItems.past')}
             </div>
           )}

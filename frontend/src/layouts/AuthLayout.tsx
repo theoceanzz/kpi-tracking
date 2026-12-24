@@ -25,10 +25,10 @@ export default function AuthLayout() {
 
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1] mb-6">
             Key Insights.<br/>
-            <span className="text-white/60">Go Smarter.</span>
+            <span className="text-blue-200">Go Smarter.</span>
           </h1>
           
-          <p className="text-lg text-white/75 mb-12 leading-relaxed max-w-md">
+          <p className="text-lg text-blue-100 mb-12 leading-relaxed max-w-md">
             {t('AuthLayout.aModernGoalPerformanceManagementPlatform')}
           </p>
 
@@ -39,8 +39,8 @@ export default function AuthLayout() {
               t('AuthLayout.automatedKpiApprovalCycle'),
               t('AuthLayout.automaticReportsWithVisualCharts')
             ].map((feature, idx) => (
-               <div key={idx} className="flex items-center gap-3 text-white/90 font-medium bg-white/5 border border-white/15 w-fit px-4 py-2.5 rounded-full">
-                  <CheckCircle2 size={18} className="text-white/80" aria-hidden="true" />
+               <div key={idx} className="flex items-center gap-3 text-white font-medium bg-white/10 border border-white/25 w-fit px-4 py-2.5 rounded-full">
+                  <CheckCircle2 size={18} className="text-blue-200" aria-hidden="true" />
                   {feature}
                </div>
             ))}

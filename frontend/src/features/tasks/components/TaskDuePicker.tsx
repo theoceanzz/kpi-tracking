@@ -170,7 +170,7 @@ function TimeColumn({ label, values, value, onPick }: {
   }, [value])
   return (
     <div className="flex flex-1 flex-col">
-      <span className="pb-1 text-center text-[10px] uppercase tracking-wide text-[var(--color-subtle-foreground)]">{label}</span>
+      <span className="pb-1 text-center text-xs tracking-wide text-[var(--color-subtle-foreground)]">{label}</span>
       <div ref={ref} className="relative h-28 overflow-y-auto overscroll-contain sm:h-[244px] [scrollbar-width:thin]">
         {values.map((v) => (
           <button key={v} type="button" data-selected={v === value} onClick={() => onPick(v)}

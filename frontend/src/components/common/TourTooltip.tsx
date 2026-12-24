@@ -46,7 +46,7 @@ export function TourTooltip({ step, tooltipProps }: TooltipRenderProps) {
       )}
     >
       <div className="shrink-0 flex items-start justify-between gap-3 px-5 pt-4">
-        {step.title && <h3 className="text-base font-semibold leading-snug tracking-tight">{step.title}</h3>}
+        {step.title && <h2 className="text-section-title">{step.title}</h2>}
         <button
           type="button"
           onClick={close}

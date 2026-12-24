@@ -61,7 +61,7 @@ export default function ObjectiveDetailPanel({ itemId, scope, onClose }: {
             {num(o?.actualValue)} / {num(o?.targetValue)}{o?.unit ? ` ${o.unit}` : ''}
           </span>
           <span className={cn('text-xs font-medium', tone.text)}>{t(statusLabelKey(o?.status ?? 'NO_DATA'))}</span>
-          {o?.provisional && <span className="text-xs font-medium text-amber-600">{t('goalGraph.draftResult')}</span>}
+          {o?.provisional && <span className="text-xs font-medium text-amber-700">{t('goalGraph.draftResult')}</span>}
         </div>
 
         {isLoading && <p className="text-xs text-slate-400">{t('goalGraph.loading')}</p>}
@@ -107,7 +107,7 @@ function Section({ title, empty, emptyText, children }: {
 }) {
   return (
     <section>
-      <h5 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">{title}</h5>
+      <h5 className="text-xs font-semibold tracking-wide text-slate-500 mb-1.5">{title}</h5>
       {empty ? <p className="text-xs text-slate-400">{emptyText}</p> : <div className="space-y-1">{children}</div>}
     </section>
   )
