@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.util.List;
 import java.util.UUID;
@@ -32,6 +33,7 @@ class RefreshTokenGraceIT {
     @Autowired RefreshTokenService refreshTokenService;
     @Autowired UserRepository userRepository;
     @Autowired JdbcTemplate jdbc;
+    @Autowired TransactionTemplate tx;
 
     private UUID userId;
     private String device;
@@ -120,6 +122,64 @@ class RefreshTokenGraceIT {
             String rb = b.get();
             assertThat(ra).as("hai tab cùng một phiên — cookie về sau cùng vẫn là token hiện hành").isEqualTo(rb);
             assertThat(ra).isEqualTo(currentToken());
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    /** Hai lần đăng nhập ĐẦU TIÊN cùng lúc từ một trình duyệt từng tạo hai dòng, sau đó mọi lần đăng nhập đều 500 (V63). */
+    @Test
+    void twoFirstLoginsAtTheSameMoment_keepOneRow_andBothCookiesWork() throws Exception {
+        List<String> tokens = loginTwiceAtOnce();
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM refresh_tokens WHERE device_info = ?", Integer.class, device)).isEqualTo(1);
+        assertBothUsable(tokens);
+        assertThat(login()).as("vẫn đăng nhập tiếp được").isEqualTo(currentToken());
+    }
+
+    /** Đã có phiên mà đăng nhập lại hai lần cùng lúc: không lượt nào được cầm token đã bị lượt kia ghi đè mất. */
+    @Test
+    void twoRepeatLoginsAtTheSameMoment_bothCookiesWork() throws Exception {
+        login();
+        assertBothUsable(loginTwiceAtOnce());
+    }
+
+    /** Lượt commit sau giữ token hiện hành, lượt trước còn trong ân hạn. Thử lượt trước TRƯỚC: thử token hiện hành là xoay thêm. */
+    private void assertBothUsable(List<String> tokens) {
+        String current = currentToken();
+        assertThat(tokens).contains(current).doesNotHaveDuplicates();
+        String earlier = tokens.get(0).equals(current) ? tokens.get(1) : tokens.get(0);
+        assertThat(authService.refreshToken(List.of(earlier)).getRefreshToken()).as("lượt trước nhận phiên hiện tại").isEqualTo(current);
+        assertThat(authService.refreshToken(List.of(current)).getRefreshToken()).isNotBlank();
+    }
+
+    @Test
+    void loginAfterLogout_doesNotReviveRevokedToken() {
+        String t1 = login();
+        authService.logout(t1);
+        String t2 = login();
+
+        assertThatThrownBy(() -> authService.refreshToken(List.of(t1))).isInstanceOf(BusinessException.class);
+        assertThat(authService.refreshToken(List.of(t2)).getRefreshToken()).isNotBlank();
+    }
+
+    /** Cả hai lượt đều đã vào hàm trước khi lượt nào commit: ghim bằng cách giữ transaction mở tới khi lượt kia chạy. */
+    private List<String> loginTwiceAtOnce() throws Exception {
+        CountDownLatch go = new CountDownLatch(1);
+        Callable<String> one = () -> {
+            go.await();
+            return tx.execute(st -> {
+                String token = login();
+                try { Thread.sleep(300); } catch (InterruptedException e) { throw new IllegalStateException(e); }
+                return token;
+            });
+        };
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<String> a = pool.submit(one);
+            Future<String> b = pool.submit(one);
+            go.countDown();
+            return List.of(a.get(), b.get());
         } finally {
             pool.shutdownNow();
         }
