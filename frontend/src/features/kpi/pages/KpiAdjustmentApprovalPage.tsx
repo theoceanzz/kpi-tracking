@@ -598,7 +598,7 @@ export default function KpiAdjustmentApprovalPage() {
               </SelectContent>
             </Select>
             <Select value={selectedKeyResultId} onValueChange={(v) => { setSelectedKeyResultId(v); setPage(0) }} disabled={selectedObjectiveId === 'ALL'}>
-              <SelectTrigger className="w-full sm:w-auto sm:min-w-56" aria-label={t('KpiAdjustmentApprovalPage.keyResult')}><SelectValue placeholder={t('KpiAdjustmentApprovalPage.keyResult')} /></SelectTrigger>
+              <SelectTrigger className="w-full sm:w-auto sm:min-w-48" aria-label={t('KpiAdjustmentApprovalPage.keyResult')}><SelectValue placeholder={t('KpiAdjustmentApprovalPage.keyResult')} /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="ALL">{t('KpiAdjustmentApprovalPage.allResults')}</SelectItem>
                 {keyResults.map(kr => <SelectItem key={kr.id} value={kr.id}>{kr.code} · {kr.name}</SelectItem>)}

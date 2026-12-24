@@ -3,13 +3,9 @@ package com.kpitracking.service.auth;
 import com.kpitracking.i18n.ErrorMessages;
 import com.kpitracking.config.JwtConfig;
 import com.kpitracking.entity.auth.RefreshToken;
-import com.kpitracking.entity.user.User;
 import com.kpitracking.exception.BusinessException;
 import com.kpitracking.exception.ErrorCode;
-import com.kpitracking.exception.ResourceNotFoundException;
-import com.kpitracking.i18n.Terms;
 import com.kpitracking.repository.auth.RefreshTokenRepository;
-import com.kpitracking.repository.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,7 +19,6 @@ import java.util.UUID;
 public class RefreshTokenService {
 
     private final RefreshTokenRepository refreshTokenRepository;
-    private final UserRepository userRepository;
     private final JwtConfig jwtConfig;
 
     /**
@@ -55,36 +50,13 @@ public class RefreshTokenService {
         if (device.length() > 255) {
             device = device.substring(0, 255);
         }
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException(Terms.of("resource.user"), "id", userId));
-
-        java.util.Optional<RefreshToken> existingTokenOpt = refreshTokenRepository.findByUserIdAndDeviceInfo(userId, device);
-        
-        RefreshToken refreshToken;
-        if (existingTokenOpt.isPresent()) {
-            refreshToken = existingTokenOpt.get();
-            // Giữ token cũ thêm một chút (ân hạn) — chỉ khi nó còn hiệu lực, không "hồi sinh" token đã thu hồi.
-            if (!Boolean.TRUE.equals(refreshToken.getRevoked()) && refreshToken.getExpiresAt().isAfter(Instant.now())) {
-                refreshToken.setPreviousToken(refreshToken.getToken());
-                refreshToken.setPreviousValidUntil(Instant.now().plus(GRACE));
-            } else {
-                refreshToken.setPreviousToken(null);
-                refreshToken.setPreviousValidUntil(null);
-            }
-            refreshToken.setToken(UUID.randomUUID().toString());
-            refreshToken.setExpiresAt(Instant.now().plusMillis(jwtConfig.getRefreshTokenExpiry()));
-            refreshToken.setRevoked(false);
-        } else {
-            refreshToken = RefreshToken.builder()
-                    .user(user)
-                    .token(UUID.randomUUID().toString())
-                    .expiresAt(Instant.now().plusMillis(jwtConfig.getRefreshTokenExpiry()))
-                    .deviceInfo(device)
-                    .revoked(false)
-                    .build();
-        }
-
-        return refreshTokenRepository.save(refreshToken);
+        Instant now = Instant.now();
+        refreshTokenRepository.issue(userId, device, UUID.randomUUID().toString(),
+                now.plusMillis(jwtConfig.getRefreshTokenExpiry()), now, now.plus(GRACE));
+        RefreshToken refreshToken = refreshTokenRepository.findByUserIdAndDeviceInfo(userId, device).orElseThrow();
+        // Lượt làm mới phiên đã nạp dòng này trước khi xoay: bản trong bộ nhớ còn giữ token cũ.
+        entityManager.refresh(refreshToken);
+        return refreshToken;
     }
 
     /**

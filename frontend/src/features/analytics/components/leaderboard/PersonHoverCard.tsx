@@ -179,7 +179,7 @@ function Trend({ data }: { data: PersonDetail }) {
 
   return (
     <div>
-      <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+      <p className="mb-0.5 text-xs font-semibold tracking-wide text-slate-500">
         {t('detail.performanceAxis')}
       </p>
       {/* Khung hẹp: chỉ giữ mốc đầu và mốc cuối trên trục, không thì 12 tên đợt đè lên nhau. */}

@@ -5,6 +5,7 @@ import { useOrganization } from '@/features/orgunits/hooks/useOrganization'
 import DashboardCustomizeChrome, { DashboardEditToolbar } from '@/components/common/dashboard/DashboardCustomizeChrome'
 import { DashboardToolbarPortal } from '@/components/common/dashboard/DashboardToolbarSlot'
 import { useDashboardLayout } from '@/components/common/dashboard/useDashboardLayout'
+import { cn } from '@/lib/utils'
 import { useTourScope } from '@/hooks/useTourScope'
 import { tourAnchor } from '@/components/common/tours/anchors'
 import { POSITION_LABEL } from '../hooks/useViewerPosition'
@@ -98,14 +99,18 @@ function RoleDashboardGrid({ scope, organization }: {
   // Giữ định danh: lưới cache phần tử từng ô theo hàm này.
   const renderWidget = useCallback((w: DashboardWidget) => renderAnalyticsWidget(w.i, flags, viewer), [flags, viewer])
 
+  const toolbar = (display: string) => (
+    <div {...tourAnchor('dashboard.toolbar')} className={cn('items-center gap-2', display)}>
+      <AiShortcutButton size="sm" label={t('RoleDashboard.toDo')} prompt={aiShortcuts.myTasks()} title={t('RoleDashboard.kAiGathersTheWorkWaiting')} />
+      <DashboardEditToolbar api={dash} variant="outline" />
+    </div>
+  )
+
   return (
     <div className="max-w-[1600px] mx-auto space-y-6">
-      <DashboardToolbarPortal>
-        <div {...tourAnchor('dashboard.toolbar')} className="flex items-center gap-2">
-          <AiShortcutButton size="sm" label={t('RoleDashboard.toDo')} prompt={aiShortcuts.myTasks()} title={t('RoleDashboard.kAiGathersTheWorkWaiting')} />
-          <DashboardEditToolbar api={dash} />
-        </div>
-      </DashboardToolbarPortal>
+      {/* Từ `sm` cụm nút nằm trên header; điện thoại thì đứng đầu trang vì header không đủ chỗ. */}
+      <DashboardToolbarPortal>{toolbar('hidden sm:flex')}</DashboardToolbarPortal>
+      {toolbar('flex justify-between sm:hidden')}
 
       {/* Luồng bắt buộc, không phải widget: nhắc tự đánh giá khi một kỳ vừa hoàn tất.
           Đứng TRÊN lưới widget vì nó là việc đang chờ người dùng, không phải số liệu để ngắm. */}

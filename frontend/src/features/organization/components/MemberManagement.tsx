@@ -347,7 +347,7 @@ export function MemberManagement({ orgUnitId }: MemberManagementProps) {
             <Users className="w-4 h-4 md:w-6 md:h-6 text-[var(--color-info)]" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-section-title md:text-lg text-[var(--color-foreground)] whitespace-nowrap">{t('MemberManagement.peopleManagement')}</h2>
+            <h2 className="text-section-title md:text-lg md:whitespace-nowrap text-[var(--color-foreground)]">{t('MemberManagement.peopleManagement')}</h2>
             <p className="text-eyebrow md:text-xs text-[var(--color-muted-foreground)] truncate">{groupedMembers.length} {t('MemberManagement.employees')} {members.length} {t('MemberManagement.permissions')}</p>
           </div>
         </div>
@@ -391,7 +391,7 @@ export function MemberManagement({ orgUnitId }: MemberManagementProps) {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[var(--color-muted)] text-eyebrow border-b">
-                    <th className="px-8 py-5 w-10">
+                    <th className="w-10 py-4 pl-8 pr-2">
                       <input 
                         type="checkbox"
                         className="w-4 h-4 rounded border-[var(--color-border-strong)] text-[var(--color-info)] focus:ring-[var(--color-info-solid)]"
@@ -405,15 +405,15 @@ export function MemberManagement({ orgUnitId }: MemberManagementProps) {
                         }}
                       />
                     </th>
-                    <th className="px-8 py-5">{t('MemberManagement.people')}</th>
-                    <th className="px-8 py-5">{t('MemberManagement.rolesHeld')}</th>
-                    <th className="px-8 py-5 text-right">{t('MemberManagement.actions')}</th>
+                    <th className="px-4 py-4">{t('MemberManagement.people')}</th>
+                    <th className="whitespace-nowrap px-4 py-4">{t('MemberManagement.rolesHeld')}</th>
+                    <th className="whitespace-nowrap py-4 pl-4 pr-8 text-right">{t('MemberManagement.actions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border)]">
                   {groupedMembers.map((member) => (
                     <tr key={member.userId} className={`hover:bg-gray-50/50 transition-colors group ${selectedMemberIds.includes(member.userId) ? 'bg-[var(--color-info-bg)]' : ''}`}>
-                      <td className="px-8 py-5">
+                      <td className="py-4 pl-8 pr-2">
                         <input 
                           type="checkbox"
                           className="w-4 h-4 rounded border-[var(--color-border-strong)] text-[var(--color-info)] focus:ring-[var(--color-info-solid)]"
@@ -427,7 +427,7 @@ export function MemberManagement({ orgUnitId }: MemberManagementProps) {
                           }}
                         />
                       </td>
-                      <td className="px-8 py-5">
+                      <td className="px-4 py-4">
                         <div className="flex items-center space-x-3">
                             <UserAvatar
                                 fullName={member.userFullName}
@@ -444,10 +444,10 @@ export function MemberManagement({ orgUnitId }: MemberManagementProps) {
                             </div>
                         </div>
                       </td>
-                      <td className="px-8 py-5">
+                      <td className="px-4 py-4">
                         <div className="flex flex-wrap gap-2">
                           {member.assignments.map((asgn) => (
-                            <span key={asgn.roleId} className="inline-flex items-center px-3 py-1.5 rounded-full bg-[var(--color-card)] border border-[var(--color-border)] text-[var(--color-foreground)] text-xs font-semibold shadow-sm group/badge hover:border-[var(--color-error-border)] hover:bg-[var(--color-error-bg)] transition-all">
+                            <span key={asgn.roleId} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-full bg-[var(--color-card)] border border-[var(--color-border)] text-[var(--color-foreground)] text-xs font-semibold shadow-sm group/badge hover:border-[var(--color-error-border)] hover:bg-[var(--color-error-bg)] transition-all">
                               <Shield className="w-3 h-3 mr-2 text-[var(--color-info)] group-hover/badge:text-[var(--color-error)]" />
                               {asgn.roleName}
                               <button 
@@ -460,7 +460,7 @@ export function MemberManagement({ orgUnitId }: MemberManagementProps) {
                           ))}
                         </div>
                       </td>
-                      <td className="px-8 py-5 text-right flex items-center justify-end space-x-2">
+                      <td className="py-4 pl-4 pr-8 text-right flex items-center justify-end space-x-2">
                         <Button variant="ghost" size="icon" aria-label={t('MemberManagement.manageRoles')} onClick={() => {
                              setSelectedRole(null)
                              setShowManageModal(member)
@@ -512,7 +512,7 @@ export function MemberManagement({ orgUnitId }: MemberManagementProps) {
 
                   <div className="flex flex-wrap gap-2 pl-7">
                     {member.assignments.map((asgn) => (
-                      <span key={asgn.roleId} className="inline-flex items-center px-3 py-1.5 rounded-full bg-[var(--color-card)] border border-[var(--color-border)] text-[var(--color-foreground)] text-xs font-semibold shadow-sm">
+                      <span key={asgn.roleId} className="inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-full bg-[var(--color-card)] border border-[var(--color-border)] text-[var(--color-foreground)] text-xs font-semibold shadow-sm">
                         <Shield className="w-3 h-3 mr-2 text-[var(--color-info)]" />
                         {asgn.roleName}
                         <button

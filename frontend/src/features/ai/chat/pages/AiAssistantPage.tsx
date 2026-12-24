@@ -574,7 +574,7 @@ export default function AiAssistantPage() {
                   </div>
                 ) : isFresh ? (
                   <div className="flex min-h-[46vh] flex-col items-center justify-center px-2 text-center">
-                    <h2 className="text-balance text-[28px] font-semibold leading-tight text-[var(--color-ai)] sm:text-[34px]">
+                    <h2 className="text-balance text-[28px] font-semibold leading-tight text-[var(--color-primary)] sm:text-[34px]">
                       {t('AiAssistantPage.hello')} {givenName(user?.fullName)},<br />{t('AiAssistantPage.whatWouldYouLikeToDo')}
                     </h2>
                     <p className="mt-4 max-w-md text-base text-[var(--color-muted-foreground)]">
@@ -710,7 +710,7 @@ export default function AiAssistantPage() {
                           {[0, 1, 2].map(i => (
                             <span
                               key={i}
-                              className="h-2 w-2 rounded-full bg-[var(--color-ai-line)] animate-bounce motion-reduce:animate-none"
+                              className="h-2 w-2 rounded-full bg-[var(--color-ai-line)] animate-pulse motion-reduce:animate-none"
                               style={{ animationDelay: `${i * 150}ms` }}
                             />
                           ))}
@@ -771,7 +771,7 @@ export default function AiAssistantPage() {
                 </Button>
               </div>
 
-              <div className="flex items-center justify-between mt-1.5 px-1">
+              <div className="flex items-center justify-between mt-1.5">
                 <div className="flex items-center gap-1.5 text-caption">
                   <Database size={12} aria-hidden="true" />
                   {t('AiAssistantPage.dataFromTheOrganizationsKpiSystem')}

@@ -123,9 +123,10 @@ export default function WorkspaceHeader({
 
       {hasBody && (
         <div className="p-5 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          {/* Dải số liệu rộng thì xuống dòng dưới, không ép tiêu đề + mô tả thành cột hẹp. */}
+          <div className="flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center">
             {(title || description) && (
-              <div {...tourAnchor('ws.title')} className="min-w-0">
+              <div {...tourAnchor('ws.title')} className="min-w-0 lg:flex-1 lg:basis-80">
                 {title && (
                   <h1 className="text-page-title">{title}</h1>
                 )}
@@ -143,9 +144,9 @@ export default function WorkspaceHeader({
             )}
 
             {(ctx || stats?.length || actions) && (
-              <div className="flex flex-wrap items-center gap-3 lg:ml-auto lg:justify-end">
+              <div className={cn('flex min-w-0 flex-wrap items-center gap-3', !title && !description && 'lg:ml-auto lg:justify-end')}>
                 {!!stats?.length && (
-                  <dl id="tour-workspace-stats" {...tourAnchor('ws.stats')} className="custom-scrollbar flex max-w-full items-stretch divide-x divide-[var(--color-border)] overflow-x-auto rounded-card border border-[var(--color-border)] bg-[var(--color-muted)]">
+                  <dl id="tour-workspace-stats" {...tourAnchor('ws.stats')} className="custom-scrollbar flex max-w-full items-stretch divide-x divide-[var(--color-border)] overflow-x-auto rounded-card bg-[var(--color-muted)]">
                     {stats.map((stat, i) => {
                       const Icon = stat.icon
                       return (

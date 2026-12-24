@@ -46,9 +46,9 @@ const fmtPct = (v?: number | null) => (v == null ? '—' : `${Math.round(v * 10)
 /** Màu theo mức đạt BSC: dưới sàn, gần đạt, đạt, vượt. */
 const attainColor = (v?: number | null) => {
   if (v == null) return 'text-slate-400'
-  if (v < 70) return 'text-rose-500'
-  if (v < 90) return 'text-amber-500'
-  if (v < 100) return 'text-emerald-500'
+  if (v < 70) return 'text-rose-700 dark:text-rose-400'
+  if (v < 90) return 'text-amber-700 dark:text-amber-400'
+  if (v < 100) return 'text-emerald-700 dark:text-emerald-400'
   return 'text-blue-600 dark:text-blue-400'
 }
 const attainHex = (v?: number | null) => {
@@ -62,9 +62,9 @@ const attainHex = (v?: number | null) => {
 /** Màu theo ngưỡng điểm đánh giá (bảng xếp hạng). */
 const scoreColor = (v?: number | null) => {
   if (v == null) return 'text-slate-400'
-  if (v < 50) return 'text-rose-500'
-  if (v < 70) return 'text-amber-500'
-  if (v < 90) return 'text-emerald-500'
+  if (v < 50) return 'text-rose-700 dark:text-rose-400'
+  if (v < 70) return 'text-amber-700 dark:text-amber-400'
+  if (v < 90) return 'text-emerald-700 dark:text-emerald-400'
   return 'text-blue-600 dark:text-blue-400'
 }
 
@@ -89,8 +89,8 @@ function PeriodNote({ periodName, resultStatus, hasResult }: { periodName?: stri
     <p className="text-xs font-medium text-slate-400">
       {t('bscWidgets.period')} <span className="text-[var(--color-muted-foreground)]">{periodName}</span>
       {!hasResult
-        ? <span className="ml-1.5 text-amber-600">{t('bscWidgets.resultsNotComputed')}</span>
-        : resultStatus === 'DRAFT' ? <span className="ml-1.5 text-amber-600">{t('bscWidgets.draftResultsNotFinalized')}</span> : null}
+        ? <span className="ml-1.5 text-amber-700">{t('bscWidgets.resultsNotComputed')}</span>
+        : resultStatus === 'DRAFT' ? <span className="ml-1.5 text-amber-700">{t('bscWidgets.draftResultsNotFinalized')}</span> : null}
     </p>
   )
 }
@@ -125,7 +125,7 @@ export function BscOverviewMetrics({ filter }: { filter?: PinnedFilter }) {
           </span>
         )}
       </div>
-      <div className="@container grid grid-flow-col auto-cols-[minmax(172px,1fr)] gap-3 overflow-x-auto custom-scrollbar pb-1">
+      <div className="@container -mx-2 grid grid-flow-col auto-cols-[minmax(172px,1fr)] gap-3 overflow-x-auto custom-scrollbar px-2 pb-1">
         <Tile icon={<Gauge size={22} />} label={o?.level === 'UNIT' ? t('bscWidgets.unitBscAchievement') : t('bscWidgets.companyBscAchievement')}>
           <p className={cn('text-2xl font-semibold tabular-nums', attainColor(o?.achievementPercent))}>{fmtPct(o?.achievementPercent)}</p>
           <p className="text-xs font-medium text-slate-400">{o?.itemCount ?? 0} {t('bscWidgets.kpiTarget100')}</p>
@@ -162,10 +162,10 @@ function Tile({ icon, label, tone = 'neutral', children }: {
   icon: React.ReactNode; label: string; tone?: 'neutral' | 'red'; children: React.ReactNode
 }) {
   return (
-    <div className="bg-[var(--color-card)] rounded-widget p-4 @min-[1100px]:p-5 border border-[var(--color-border)] flex items-center gap-3">
+    <div className="bg-[var(--color-muted)] rounded-widget p-4 @min-[1100px]:p-5 flex items-center gap-3">
       <div className={cn(
         'w-11 h-11 rounded-full flex items-center justify-center shrink-0',
-        tone === 'red' ? 'bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400' : 'bg-[var(--color-muted)] text-[var(--color-muted-foreground)]',
+        tone === 'red' ? 'bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400' : 'bg-[var(--color-muted)] text-[var(--color-muted-foreground)]',
       )}>{icon}</div>
       <div className="min-w-0">
         <p className="text-xs font-medium text-slate-500">{label}</p>
@@ -299,7 +299,7 @@ function ItemLegend({ items }: { items: BscItemRow[] }) {
     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
       <span className="inline-flex items-center gap-1"><Lock size={11} /> {t('bscWidgets.gateGateKpiBelowTheFloor')}</span>
       {failed.length > 0 && (
-        <span className="inline-flex items-center gap-1 font-medium text-rose-600">
+        <span className="inline-flex items-center gap-1 font-medium text-rose-700">
           <ShieldAlert size={12} /> {t('bscWidgets.failedTheGate2')} {failed.map(f => f.name).join(', ')}
         </span>
       )}

@@ -211,7 +211,7 @@ function ProfileInfoTab({ user, onUserUpdate }: { user: any; onUserUpdate: (u: a
           <p className="mt-0.5 text-sm text-[var(--color-muted-foreground)]">{t('ProfilePage.fullNameAndPhoneNumberCan')}</p>
         </div>
         {!editing && (
-          <Button variant="outline" className="shrink-0" onClick={() => setEditing(true)}>
+          <Button className="shrink-0" onClick={() => setEditing(true)}>
             <Pencil aria-hidden="true" /> {t('ProfilePage.edit')}
           </Button>
         )}

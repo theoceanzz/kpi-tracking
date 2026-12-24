@@ -169,7 +169,7 @@ function Toolbar({
   const { t } = useTranslation('approvalProcess')
   const { fitView } = useReactFlow()
   return (
-    <Panel position="top-left" className="!m-3 flex flex-wrap items-center gap-1 rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-1 shadow-sm">
+    <Panel position="top-left" className="!m-4 flex flex-wrap items-center gap-1 rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-1 shadow-sm">
       {editing && (
         <>
           <Button variant="ghost" size="icon-sm" onClick={editing.onUndo} disabled={!editing.canUndo}
@@ -467,7 +467,7 @@ function CanvasInner({
         <FocusOnNode graph={graph} request={focusRequest} />
         {editing && graph.nodes.length === 1 && (
           <Panel position="bottom-center" className="!mb-6">
-            <p className="flex items-center gap-2 rounded-card border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-2 text-sm shadow-sm">
+            <p className="flex items-center gap-2 rounded-control bg-[var(--color-card)] px-3 py-2 text-sm">
               <ListPlus size={16} aria-hidden="true" className="shrink-0 text-[var(--color-primary)]" />
               {t('editor.emptyCanvasHint')}
             </p>

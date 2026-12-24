@@ -27,6 +27,7 @@ import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { tourAnchor } from '@/components/common/tours/anchors'
 import { useTourModal } from '@/components/common/tours/actions'
+import { configTextColor } from '@/lib/configColor'
 
 
 
@@ -323,7 +324,7 @@ function ObjectiveCard({ objective, isExpanded, onToggle, onEdit, onDelete, onAd
                   {objective.perspectiveName && (
                     <span
                       className="text-eyebrow inline-flex items-center gap-1 px-2 py-0.5 rounded-control whitespace-nowrap"
-                      style={{ color: objective.perspectiveColor || '#8b5cf6', backgroundColor: `${objective.perspectiveColor || '#8b5cf6'}1a` }}
+                      style={{ color: configTextColor(objective.perspectiveColor || '#8b5cf6'), backgroundColor: `${objective.perspectiveColor || '#8b5cf6'}1a` }}
                       title={t('OkrManagementPage.bscItem', { perspectiveName: objective.perspectiveName })}
                     >
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: objective.perspectiveColor || '#8b5cf6' }} />
@@ -352,10 +353,10 @@ function ObjectiveCard({ objective, isExpanded, onToggle, onEdit, onDelete, onAd
                     )}
                   </div>
                 )}
-                <h3 className="text-section-title">
+                <h2 className="text-section-title">
                   {objective.code && <span className="text-[var(--color-primary)] mr-1">[{objective.code}]</span>}
                   {objective.name}
-                </h3>
+                </h2>
                 {objective.description && <p className="text-xs md:text-sm text-[var(--color-muted-foreground)] line-clamp-1">{objective.description}</p>}
                 {/* Progress bar — mobile only (below title) */}
                 <div className="flex items-center gap-2 md:hidden pt-1">

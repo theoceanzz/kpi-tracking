@@ -84,8 +84,10 @@ export default function EmailEditor({
 
   if (!editor) return null
 
+  // Khung soạn thảo KHÔNG tự vẽ thành thẻ: nó nằm sẵn trong thẻ của mục Email, thẻ lồng thẻ là
+  // luật `nested-cards` của Impeccable. Ranh giới do thanh công cụ (border-b) đảm nhiệm.
   return (
-    <div className="rounded-card border border-[var(--color-border)] bg-[var(--color-card)] transition-colors focus-within:border-[var(--color-primary)] focus-within:ring-2 focus-within:ring-[var(--color-ring)]">
+    <div className="transition-colors focus-within:ring-2 focus-within:ring-[var(--color-ring)] rounded-card">
       {/* Thanh công cụ — dính trên đầu khi cuộn nội dung dài */}
       <div className="sticky top-0 z-20 rounded-t-card border-b border-[var(--color-border)] bg-[var(--color-card)]">
         <EmailToolbar editor={editor} variables={variables} />

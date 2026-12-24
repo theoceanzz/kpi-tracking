@@ -80,7 +80,7 @@ const MODE_ICON: Record<TaskMode, typeof Table2> = {
 }
 
 /** Nút chữ trên thanh công cụ kiểu Lark: icon + chữ xám, nền khi rê / đang bật. */
-const toolBtn = 'inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm text-[var(--color-subtle-foreground)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]'
+const toolBtn = 'inline-flex h-8 shrink-0 items-center whitespace-nowrap gap-1.5 rounded-md px-2 text-sm text-[var(--color-subtle-foreground)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]'
 
 /**
  * Thanh công cụ theo đúng Lark (docs/TASKS_LARK_REFERENCE.md): hàng tab chế độ (Danh sách · Kanban — KeyGo thêm Lịch,
@@ -161,7 +161,7 @@ export default function TaskToolbar(p: Props) {
             </div>
           )}
 
-          <div className="ml-auto flex items-center justify-end gap-0.5 overflow-x-auto">
+          <div className="ml-auto flex items-center gap-0.5 overflow-x-auto sm:flex-wrap sm:justify-end sm:overflow-visible">
             {/* Đang làm / Đã hoàn thành / Tất cả việc */}
             {!p.hideStatus && (
               <Popover>

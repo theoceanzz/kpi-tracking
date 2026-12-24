@@ -446,7 +446,7 @@ export default function OrgUnitSubmissionsPage() {
         <span className="text-caption">{reasons.join(' · ')}</span>
       </div>
     ) : (
-      <Button {...tourAnchor('subs.score')} variant="outline" size="sm" onClick={e => { e.stopPropagation(); setStaffEvalUser(emp) }}>
+      <Button {...tourAnchor('subs.score')} size="sm" onClick={e => { e.stopPropagation(); setStaffEvalUser(emp) }}>
         <PenLine aria-hidden="true" /> {t('OrgUnitSubmissionsPage.score')}
       </Button>
     )

@@ -341,7 +341,7 @@ export default function ReviewModal({ open, onClose, submission }: ReviewModalPr
 
         {/* View Detailed Evaluation Button */}
         <Button variant="outline" className="w-full group" onClick={() => setShowStaffEval(true)}>
-          <Info aria-hidden="true" className="group-hover:animate-bounce" />
+          <Info aria-hidden="true" />
           <span className="text-sm font-medium">{t('ReviewModal.viewThisEmployeesPeriodEvaluationDetails')}</span>
         </Button>
 

@@ -825,12 +825,12 @@ export default function KpiCriteriaPage() {
                             )}
                       </th>
                 <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{tr('KpiCriteriaPage.kpis2')}</th>
-                {enableOkr && <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{tr('KpiCriteriaPage.objectiveKr')}</th>}
+                {enableOkr && <th scope="col" className="px-4 py-2.5 whitespace-nowrap text-left text-eyebrow">{tr('KpiCriteriaPage.objectiveKr')}</th>}
                 {!personMode && <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{tr('KpiCriteriaPage.assignedTo')}</th>}
                 <th scope="col" className="px-4 py-2.5 text-right text-eyebrow">{tr('KpiCriteriaPage.target')}</th>
                 <th scope="col" className="px-4 py-2.5 text-right text-eyebrow">{tr('KpiCriteriaPage.weight')}</th>
                 <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{tr('KpiCriteriaPage.status')}</th>
-                <th scope="col" className="px-3 py-2.5 text-right text-eyebrow">{tr('KpiCriteriaPage.actions')}</th>
+                <th scope="col" className="px-4 py-2.5 text-right text-eyebrow">{tr('KpiCriteriaPage.actions')}</th>
                     </tr>
                   </thead>
             <tbody className="divide-y divide-[var(--color-border)]">

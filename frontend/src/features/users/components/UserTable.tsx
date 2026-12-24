@@ -164,7 +164,7 @@ export default function UserTable({ users, orgUnitMap, rootUnitId, onRowClick, o
                                <Building2 size={10} className="shrink-0" />
                                <span className="truncate max-w-[150px]" title={m.orgUnitName}>{m.orgUnitName}</span>
                                {m.roleName && (
-                                 <span className="opacity-50 text-xs whitespace-nowrap">({m.roleDisplayName || m.roleName})</span>
+                                 <span className="text-xs text-[var(--color-muted-foreground)] whitespace-nowrap">({m.roleDisplayName || m.roleName})</span>
                                )}
                             </div>
                         ))}
@@ -342,7 +342,7 @@ export default function UserTable({ users, orgUnitMap, rootUnitId, onRowClick, o
                   <div key={idx} className="flex items-center gap-1.5 px-2 py-0.5 rounded-control border border-[var(--color-border)] bg-[var(--color-muted)] text-caption font-semibold">
                     <Building2 size={10} className="shrink-0" />
                     <span className="truncate max-w-[150px]">{m.orgUnitName}</span>
-                    {m.roleName && <span className="opacity-50 text-xs">({m.roleDisplayName || m.roleName})</span>}
+                    {m.roleName && <span className="text-xs text-[var(--color-muted-foreground)]">({m.roleDisplayName || m.roleName})</span>}
                   </div>
                 ))}
               </div>

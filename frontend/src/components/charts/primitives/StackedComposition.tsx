@@ -128,7 +128,7 @@ export default function StackedComposition({
       <div className={fill ? 'flex-1 min-h-0' : undefined}>
         <ResponsiveContainer width="100%" height={height}>
           {variant === 'area' ? (
-            <AreaChart data={rows} margin={{ top: 10, right: 16, left: 0, bottom: 8 }}>
+            <AreaChart data={rows} margin={{ top: 10, right: 16, left: 0, bottom: xLabel ? 30 : 8 }}>
               <CartesianGrid stroke="var(--color-border)" vertical={false} />
               {xAxis}
               {yAxis}
@@ -147,7 +147,7 @@ export default function StackedComposition({
               ))}
             </AreaChart>
           ) : (
-            <BarChart data={rows} margin={{ top: 10, right: 16, left: 0, bottom: 8 }}>
+            <BarChart data={rows} margin={{ top: 10, right: 16, left: 0, bottom: xLabel ? 30 : 8 }}>
               <CartesianGrid stroke="var(--color-border)" vertical={false} />
               {xAxis}
               {yAxis}

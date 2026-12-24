@@ -261,7 +261,7 @@ export default function MyBscPage() {
           {/* Thẻ bộ tiêu chí */}
           <section {...tourAnchor('mybsc.scorecard')} className="rounded-card border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-3">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-semibold text-[var(--color-foreground)]">{scorecard.name}</h3>
+              <h2 className="text-sm font-semibold text-[var(--color-foreground)]">{scorecard.name}</h2>
               <span className={cn('inline-flex items-center rounded-control px-2 py-0.5 text-xs font-medium', status.badgeClass)}>{status.label}</span>
               {scorecard.scoringMode === BscScoringMode.OFFICIAL
                 ? <Badge>{t('MyBscPage.officialScoring')}</Badge>
@@ -287,7 +287,7 @@ export default function MyBscPage() {
             <section {...tourAnchor('mybsc.perspective')} key={fp.code} className="overflow-hidden rounded-card border border-[var(--color-border)] bg-[var(--color-card)]">
               <div className="flex items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-muted)] px-4 py-2">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: fp.color }} aria-hidden="true" />
-                <h4 className="text-label">{fp.name}</h4>
+                <h3 className="text-label">{fp.name}</h3>
                 <span className="text-caption">{t('MyBscPage.itemsCount', { count: items.length })} {items.reduce((a, p) => a + (p.weightPercentage || 0), 0)}%</span>
               </div>
               <div className="divide-y divide-[var(--color-border)]">
@@ -333,7 +333,7 @@ function ItemBlock({ item, kpis, showKpis, onOpenKpi, now }: {
         <span className="shrink-0 text-sm font-medium tabular-nums text-[var(--color-foreground)]">{item.weightPercentage}%</span>
       </div>
       {showKpis && !item.sourceScorecardId && (kpis.length > 0 ? (
-        <div className="mt-2 divide-y divide-[var(--color-border)] rounded-card border border-[var(--color-border)] bg-[var(--color-muted)]/40">
+        <div className="mt-2 divide-y divide-[var(--color-border)] rounded-card bg-[var(--color-muted)]/40">
           {kpis.map(k => <MyKpiMiniRow key={k.id} kpi={k} onOpen={onOpenKpi} now={now} />)}
         </div>
       ) : (

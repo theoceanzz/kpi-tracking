@@ -532,7 +532,7 @@ export default function Sidebar({ isMobileOpen, onCloseMobile }: { isMobileOpen?
                 fullName={user?.fullName}
                 avatarUrl={user?.avatarUrl}
                 className="h-8 w-8 rounded-control"
-                fallbackClassName="bg-[var(--color-primary)] text-xs font-semibold text-[var(--color-primary-foreground)]"
+                fallbackClassName="bg-[var(--color-primary-soft)] text-xs font-semibold text-[var(--color-primary)]"
               />
               {(!isCollapsed || isMobileOpen) && (
                 <div className="flex-1 min-w-0 text-left">

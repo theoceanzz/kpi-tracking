@@ -91,7 +91,7 @@ export default function SepayEventsTab() {
 
       <div {...tourAnchor('sepay.scope')} id="tour-sepay-scope" className="mb-4 flex gap-2">
         {(['queue', 'all'] as const).map((s) => (
-          <ChoiceChip selected={scope === s} variant="solid" className="py-1.5" key={s} onClick={() => {
+          <ChoiceChip selected={scope === s} className="py-1.5" key={s} onClick={() => {
               setScope(s)
               setPage(0)
             }}>

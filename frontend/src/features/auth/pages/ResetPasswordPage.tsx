@@ -102,9 +102,9 @@ export default function ResetPasswordPage() {
           </p>
         </div>
         <div className="flex justify-center gap-1.5">
-           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-bounce [animation-delay:-0.3s]" />
-           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-bounce [animation-delay:-0.15s]" />
-           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-bounce" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse [animation-delay:-0.3s]" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse [animation-delay:-0.15s]" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse" />
         </div>
       </div>
     )
@@ -135,7 +135,7 @@ export default function ResetPasswordPage() {
                })} 
                type="text" 
                maxLength={6}
-               className={inputCls + " uppercase tracking-widest"} 
+               className={inputCls + " tracking-wide"} 
                placeholder={t('ResetPasswordPage.enterThe6CharacterOtp')} 
              />
           </div>

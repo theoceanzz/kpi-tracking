@@ -20,7 +20,7 @@ export interface ThemeColor {
 
 const DARK_FG = '#0f172a'
 
-const DEFAULT_COLOR = '#6366f1'
+const DEFAULT_COLOR = '#3b82f6' // Blue — đổi khỏi indigo 2026-11-16: tím/indigo là dấu hiệu giao diện máy sinh (Impeccable ai-color-palette)
 
 export const THEME_COLORS: ThemeColor[] = [
   { name: 'Indigo',  value: '#6366f1', light: { primary: '#4f46e5', hover: '#4338ca', foreground: '#ffffff' }, dark: { primary: '#818cf8', hover: '#a5b4fc', foreground: DARK_FG } },

@@ -70,7 +70,7 @@ export default function MyF360Page() {
   const submittedCount = visible.filter(t => t.status === 'SUBMITTED').length
 
   return (
-    <div className="mx-auto max-w-[1100px] space-y-6">
+    <div className="mx-auto max-w-[1600px] space-y-6">
       <WorkspaceHeader
         title={tr('MyF360Page.my360Feedback')}
         description={tr('MyF360Page.rateTheCompetenciesOfColleaguesAssigned')}

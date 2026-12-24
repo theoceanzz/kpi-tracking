@@ -6,6 +6,7 @@ import BellCurveChart from '@/components/charts/BellCurveChart'
 import BscFrameNote from '@/components/charts/BscFrameNote'
 import { seriesColor } from '@/components/charts/chartPalette'
 import { useTranslation } from 'react-i18next'
+import { configTextColor } from '@/lib/configColor'
 
 const fmt1 = (v?: number | null) => (v == null ? '-' : (Math.round(v * 10) / 10).toString())
 
@@ -99,7 +100,7 @@ export default function UnitClassificationSection({ overview, part, view = 'bell
               <Award size={26} />
             </div>
             <p className="text-xs font-medium text-slate-400">{tr('UnitClassificationSection.unitRating')}</p>
-            <p className="text-2xl font-semibold" style={{ color: cls?.color ?? '#64748b' }}>{cls?.level ?? '-'}</p>
+            <p className="text-2xl font-semibold" style={{ color: configTextColor(cls?.color) }}>{cls?.level ?? '-'}</p>
             <p className="text-xs font-medium text-slate-400">
               {overview?.evaluatedMembers ?? 0}/{overview?.totalMembers ?? 0} {tr('UnitClassificationSection.peopleEvaluated')}
               {overview?.currentPeriodName ? ` · ${overview.currentPeriodName}` : ''}

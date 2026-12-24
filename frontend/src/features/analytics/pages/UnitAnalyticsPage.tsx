@@ -56,7 +56,7 @@ export default function UnitAnalyticsPage() {
   })
 
   return (
-    <div className="mx-auto max-w-[1400px] space-y-6 px-4 pb-20 md:px-0">
+    <div className="mx-auto max-w-[1400px] space-y-6 pb-20">
       <Button variant="ghost" size="sm" className="w-fit" onClick={() => navigate(-1)}>
         <ArrowLeft size={16} /> {t('detail.back')}
       </Button>
@@ -114,7 +114,7 @@ export default function UnitAnalyticsPage() {
                   {/* Trục không có chỉ tiêu nào bị Recharts vẽ về TÂM, nhìn y hệt "đạt 0%". Không
                       bỏ trục đi được (radar hai trục là một đoạn thẳng), nên nói thẳng ra. */}
                   {missingAxes.length > 0 && (
-                    <p className="mb-2 text-xs text-amber-600 dark:text-amber-400">
+                    <p className="mb-2 text-xs text-amber-700 dark:text-amber-400">
                       {t('detail.bscMissingAxes', { names: missingAxes.join(', ') })}
                     </p>
                   )}

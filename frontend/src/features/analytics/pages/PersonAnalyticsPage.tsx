@@ -12,6 +12,7 @@ import { useFormat } from '@/i18n/useFormat'
 import { getApiErrorMessage } from '@/lib/apiError'
 import PersonEvaluationTree from '../components/person/PersonEvaluationTree'
 import { usePersonDetail } from '../hooks/usePersonDetail'
+import { configTextColor } from '@/lib/configColor'
 
 /** Trên mức này thì tỉ lệ trễ hẹn tô đỏ — một phần tư số kỳ lỡ hẹn là đã phải hỏi. */
 const LATE_ALERT_PERCENT = 25
@@ -48,7 +49,7 @@ export default function PersonAnalyticsPage() {
   const ratingName = (v: number | string) => ratingTicks.find(x => x.value === Number(v))?.label ?? `${v}`
 
   return (
-    <div className="mx-auto max-w-[1400px] space-y-6 px-4 pb-20 md:px-0">
+    <div className="mx-auto max-w-[1400px] space-y-6 pb-20">
       <Button variant="ghost" size="sm" className="w-fit" onClick={() => navigate(-1)}>
         <ArrowLeft size={16} /> {t('detail.back')}
       </Button>
@@ -88,7 +89,7 @@ export default function PersonAnalyticsPage() {
             <StatCard
               label={t('detail.rating')} icon={<Award />} color="amber"
               value={m?.ratingName
-                ? <span className="text-stat" style={{ color: m.ratingColor ?? undefined }}>{m.ratingName}</span>
+                ? <span className="text-stat" style={{ color: configTextColor(m.ratingColor) }}>{m.ratingName}</span>
                 : '—'}
             />
             <StatCard

@@ -53,7 +53,7 @@ export default function GiftsTab() {
               {t('GiftsTab.urboxGiftCatalog')}
             </Button>
           )}
-          <Button {...tourAnchor('gifts.add')} onClick={() => {
+          <Button {...tourAnchor('gifts.add')} variant={!isLoading && !data?.length ? 'outline' : 'default'} onClick={() => {
               setEditing(null)
               setFormOpen(true)
             }}>

@@ -24,7 +24,7 @@ export const SCORECARD_STATUS_META = perLanguage((): Record<
   [BscScorecardStatus.SUBMITTED]: {
     label: i18n.t('bsc:scorecardStatus.pendingApproval'),
     badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-    textClass: 'text-amber-600',
+    textClass: 'text-amber-700',
   },
   // Luồng hiện tại KHÔNG dừng ở đây nữa (duyệt là áp dụng luôn) — nhãn chỉ còn gặp ở thẻ cũ.
   [BscScorecardStatus.APPROVED]: {
@@ -35,7 +35,7 @@ export const SCORECARD_STATUS_META = perLanguage((): Record<
   [BscScorecardStatus.ACTIVE]: {
     label: i18n.t('bsc:scorecardStatus.inEffect'),
     badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
-    textClass: 'text-emerald-600',
+    textClass: 'text-emerald-700',
   },
   [BscScorecardStatus.CLOSED]: {
     label: i18n.t('bsc:scorecardStatus.closed'),
@@ -45,7 +45,7 @@ export const SCORECARD_STATUS_META = perLanguage((): Record<
   [BscScorecardStatus.ARCHIVED]: {
     label: i18n.t('bsc:scorecardStatus.archived'),
     badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-    textClass: 'text-amber-600',
+    textClass: 'text-amber-700',
   },
 }))
 

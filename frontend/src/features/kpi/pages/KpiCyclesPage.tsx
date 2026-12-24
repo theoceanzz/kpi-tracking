@@ -218,7 +218,7 @@ export default function KpiCyclesPage() {
             <table {...tourAnchor('cycles.table')} className="w-full">
               <thead>
                 <tr className="border-b border-[var(--color-border)] bg-[var(--color-muted)]">
-                  <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('KpiCyclesPage.cycleName')}</th>
+                  <th scope="col" className="min-w-40 px-3 py-2.5 text-left text-eyebrow">{t('KpiCyclesPage.cycleName')}</th>
                   <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('KpiCyclesPage.type')}</th>
                   <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('KpiCyclesPage.start')}</th>
                   <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('KpiCyclesPage.end')}</th>
@@ -229,7 +229,7 @@ export default function KpiCyclesPage() {
               <tbody className="divide-y divide-[var(--color-border)]">
                 {data.content.map((cycle) => (
                   <tr key={cycle.id} className="transition-colors hover:bg-[var(--color-muted)]">
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-sm font-medium text-[var(--color-foreground)]">{cycle.name}</p>
                         {cycle.status === 'LOCKED' && <LockedBadge reason={lockedReason(cycle)} />}

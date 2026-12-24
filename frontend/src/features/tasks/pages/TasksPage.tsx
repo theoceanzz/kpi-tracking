@@ -340,7 +340,7 @@ export default function TasksPage() {
         ) : (
           // Đầu trang như Lark: tên mục bên trái, nút chính "Tạo việc ▾" bên phải.
           <div className="flex items-center gap-3">
-            <h1 className="min-w-0 flex-1 truncate text-xl font-semibold text-[var(--color-foreground)]">{selectionTitle}</h1>
+            <h1 className="min-w-0 flex-1 truncate text-page-title text-[var(--color-foreground)]">{selectionTitle}</h1>
             {canCreate && !activityPage && (
               <div className="inline-flex h-9 overflow-hidden rounded-md bg-[var(--color-primary)] text-[var(--color-primary-foreground)]">
                 <button type="button" onClick={() => setCreateOpen({})} className="inline-flex items-center gap-1 px-3 text-sm hover:bg-[var(--color-primary-hover)]">
@@ -467,7 +467,7 @@ function ListHeader({ list, editable, onSettings, onShare, onImport, dialogOpen 
         {list.icon
           ? <span className="shrink-0 text-2xl leading-none">{list.icon}</span>
           : <span className="h-3.5 w-3.5 shrink-0 rounded-sm" style={{ background: list.color ?? '#94a3b8' }} />}
-        <h1 className="truncate text-xl font-semibold text-[var(--color-foreground)]">{list.name}</h1>
+        <h1 className="truncate text-page-title text-[var(--color-foreground)]">{list.name}</h1>
         {list.archived && (
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--color-muted)] px-2 text-xs text-[var(--color-subtle-foreground)]">
             <Archive size={11} /> {t('lists.archivedBadge')}

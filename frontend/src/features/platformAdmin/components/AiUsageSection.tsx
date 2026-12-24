@@ -63,8 +63,8 @@ export default function AiUsageSection() {
   return (
     <div className="rounded-card border border-[var(--color-border)] bg-[var(--color-card)]">
       <div className="flex flex-wrap items-center gap-3 border-b border-[var(--color-border)] p-5">
-        <Coins size={18} className="text-[var(--color-primary)]" />
-        <div className="min-w-0 flex-1">
+        <Coins size={18} className="shrink-0 text-[var(--color-primary)]" />
+        <div className="min-w-0 flex-1 basis-56">
           <h3 className="text-section-title">{t('AiUsageSection.aiTokensByCompany')}</h3>
           <p className="text-xs text-[var(--color-muted-foreground)]">
             {t('AiUsageSection.totalUsedThisMonth')} <span className="font-semibold">{fmt(totalUsed)}</span> token

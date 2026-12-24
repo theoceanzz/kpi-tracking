@@ -280,13 +280,13 @@ export default function CheckinConfigTab() {
             )}
           </div>
         ) : (
-          <p className="rounded-control border border-dashed border-[var(--color-border)] px-4 py-3 text-center text-xs text-[var(--color-muted-foreground)]">
+          <p className="rounded-control bg-[var(--color-muted)] px-4 py-3 text-center text-xs text-[var(--color-muted-foreground)]">
             {t('CheckinConfigTab.cycle')} {form.streakCycleDays} {t('CheckinConfigTab.daysIsTooLongToDraw')}
           </p>
         )}
 
         {form.streakBonuses.length === 0 ? (
-          <p className="rounded-control border border-dashed border-[var(--color-border)] px-4 py-5 text-center text-sm text-[var(--color-muted-foreground)]">
+          <p className="rounded-control bg-[var(--color-muted)] px-4 py-5 text-center text-sm text-[var(--color-muted-foreground)]">
             {t('CheckinConfigTab.noMilestonesYetEmployeesGetA')} {form.pointsPerDay} {t('CheckinConfigTab.pointsPerDay')}
           </p>
         ) : (

@@ -84,15 +84,15 @@ export default function WidgetConfigSummary({
         <span
           key={i}
           className={cn(
-            'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium leading-4 transition-colors',
+            'inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-medium leading-4 transition-colors',
             c.strong
-              ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 group-hover/summary:bg-indigo-100'
-              : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 group-hover/summary:bg-slate-200 dark:group-hover/summary:bg-slate-700'
+              ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+              : 'bg-[var(--color-muted)] text-[var(--color-muted-foreground)] group-hover/summary:bg-[var(--color-accent)]'
           )}
           data-strong={c.strong ? '1' : undefined}
         >
           {c.icon && <span className="opacity-70" aria-hidden="true">{c.icon}</span>}
-          {c.hint && <span className="font-medium opacity-60">{c.hint}</span>}
+          {c.hint && <span className="font-normal">{c.hint}</span>}
           {c.text}
         </span>
       ))}

@@ -111,7 +111,7 @@ export const EmailAlert = Node.create({
       'div',
       mergeAttributes(HTMLAttributes, {
         'data-email': 'alert',
-        style: `background-color:${bg};border-left:4px solid ${color};border-radius:8px;`
+        style: `background-color:${bg};border-radius:8px;`
           + `padding:14px 18px;margin:20px 0;color:${color};font-weight:600;`,
       }),
       0, // vị trí nội dung con

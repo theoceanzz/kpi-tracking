@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import {
   Bot, ClipboardCheck, FileSpreadsheet, Gauge, Gift, GitBranch, HeartHandshake, LayoutDashboard, Link2, Sparkles,
-  Target, ToggleRight, Wallet,
+  Target, Wallet,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { Eyebrow, GlassFrame, Headline, Lead, Reveal, WindowBar } from './primitives'
+import { GlassFrame, Headline, Lead, Reveal, WindowBar } from './primitives'
 import { useTranslation } from 'react-i18next'
 import i18n from 'i18next'
 import { perLanguage } from '@/i18n/perLanguage'
@@ -18,9 +18,9 @@ const MODULES = perLanguage((): Module[] => ([
   { key: 'conduct', icon: HeartHandshake, name: i18n.t('landing:ModulesBento.conduct'), desc: i18n.t('landing:ModulesBento.scoreConductAgainstACriteriaSet'), menu: i18n.t('landing:ModulesBento.conductScoring'), tone: 'from-rose-500 to-pink-500' },
   { key: 'cascade', icon: GitBranch, name: i18n.t('landing:ModulesBento.waterfall'), desc: i18n.t('landing:ModulesBento.cascadeKpisFromTheTopDown'), menu: i18n.t('landing:ModulesBento.cascadeKpi'), tone: 'from-emerald-500 to-teal-500' },
   { key: 'qual', icon: Sparkles, name: i18n.t('landing:ModulesBento.qualitative'), desc: i18n.t('landing:ModulesBento.rateByLevelNotJustBy'), menu: i18n.t('landing:ModulesBento.qualitativeEvaluation'), tone: 'from-amber-500 to-orange-500' },
-  { key: 'reward', icon: Gift, name: i18n.t('landing:ModulesBento.rewardsGifts'), desc: i18n.t('landing:ModulesBento.rewardPointsCheckInsCertificates'), menu: i18n.t('landing:ModulesBento.rewardsGifts'), tone: 'from-fuchsia-500 to-purple-500' },
+  { key: 'reward', icon: Gift, name: i18n.t('landing:ModulesBento.rewardsGifts'), desc: i18n.t('landing:ModulesBento.rewardPointsCheckInsCertificates'), menu: i18n.t('landing:ModulesBento.rewardsGifts'), tone: 'from-rose-500 to-rose-700' },
   { key: 'wallet', icon: Wallet, name: i18n.t('landing:ModulesBento.wallet'), desc: i18n.t('landing:ModulesBento.topUpViaSepayConvertTo'), menu: i18n.t('landing:ModulesBento.myWallet'), tone: 'from-lime-500 to-green-500' },
-  { key: 'ai', icon: Bot, name: i18n.t('landing:ModulesBento.kAiAssistant'), desc: i18n.t('landing:ModulesBento.askForFiguresFillInForms'), menu: 'K.AI', tone: 'from-violet-500 to-sky-400' },
+  { key: 'ai', icon: Bot, name: i18n.t('landing:ModulesBento.kAiAssistant'), desc: i18n.t('landing:ModulesBento.askForFiguresFillInForms'), menu: 'K.AI', tone: 'from-blue-600 to-blue-800' },
 ]))
 
 // Mục menu luôn có, không phụ thuộc module
@@ -52,8 +52,8 @@ export function ModulesBento() {
     <section id="modules" className="lp-section-alt scroll-mt-24 border-t border-slate-200 px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
       <div className="mx-auto max-w-[1440px]">
         <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-          <Reveal><Eyebrow className="justify-center"><ToggleRight className="h-3.5 w-3.5" /> {t('ModulesBento.turnOnOffAsNeeded')}</Eyebrow></Reveal>
-          <Reveal delay={100}><Headline className="mt-4">{t('ModulesBento.useOnlyWhatYouNeed')} <em>{t('ModulesBento.turnOnOnlyThat')}</em>.</Headline></Reveal>
+          {/* Nhãn "Bật tắt tuỳ nhu cầu" phía trên tiêu đề đã bỏ (Impeccable `kicker-above-heading`). */}
+          <Reveal delay={100}><Headline>{t('ModulesBento.useOnlyWhatYouNeed')} <em>{t('ModulesBento.turnOnOnlyThat')}</em>.</Headline></Reveal>
           <Reveal delay={200}>
             <Lead className="mx-auto mt-4 text-center">{t('ModulesBento.eachModuleIsASwitchTry')}</Lead>
           </Reveal>
@@ -76,7 +76,7 @@ export function ModulesBento() {
                         onClick={() => setOn((s) => ({ ...s, [m.key]: !active }))}
                         className={cn(
                           'flex w-full items-center gap-4 px-4 py-3 text-left transition-colors hover:bg-slate-50 sm:px-5',
-                          !active && 'opacity-60',
+                          !active && 'opacity-80',
                         )}
                       >
                         <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm transition-all', m.tone, !active && 'grayscale')}>
@@ -84,7 +84,7 @@ export function ModulesBento() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm font-bold text-slate-900">{m.name}</span>
-                          <span className="block truncate text-xs text-slate-500">{m.desc}</span>
+                          <span className="block truncate text-xs text-slate-600">{m.desc}</span>
                         </span>
                         <span className={cn('relative h-6 w-11 shrink-0 rounded-full transition-colors duration-300', active ? 'bg-emerald-500' : 'bg-slate-300')}>
                           <span className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-300', active ? 'translate-x-[22px]' : 'translate-x-0.5')} />
@@ -103,7 +103,7 @@ export function ModulesBento() {
               <WindowBar title={t('ModulesBento.menuEmployeesSee')} />
               <div className="p-3 sm:p-4">
                 <div className="mb-3 flex items-center justify-between px-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{t('ModulesBento.leftMenu')}</span>
+                  <span className="text-xs font-bold tracking-wide text-slate-600">{t('ModulesBento.leftMenu')}</span>
                   <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">
                     {enabled.length}/{MODULES().length} {t('ModulesBento.modulesOn')}
                   </span>
@@ -129,7 +129,7 @@ export function ModulesBento() {
                     )
                   })}
                 </ul>
-                <p className="mt-3 px-2 text-xs text-slate-500">
+                <p className="mt-3 px-2 text-xs text-slate-600">
                   {t('ModulesBento.whenAModuleIsOffIts')}
                 </p>
               </div>

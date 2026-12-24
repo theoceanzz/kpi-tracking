@@ -261,7 +261,7 @@ export default function WalletConfigForm() {
                 />
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {RATE_PRESETS.map((v) => (
-                    <ChoiceChip selected={form.pointExchangeRate === v} variant="solid" className="py-1" key={v} onClick={() => setValue('pointExchangeRate', v, { shouldValidate: true })}>
+                    <ChoiceChip selected={form.pointExchangeRate === v} className="py-1" key={v} onClick={() => setValue('pointExchangeRate', v, { shouldValidate: true })}>
                       {v.toLocaleString(intlLocale())}{t('WalletConfigForm.pts')}
                     </ChoiceChip>
                   ))}
@@ -578,7 +578,7 @@ export default function WalletConfigForm() {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
+            <p className="mt-4 max-w-[62ch] text-xs leading-relaxed text-[var(--color-muted-foreground)]">
               {t('WalletConfigForm.theTransferDescriptionIsACode')}
             </p>
           </section>
@@ -617,7 +617,7 @@ export default function WalletConfigForm() {
                 </li>
               ))}
             </ol>
-            <p className="mt-4 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
+            <p className="mt-4 max-w-[62ch] text-xs leading-relaxed text-[var(--color-muted-foreground)]">
               {t('WalletConfigForm.step1CanOnlyBeDone')}
             </p>
             <p className="mt-3 text-xs leading-relaxed text-[var(--color-muted-foreground)]">

@@ -111,8 +111,8 @@ function RowActions({ kpi, onView, onApprove, onReject, busy, canAct }: {
       </Button>
       {pending && (
         <>
-          <Button {...tourAnchor('pending.approve')} variant="ghost" size="icon-sm" onClick={onApprove} disabled={busy} aria-label={approveLabel} title={approveLabel} className="text-[var(--color-success)] hover:bg-[var(--color-success-bg)]">
-            <CheckCircle aria-hidden="true" />
+          <Button {...tourAnchor('pending.approve')} size="sm" onClick={onApprove} disabled={busy} aria-label={approveLabel} title={approveLabel}>
+            <CheckCircle aria-hidden="true" /> {t('KpiApprovalPage.approve')}
           </Button>
           <Button {...tourAnchor('pending.reject')} variant="ghost" size="icon-sm" onClick={onReject} disabled={busy} aria-label={t('KpiApprovalPage.return')} title={t('KpiApprovalPage.return')} className="text-[var(--color-error)] hover:bg-[var(--color-error-bg)]">
             <XCircle aria-hidden="true" />
@@ -518,7 +518,7 @@ export default function KpiApprovalPage() {
       <tr
         key={kpi.id}
         aria-selected={isSelected || undefined}
-        className={cn('transition-colors', isSelected ? 'bg-[var(--color-primary-soft)]' : 'hover:bg-[var(--color-muted)]', isChildRow && !isSelected && 'bg-[var(--color-background)]')}
+        className={cn('transition-colors', isSelected ? 'bg-[var(--color-primary-soft)]' : 'bg-[var(--color-card)] hover:bg-[var(--color-muted)]', isChildRow && !isSelected && 'bg-[var(--color-background)]')}
       >
         <td className="w-10 px-3 py-3">
           {canActOn(kpi) && (
@@ -567,7 +567,8 @@ export default function KpiApprovalPage() {
         </td>
         <td className="px-4 py-3 text-right whitespace-nowrap"><WeightCell kpi={kpi} real={realWeightById.get(kpi.id)} /></td>
         <td className="px-4 py-3"><StatusBadge status={kpi.status} /><ApprovalStepHint kpi={kpi} /></td>
-        <td className="px-3 py-2 text-right">
+        {/* Ghim mép phải: màn hẹp thì bảng cuộn ngang, nút Duyệt vẫn phải thấy ngay. */}
+        <td className="sticky right-0 bg-inherit px-3 py-2 text-right">
           <RowActions kpi={kpi} busy={busy} canAct={canActOn(kpi)} onView={() => openReview(kpi)} onApprove={() => approveOne(kpi.id)} onReject={() => openReview(kpi, 'reject')} />
         </td>
       </tr>
@@ -785,12 +786,12 @@ export default function KpiApprovalPage() {
                       )}
                     </th>
                 <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('KpiApprovalPage.kpis2')}</th>
-                {enableOkr && <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('KpiApprovalPage.objectiveKr')}</th>}
+                {enableOkr && <th scope="col" className="px-4 py-2.5 whitespace-nowrap text-left text-eyebrow">{t('KpiApprovalPage.objectiveKr')}</th>}
                 {!unitMode && <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{personMode ? t('KpiApprovalPage.unit') : t('KpiApprovalPage.unitPerson')}</th>}
                 <th scope="col" className="px-4 py-2.5 text-right text-eyebrow">{t('KpiApprovalPage.target')}</th>
                 <th scope="col" className="px-4 py-2.5 text-right text-eyebrow">{t('KpiApprovalPage.weight')}</th>
                 <th scope="col" className="px-4 py-2.5 text-left text-eyebrow">{t('KpiApprovalPage.status')}</th>
-                <th scope="col" className="px-3 py-2.5 text-right text-eyebrow">{t('KpiApprovalPage.actions')}</th>
+                <th scope="col" className="sticky right-0 bg-inherit px-4 py-2.5 text-right text-eyebrow">{t('KpiApprovalPage.actions')}</th>
                   </tr>
                 </thead>
             <tbody className="divide-y divide-[var(--color-border)]">

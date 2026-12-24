@@ -281,7 +281,7 @@ export default function MyKpiPack({ widget: w, meta, pageIntent, periods, cycles
           </p>
         )}
         {(kpiPage?.totalElements ?? 0) > CHART_FETCH_SIZE && (
-          <p className="text-xs text-amber-600 font-semibold text-center">
+          <p className="text-xs text-amber-700 font-semibold text-center">
             {t('MyStatsTab.yes')} {kpiPage?.totalElements} {t('MyStatsTab.kpisTheChartOnlyDraws')} {CHART_FETCH_SIZE} {t('MyStatsTab.firstItemsSeeAllInTable')}
           </p>
         )}
@@ -480,7 +480,7 @@ function ExpandableKpiRow({ kpi, onOpenDrawer, onSelectKpi }: { kpi: any; onOpen
             </div>
           ) : isBonus ? (
             <div className="flex flex-col gap-1">
-              <span className="inline-flex w-fit items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-xs font-semibold">
+              <span className="inline-flex w-fit items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-xs font-semibold">
                 {t('MyStatsTab.reward')}
               </span>
               <div className="text-xs text-slate-500">

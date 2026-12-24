@@ -35,7 +35,6 @@ export function DemoVideo() {
   return (
     <section id="demo" className="relative scroll-mt-24 overflow-hidden border-t border-slate-200 px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="lp-aurora left-1/2 top-1/2 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 bg-blue-200 opacity-60" />
       </div>
       <div className="mx-auto max-w-[1440px]">
         <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
@@ -48,7 +47,6 @@ export function DemoVideo() {
 
         <Reveal from="zoom" delay={150}>
           <div ref={ref} className="relative">
-            <div className="pointer-events-none absolute -inset-x-6 -bottom-8 top-1/4 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.18),transparent_65%)] blur-2xl" />
             <GlassFrame className="overflow-hidden">
               <div className="relative aspect-video bg-slate-900">
                 {hasVideo ? (
@@ -138,7 +136,7 @@ function SceneReel({ active }: { active: boolean }) {
           ))}
         </div>
       </div>
-      <div className="absolute left-1/2 top-3 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/50 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white shadow-lg backdrop-blur sm:top-4">
+      <div className="absolute left-1/2 top-3 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/50 px-3 py-1 text-xs font-bold tracking-wide text-white shadow-lg backdrop-blur sm:top-4">
         <span className="h-2 w-2 animate-pulse rounded-full bg-rose-500" /> Demo
       </div>
     </div>

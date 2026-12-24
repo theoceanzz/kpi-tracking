@@ -46,7 +46,7 @@ export default function TimelineStep({
       {/* Content */}
       <div className="flex-1 min-w-0 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-1 sm:gap-0">
-          <p className="text-[13px] font-semibold text-[var(--color-foreground)] uppercase tracking-tight">{title}</p>
+          <p className="text-[13px] font-semibold text-[var(--color-foreground)] tracking-tight">{title}</p>
           {timeLabel && (
             <span className="text-caption bg-[var(--color-muted)] px-2 py-0.5 rounded-control self-start sm:self-auto">
               {timeLabel}

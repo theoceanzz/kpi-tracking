@@ -42,10 +42,16 @@ const TONE: Record<NonNullable<BalanceTile['tone']>, string> = {
  * và vị trí đầu hàng là đủ để nói "đây là số quan trọng nhất".
  */
 export default function BalanceHero({ label, value, unit, hint, negative, tiles = [], loading, id }: BalanceHeroProps) {
+  // Dưới xl con số chính chiếm trọn một hàng: chen chung hàng thì ô phụ chỉ còn ~70px cho số tiền.
+  const grid = {
+    className: 'grid gap-3 sm:grid-cols-[repeat(var(--tiles),minmax(0,1fr))] xl:grid-cols-[1.5fr_repeat(var(--tiles),minmax(0,1fr))]',
+    style: { ['--tiles' as string]: String(Math.max(tiles.length, 1)) },
+  }
+
   if (loading) {
     return (
-      <div id={id} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(auto-fit,minmax(0,1fr))]">
-        <div className="h-[104px] animate-pulse rounded-card bg-[var(--color-muted)]" />
+      <div id={id} {...grid}>
+        <div className="h-[104px] animate-pulse rounded-card bg-[var(--color-muted)] sm:col-span-full xl:col-span-1" />
         {(tiles.length ? tiles : [1, 2]).map((_, i) => (
           <div key={i} className="h-[104px] animate-pulse rounded-card bg-[var(--color-muted)]" />
         ))}
@@ -54,12 +60,8 @@ export default function BalanceHero({ label, value, unit, hint, negative, tiles 
   }
 
   return (
-    <div
-      id={id}
-      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(var(--tiles),minmax(0,1fr))]"
-      style={{ ['--tiles' as string]: String(Math.max(tiles.length, 1)) }}
-    >
-      <div className="rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:col-span-2 lg:col-span-1">
+    <div id={id} {...grid}>
+      <div className="rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:col-span-full xl:col-span-1">
         <p className="text-eyebrow">{label}</p>
         <p className="mt-1.5 flex items-baseline gap-1.5">
           <span className={cn('text-[32px] font-semibold leading-9 tracking-tight tabular-nums', negative ? 'text-[var(--color-error)]' : 'text-[var(--color-foreground)]')}>
@@ -81,8 +83,8 @@ export default function BalanceHero({ label, value, unit, hint, negative, tiles 
             )}
             <div className="min-w-0">
               <p className="text-eyebrow">{t.label}</p>
-              <p className="mt-0.5 truncate text-stat">{t.value}</p>
-              {t.hint && <p className="truncate text-caption">{t.hint}</p>}
+              <p className="mt-0.5 break-words text-stat">{t.value}</p>
+              {t.hint && <p className="text-caption">{t.hint}</p>}
             </div>
           </div>
         )

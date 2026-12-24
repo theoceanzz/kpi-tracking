@@ -15,6 +15,7 @@ import { useKpiApprovalChain } from '../hooks/useKpiApprovalChain'
 import { useTranslation } from 'react-i18next'
 import DiscussionPanel from '@/features/discussion/components/DiscussionPanel'
 import KpiTasksTab from '@/features/tasks/components/KpiTasksTab'
+import { configTextColor } from '@/lib/configColor'
 
 
 
@@ -330,7 +331,7 @@ export default function KpiDetailModal({ open, onClose, kpi, initialTab = 'info'
                 <span className="w-3 h-10 rounded-full shrink-0" style={{ backgroundColor: kpi.effectivePerspectiveColor || '#8b5cf6' }} />
                 <div>
                   <p className="text-eyebrow mb-1">{t('KpiDetailModal.belongsToItem')}</p>
-                  <p className="text-base font-semibold leading-tight" style={{ color: kpi.effectivePerspectiveColor || '#8b5cf6' }}>
+                  <p className="text-base font-semibold leading-tight" style={{ color: configTextColor(kpi.effectivePerspectiveColor || '#8b5cf6') }}>
                     {kpi.effectivePerspectiveName}
                   </p>
                 </div>

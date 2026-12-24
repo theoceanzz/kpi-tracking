@@ -152,7 +152,7 @@ function FileItem({ file, onRemove, onPreview }: { file: File, onRemove: () => v
         <p className="text-xs font-semibold text-[var(--color-foreground)] truncate" title={file.name}>
           {file.name}
         </p>
-        <p className="text-caption uppercase tracking-tighter">
+        <p className="text-caption tracking-tighter">
           {(file.size / 1024).toFixed(1)} KB
         </p>
       </div>

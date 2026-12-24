@@ -92,7 +92,7 @@ function HeaderContent({ person, expanded, onToggle, badges, actions, isCurrentU
             )}
           </div>
           {person.orgUnitName && (
-            <span className="text-caption font-medium uppercase tracking-tight truncate block">
+            <span className="text-caption font-medium tracking-tight truncate block">
               {person.orgUnitName}
             </span>
           )}
@@ -155,7 +155,7 @@ function UnitHeaderContent({ unit, expanded, onToggle, badges, actions, isCurren
           <Building2 aria-hidden="true" />
         </div>
         <div className="min-w-0 flex items-center gap-2">
-          <span className="text-sm font-semibold uppercase tracking-tight text-[var(--color-foreground)] truncate group-hover/unit:text-[var(--color-primary)] transition-colors">
+          <span className="text-sm font-semibold tracking-tight text-[var(--color-foreground)] truncate group-hover/unit:text-[var(--color-primary)] transition-colors">
             {unit.name}
           </span>
           {isCurrentUnit && (

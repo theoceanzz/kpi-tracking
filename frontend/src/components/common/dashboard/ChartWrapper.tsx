@@ -82,10 +82,10 @@ export const ChartWrapper = ({ children, title, icon, extraHeaderContent, chrome
   return (
     <div className="bg-[var(--color-card)] p-6 rounded-widget border border-[var(--color-border)] shadow-sm overflow-hidden h-full flex flex-col relative" ref={sectionRef}>
       <div className="flex items-center justify-between gap-2 mb-6">
-        <h3 className="text-section-title text-[var(--color-foreground)] flex items-center gap-2 min-w-0">
+        <h2 className="text-section-title text-[var(--color-foreground)] flex items-center gap-2 min-w-0">
           <span className="shrink-0">{icon}</span>
           <span className="truncate">{title}</span>
-        </h3>
+        </h2>
         {/*
           Chừa chỗ cho cụm điều khiển của ô — nó nằm đè lên góc phải trên của thẻ: nút kéo và nút
           menu, mỗi cái `w-8`, cộng `gap-0.5` và `right-3` là ~80px. Cụm đó `opacity-0` lúc nghỉ

@@ -128,7 +128,7 @@ export default function GroupedPicker({
           {!loading && visible.length === 0 && <p className="px-3 py-4 text-center text-xs text-[var(--color-subtle-foreground)]">{emptyLabel ?? t('picker.empty')}</p>}
           {visible.map((g) => (
             <div key={g.key}>
-              <div className="sticky top-0 z-[1] flex items-center gap-2 bg-[var(--color-popover,var(--color-card))] px-3 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-[var(--color-subtle-foreground)]">
+              <div className="sticky top-0 z-[1] flex items-center gap-2 bg-[var(--color-popover,var(--color-card))] px-3 pb-1 pt-2 text-xs font-medium tracking-wide text-[var(--color-subtle-foreground)]">
                 <span className="truncate">{g.label}</span>
                 {collapseNonCurrent && (g.current || (!anyCurrent && primaryKeys.has(g.key))) && (
                   <span className="rounded-full bg-[var(--color-primary-soft)] px-1.5 text-[10px] normal-case text-[var(--color-primary)]">

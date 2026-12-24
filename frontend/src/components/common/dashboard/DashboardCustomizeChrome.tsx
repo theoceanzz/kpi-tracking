@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
+import { Button } from '@/components/ui/button'
 import { ChoiceChip } from '@/components/ui/choice-chip'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useCopyImage } from '@/components/common/CopyButton'
@@ -37,6 +38,9 @@ const GRID_MIN_W = 700
 const GRID_BREAKPOINTS = { lg: GRID_MIN_W, xs: 480, xxs: 0 }
 const GRID_COLS = { lg: 12, xs: 6, xxs: 4 }
 const GRID_MARGIN: [number, number] = [16, 16]
+// Mặc định react-grid-layout lấy lề ngoài = khe giữa ô (16px), làm cả lưới thụt vào so với thanh
+// công cụ và bộ lọc phía trên. Lề ngoài đã do trang lo nên để 0: ô thẳng mép với phần còn lại.
+const GRID_PADDING: [number, number] = [0, 0]
 const RESIZE_HANDLES: ('n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw')[] = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']
 
 /**
@@ -128,7 +132,7 @@ function SaveStatusLabel({ status, onRetry }: { status?: AutosaveStatus; onRetry
     <span
       className={cn(
         'flex items-center gap-1.5 text-xs font-medium transition-opacity',
-        status === 'saved' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
+        status === 'saved' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400'
       )}
       aria-live="polite"
     >
@@ -146,21 +150,22 @@ function SaveStatusLabel({ status, onRetry }: { status?: AutosaveStatus; onRetry
  * mới khởi động kéo, bật kéo vĩnh viễn không cướp cú bấm nào của biểu đồ. Không còn chế độ thì
  * cũng không còn nút "Lưu" — thả tay ra là lưu.
  */
-export function DashboardEditToolbar({ api }: { api: CustomizationApi }) {
+export function DashboardEditToolbar({ api, variant = 'default' }: { api: CustomizationApi; variant?: 'default' | 'outline' }) {
   const { t } = useTranslation('shared')
   const { setIsAddModalOpen, saveStatus, retrySave } = api
   return (
     <div className="flex items-center gap-3">
       <SaveStatusLabel status={saveStatus} onRetry={retrySave} />
-      {/* Hai bộ chọn cấp trang đã vào bảng cấu hình từng ô, đây là nút duy nhất còn lại trên đầu
-          trang — vẽ như hành động chính (nền đậm) cho người dùng nhận ra ngay. */}
-      <button
+      {/* Trang Thống kê: đây là hành động chính nên nền đậm. Trang tổng quan truyền `outline` —
+          việc chính ở đó là Trung tâm duyệt / Nộp kết quả, hai nút đậm sẽ tranh nhau. */}
+      <Button
+        variant={variant}
+        size="lg"
         {...tourAnchor('widgets.add')}
         onClick={() => setIsAddModalOpen(true)}
-        className="h-10 px-4 rounded-lg bg-[var(--color-primary)] text-white text-sm font-semibold flex items-center gap-2 shadow-sm hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 transition-colors cursor-pointer"
       >
-        <Plus size={18} aria-hidden="true" /> {t('DashboardCustomizeChrome.addChart')}
-      </button>
+        <Plus aria-hidden="true" /> {t('DashboardCustomizeChrome.addChart')}
+      </Button>
     </div>
   )
 }
@@ -292,7 +297,7 @@ export default function DashboardCustomizeChrome({
     bên trái mà bảng hiện cách đó nửa màn hình thì không ai nối được hai thứ với nhau.
 
     Toạ độ tính từ chính `gridLayouts` + bề rộng lưới, theo đúng công thức react-grid-layout
-    (`colW = (W - m*(cols+1))/cols`, ô đặt bằng transform). Không đo DOM, không thêm
+    (lề ngoài 0: `colW = (W - m*(cols-1))/cols`, ô đặt bằng transform). Không đo DOM, không thêm
     ResizeObserver thứ hai — lưới đã có một cái, thêm nữa là nguồn giật cũ quay lại.
   */
   const anchored = (() => {
@@ -301,10 +306,10 @@ export default function DashboardCustomizeChrome({
     if (!item) return null
     const cols = GRID_COLS.lg
     const m = GRID_MARGIN[0]
-    const colW = (gridWidthIfNotPushed - m * (cols + 1)) / cols
-    const left = item.x * (colW + m) + m
+    const colW = (gridWidthIfNotPushed - m * (cols - 1)) / cols
+    const left = item.x * (colW + m)
     const width = item.w * colW + (item.w - 1) * m
-    const top = item.y * (32 + GRID_MARGIN[1]) + GRID_MARGIN[1]
+    const top = item.y * (32 + GRID_MARGIN[1])
     const right = left + width + PANEL_GAP
     // Ưu tiên bên phải ô; không đủ chỗ thì sang trái; chật cả hai bên thì thôi, rơi về cách cũ.
     if (right + PANEL_W <= gridWidthIfNotPushed) return { left: right, top }
@@ -445,7 +450,7 @@ export default function DashboardCustomizeChrome({
     <div {...tourAnchor('widgets.config')} className="w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] shadow-lg overflow-hidden flex flex-col max-h-[calc(100vh-8rem)]" style={{ width: pushing ? undefined : PANEL_W }}>
       <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--color-border)] shrink-0">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{t('DashboardCustomizeChrome.chartSettings')}</p>
+          <p className="text-xs font-medium tracking-wide text-slate-500">{t('DashboardCustomizeChrome.chartSettings')}</p>
           <p className="font-semibold text-sm truncate text-[var(--color-foreground)]">{configWidget.title}</p>
         </div>
         <button onClick={closeConfig} aria-label={t('DashboardCustomizeChrome.closeSettings')} className="p-2 rounded-lg hover:bg-[var(--color-accent)] cursor-pointer shrink-0">
@@ -528,6 +533,7 @@ export default function DashboardCustomizeChrome({
                 onDragStop={commitLayout}
                 onResizeStop={commitLayout}
                 margin={GRID_MARGIN}
+                containerPadding={GRID_PADDING}
               >
                 {cells}
               </Responsive>
@@ -601,7 +607,7 @@ export default function DashboardCustomizeChrome({
             {/* Bố cục gợi ý — lối tắt cho người không muốn tự dựng từng ô */}
             {presets?.length ? (
               <div {...tourAnchor('widgets.library.presets')} className="mb-6">
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">{t('DashboardCustomizeChrome.suggestedLayouts')}</p>
+                <p className="text-xs font-medium tracking-wide text-slate-500 mb-3">{t('DashboardCustomizeChrome.suggestedLayouts')}</p>
                 <div className="flex flex-wrap gap-2">
                   {presets.map(p => (
                     <button
@@ -651,7 +657,7 @@ export default function DashboardCustomizeChrome({
                 )}
                 {groupedCatalog.map(([groupLabel, entries]) => (
                   <section key={groupLabel} id={`chart-group-${slug(groupLabel)}`} className="scroll-mt-2">
-                    <h4 className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">{groupLabel}</h4>
+                    <h4 className="text-xs font-medium tracking-wide text-slate-500 mb-3">{groupLabel}</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {entries.map(({ template, icon, description, preview }) => {
                         // "Đã thêm" phải tính cả trạng thái hiện/ẩn: widget mặc định ẩn vẫn nằm

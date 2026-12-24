@@ -18,7 +18,7 @@ export function Field({ label, required, hint, error, trailing, prefilled, child
       <div className="flex items-center justify-between gap-2">
         <label className="text-label flex items-center gap-1.5">
           {label}{required && <span className="text-[var(--color-error)]">*</span>}
-          {prefilled && <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-info)]">{t('KpiFormParts.fromSource')}</span>}
+          {prefilled && <span className="text-xs font-semibold tracking-wide text-[var(--color-info)]">{t('KpiFormParts.fromSource')}</span>}
         </label>
         {trailing}
       </div>

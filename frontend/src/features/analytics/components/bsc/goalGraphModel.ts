@@ -10,9 +10,9 @@ import type { BscGoalGraph, GoalStatus, GoalThresholds, GraphObjective } from '.
 /** Màu theo trạng thái. Ngưỡng ĐỌC TỪ payload, không hard-code ở client. */
 export function statusTone(status: GoalStatus): { text: string; ring: string; dot: string } {
   switch (status) {
-    case 'GOOD':   return { text: 'text-emerald-600 dark:text-emerald-400', ring: 'ring-emerald-400/60', dot: 'bg-emerald-500' }
-    case 'WARN':   return { text: 'text-amber-600 dark:text-amber-400',     ring: 'ring-amber-400/60',   dot: 'bg-amber-500' }
-    case 'BEHIND': return { text: 'text-rose-600 dark:text-rose-400',       ring: 'ring-rose-400/60',    dot: 'bg-rose-500' }
+    case 'GOOD':   return { text: 'text-emerald-700 dark:text-emerald-400', ring: 'ring-emerald-400/60', dot: 'bg-emerald-500' }
+    case 'WARN':   return { text: 'text-amber-700 dark:text-amber-400',     ring: 'ring-amber-400/60',   dot: 'bg-amber-500' }
+    case 'BEHIND': return { text: 'text-rose-700 dark:text-rose-400',       ring: 'ring-rose-400/60',    dot: 'bg-rose-500' }
     default:       return { text: 'text-slate-400',                          ring: 'ring-slate-300/60',   dot: 'bg-slate-300' }
   }
 }

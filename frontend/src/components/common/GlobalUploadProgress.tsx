@@ -35,7 +35,7 @@ export default function GlobalUploadProgress() {
             </div>
             
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-[var(--color-foreground)] truncate uppercase tracking-tight">
+              <p className="text-xs font-semibold text-[var(--color-foreground)] truncate tracking-tight">
                 {task.status === 'uploading' ? t('GlobalUploadProgress.uploading') : 
                  task.status === 'completed' ? t('GlobalUploadProgress.uploadComplete') : 
                  t('GlobalUploadProgress.uploadError')}

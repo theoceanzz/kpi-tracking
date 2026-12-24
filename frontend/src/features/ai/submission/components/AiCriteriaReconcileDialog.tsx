@@ -575,13 +575,13 @@ export default function AiCriteriaReconcileDialog({ setId, onClose }: { setId: s
           <nav role="tablist" aria-label="Nhóm" className="hidden w-64 shrink-0 space-y-4 border-r border-[var(--color-border)] p-3 md:block">
             {scoringVisible.length > 0 && (
               <div className="space-y-1">
-                <p className="px-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">Dùng để chấm</p>
+                <p className="px-3 text-xs font-semibold tracking-wide text-[var(--color-muted-foreground)]">Dùng để chấm</p>
                 {scoringVisible.map(g => navButton(g, true))}
               </div>
             )}
             {topicsVisible.length > 0 && (
               <div className="space-y-1">
-                <p className="px-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">Theo nội dung tài liệu</p>
+                <p className="px-3 text-xs font-semibold tracking-wide text-[var(--color-muted-foreground)]">Theo nội dung tài liệu</p>
                 {topicsVisible.map(g => navButton(g, true))}
               </div>
             )}

@@ -165,7 +165,7 @@ export default function ApprovalProcessListSection() {
         description={t('list.description')}
         stats={[{ label: t('list.processes'), value: data?.totalElements ?? 0, icon: Workflow }]}
         actions={canManage && (
-          <Button onClick={() => navigate('/processes/approval-processes/new')}>
+          <Button variant={!isLoading && rows.length === 0 && !keyword && objectType === ALL ? 'outline' : 'default'} onClick={() => navigate('/processes/approval-processes/new')}>
             <Plus aria-hidden="true" /> {t('list.add')}
           </Button>
         )}

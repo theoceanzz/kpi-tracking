@@ -11,7 +11,7 @@ export const DAY_PICKER_CLASS_NAMES = {
   button_previous: 'h-9 w-9 flex items-center justify-center rounded-card text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)] transition-colors',
   button_next: 'h-9 w-9 flex items-center justify-center rounded-card text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)] transition-colors',
   weekdays: 'flex',
-  weekday: 'w-9 h-8 text-center text-caption uppercase',
+  weekday: 'w-9 h-8 text-center text-caption',
   weeks: '',
   week: 'flex mt-1',
   day: 'w-9 h-9 p-0 text-center flex items-center justify-center',

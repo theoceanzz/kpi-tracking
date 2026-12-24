@@ -39,7 +39,7 @@ export default function DumbbellDotPlot({
 }: Props) {
   const fc = fromColor ?? METRIC_COLORS.completion.normal
   const tc = toColor ?? METRIC_COLORS.performance.normal
-  const chartHeight = height ?? Math.max(180, data.length * 32 + 44)
+  const chartHeight = height ?? Math.max(180, data.length * 32 + (xLabel ? 66 : 44))
   const max = domainMax ?? Math.max(...data.flatMap(d => [d.from, d.to]), 1)
 
   // Bar đệm tới chấm trái, bar thân là khoảng cách giữa hai chấm — shape vẽ đoạn nối + hai chấm.
@@ -60,7 +60,7 @@ export default function DumbbellDotPlot({
         </span>
       </div>
       <ResponsiveContainer width="100%" height={chartHeight}>
-        <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: 8 }}>
+        <BarChart data={rows} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: xLabel ? 30 : 8 }}>
           <CartesianGrid stroke="var(--color-border)" horizontal={false} />
           <XAxis
             label={xLabel ? xAxisLabel(xLabel) : undefined}

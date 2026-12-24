@@ -59,7 +59,7 @@ export default function WidgetConfigPanel({
     <div className="space-y-7">
       {hasTable && (
         <section>
-          <h4 className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">{t('WidgetConfigPanel.displayType')}</h4>
+          <h4 className="text-xs font-medium tracking-wide text-slate-500 mb-3">{t('WidgetConfigPanel.displayType')}</h4>
           <div className="grid grid-cols-2 gap-2">
             {([['chart', t('WidgetConfigPanel.chart')], ['table', t('WidgetConfigPanel.table')]] as const).map(([key, label]) => {
               const active = (key === 'table') === asTable
@@ -91,7 +91,7 @@ export default function WidgetConfigPanel({
 
       {variants?.length ? (
         <section>
-          <h4 className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">{t('WidgetConfigPanel.representation')}</h4>
+          <h4 className="text-xs font-medium tracking-wide text-slate-500 mb-3">{t('WidgetConfigPanel.representation')}</h4>
           <div className="grid grid-cols-2 gap-2">
             {variants.map(v => {
               const active = v.key === currentVariant
@@ -126,7 +126,7 @@ export default function WidgetConfigPanel({
 
       {fields.length > 0 && (
         <section>
-          <h4 className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">{t('WidgetConfigPanel.options')}</h4>
+          <h4 className="text-xs font-medium tracking-wide text-slate-500 mb-3">{t('WidgetConfigPanel.options')}</h4>
           <div className="space-y-3">
             {fields.map(f => {
               const value = widget.s?.o?.[f.key] ?? f.default
@@ -178,7 +178,7 @@ export default function WidgetConfigPanel({
       {hasUnit && (
         <section>
           <div className="flex items-center justify-between gap-2 mb-3">
-            <h4 className="text-xs font-medium uppercase tracking-wide text-slate-500">{t('WidgetConfigPanel.unit')}</h4>
+            <h4 className="text-xs font-medium tracking-wide text-slate-500">{t('WidgetConfigPanel.unit')}</h4>
             {widget.s?.orgUnitId && (
               <button
                 type="button"
@@ -208,7 +208,7 @@ export default function WidgetConfigPanel({
 
       <section>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h4 className="text-xs font-medium uppercase tracking-wide text-slate-500">{t('WidgetConfigPanel.timeRange')}</h4>
+          <h4 className="text-xs font-medium tracking-wide text-slate-500">{t('WidgetConfigPanel.timeRange')}</h4>
           {custom && (
             <button
               type="button"

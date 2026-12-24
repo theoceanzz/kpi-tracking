@@ -113,7 +113,7 @@ export default function OrgUnitDetailPage() {
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button variant="outline" onClick={backToStructure}><Layers aria-hidden="true" /> {t('OrgUnitDetailPage.organizationChart')}</Button>
-          <Button onClick={handleEditUnit}><Edit2 aria-hidden="true" /> {t('OrgUnitDetailPage.edit')}</Button>
+          <Button variant="outline" onClick={handleEditUnit}><Edit2 aria-hidden="true" /> {t('OrgUnitDetailPage.edit')}</Button>
         </div>
       </div>
 
@@ -157,15 +157,15 @@ export default function OrgUnitDetailPage() {
             <h2 className="text-eyebrow">{t('OrgUnitDetailPage.history')}</h2>
             <dl className="mt-3 space-y-3 text-sm">
               <div className="flex items-start justify-between gap-3">
-                <dt className="flex items-center gap-1.5 text-[var(--color-muted-foreground)]"><Clock size={13} aria-hidden="true" /> {t('OrgUnitDetailPage.createdAt')}</dt>
+                <dt className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[var(--color-muted-foreground)]"><Clock size={13} aria-hidden="true" /> {t('OrgUnitDetailPage.createdAt')}</dt>
                 <dd className="text-right tabular-nums text-[var(--color-foreground)]">{format(new Date(unit.createdAt), 'HH:mm dd/MM/yyyy', { locale: dateFnsLocale() })}</dd>
               </div>
               <div className="flex items-start justify-between gap-3">
-                <dt className="flex items-center gap-1.5 text-[var(--color-muted-foreground)]"><Calendar size={13} aria-hidden="true" /> {t('OrgUnitDetailPage.update')}</dt>
+                <dt className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[var(--color-muted-foreground)]"><Calendar size={13} aria-hidden="true" /> {t('OrgUnitDetailPage.update')}</dt>
                 <dd className="text-right tabular-nums text-[var(--color-foreground)]">{format(new Date(unit.updatedAt), 'HH:mm dd/MM/yyyy', { locale: dateFnsLocale() })}</dd>
               </div>
               <div className="flex items-start justify-between gap-3">
-                <dt className="flex items-center gap-1.5 text-[var(--color-muted-foreground)]"><UserCheck size={13} aria-hidden="true" /> {t('OrgUnitDetailPage.members2')}</dt>
+                <dt className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[var(--color-muted-foreground)]"><UserCheck size={13} aria-hidden="true" /> {t('OrgUnitDetailPage.members2')}</dt>
                 <dd className="text-right tabular-nums text-[var(--color-foreground)]">{memberCount}</dd>
               </div>
             </dl>

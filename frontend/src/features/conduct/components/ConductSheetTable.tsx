@@ -70,7 +70,7 @@ export default function ConductSheetTable({
         : 'bg-[var(--color-muted)] border border-[var(--color-border)] text-[var(--color-muted-foreground)] cursor-not-allowed'
     )
 
-  const th = 'text-eyebrow px-3 py-2 text-white/90 border border-white/15 text-center align-middle'
+  const th = 'text-eyebrow px-3 py-2 border border-[var(--color-border)] text-center align-middle'
 
   /** Một dòng tiêu chí. Phiếu chia nhóm: số thứ tự dạng 1.2 và cột tỷ trọng là % TRONG nhóm. */
   const renderRow = (item: ConductItem, label: string, shownWeight: number) => {
@@ -179,7 +179,7 @@ export default function ConductSheetTable({
     <div {...tourAnchor('myconduct.sheet')} className="space-y-4">
       {sheet.locked && (
         <div className="flex items-start gap-3 p-4 rounded-card bg-[var(--color-muted)] border border-[var(--color-border)]">
-          <Lock size={16} className="text-[var(--color-muted-foreground)] shrink-0 mt-0.5" />
+          <Lock size={16} className="text-[var(--color-muted-foreground)] shrink-0" />
           <p className="text-caption">{conductLockMessage(sheet)}</p>
         </div>
       )}
@@ -197,11 +197,11 @@ export default function ConductSheetTable({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1100px] border-collapse">
             <thead>
-              <tr className="bg-[#1e3a6d]">
+              <tr className="bg-[var(--color-muted)]">
                 <th className={cn(th, 'w-12')} rowSpan={2}>{t('ConductSheetTable.rowNo')}</th>
                 <th className={cn(th, 'w-[280px] text-left')} rowSpan={2}>
                   {t('ConductSheetTable.qualitativeCriteria')}
-                  <span className="block text-xs font-medium normal-case tracking-normal text-white/60">
+                  <span className="block text-xs font-medium text-[var(--color-muted-foreground)]">
                     {t('ConductSheetTable.attitudeBehavior')}
                   </span>
                 </th>
@@ -212,7 +212,7 @@ export default function ConductSheetTable({
                   {t('ConductSheetTable.weightedRatingScore')}
                 </th>
               </tr>
-              <tr className="bg-[#1e3a6d]">
+              <tr className="bg-[var(--color-muted)]">
                 <th className={cn(th, 'w-24')}>{t('ConductSheetTable.selfAssessedByStaffLecturer')}</th>
                 <th className={cn(th, 'w-[220px]')}>{t('ConductSheetTable.evidence')}</th>
                 <th className={cn(th, 'w-24')}>{t('ConductSheetTable.assessedByTheDirectManager')}</th>

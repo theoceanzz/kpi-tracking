@@ -176,7 +176,7 @@ function PeriodScores({ period }: { period: UnitPeriod }) {
       title={t('detail.periodEval')}
       tiles={tiles}
       footer={period.provisional ? (
-        <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">{t('detail.provisional')}</p>
+        <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{t('detail.provisional')}</p>
       ) : undefined}
     />
   )

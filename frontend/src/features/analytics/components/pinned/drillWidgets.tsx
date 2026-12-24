@@ -295,9 +295,9 @@ export function DrillEmployeeTableWidget({ filter, viewControl, hideControls, me
                   <td className="px-3 py-3 text-center">
                     {perfPct === null ? <span className="text-slate-300 text-xs">-</span> : (
                       <span className={cn('text-xs font-semibold px-2 py-1 rounded-lg whitespace-nowrap',
-                        perfPct >= 80 ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20' :
-                        perfPct >= 50 ? 'bg-amber-50 text-amber-600 dark:bg-amber-900/20' :
-                        'bg-red-50 text-red-600 dark:bg-red-900/20'
+                        perfPct >= 80 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20' :
+                        perfPct >= 50 ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/20' :
+                        'bg-red-50 text-red-700 dark:bg-red-900/20'
                       )}>
                         {perf.formatShort(emp.performanceRate)}
                       </span>

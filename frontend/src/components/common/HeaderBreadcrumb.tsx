@@ -4,6 +4,7 @@ import { navItems, type NavItem } from '@/config/navigation'
 import { useNavLabels } from '@/features/organization/hooks/useNavLabels'
 import { Button } from '@/components/ui/button'
 import { useTranslation } from 'react-i18next'
+import { useTourStore } from '@/store/tourStore'
 
 /** Mục nav sở hữu trang gộp đang mở (trang có `sections` và path khớp route hiện tại). */
 function findSectionOwner(pathname: string, items: NavItem[] = navItems()): NavItem | undefined {
@@ -18,20 +19,21 @@ function findSectionOwner(pathname: string, items: NavItem[] = navItems()): NavI
 /**
  * Đường dẫn phân cấp của các trang gộp, đặt trên thanh header.
  *
- * Suy thẳng từ cây điều hướng và `?section=` chứ không nhờ trang tự báo lên: cây nav
- * vốn đã là nguồn duy nhất của đúng những thông tin này, nên không cần thêm một tầng
- * state đồng bộ giữa trang và layout — thứ dễ nháy khi chuyển trang.
+ * Tên lấy từ cây điều hướng, còn mục nào ĐANG mở thì theo khung trang báo lên
+ * (`SettingsSectionLayout` → `useTourScope`), không tự đọc `?section=`: mục bị tắt theo tổ
+ * chức hoặc thiếu quyền thì trang lùi về lưới thẻ, đọc URL sẽ vẫn ghi tên một mục không mở.
  *
  * Không có mục nào đang mở (đang ở màn hình lưới thẻ) thì không hiện gì.
  */
 export default function HeaderBreadcrumb() {
   const { t } = useTranslation('shared')
   const location = useLocation()
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [, setSearchParams] = useSearchParams()
+  const scope = useTourStore(s => s.scope)
   const { labelOf } = useNavLabels()
 
   const owner = findSectionOwner(location.pathname)
-  const active = owner?.sections?.find(s => s.id === searchParams.get('section'))
+  const active = scope.navId === owner?.id ? owner?.sections?.find(s => s.id === scope.sectionId) : undefined
 
   if (!owner || !active) return null
 
@@ -43,8 +45,8 @@ export default function HeaderBreadcrumb() {
     }, { replace: true })
 
   return (
-    <div className="flex items-center gap-3 min-w-0">
-      <Button variant="outline" size="icon" className="shrink-0" onClick={goBack} aria-label={t('HeaderBreadcrumb.backTo', { owner: labelOf(owner) })} title={t('HeaderBreadcrumb.backTo', { owner: labelOf(owner) })}>
+    <div className="flex items-center gap-1 min-w-0">
+      <Button variant="ghost" size="icon" className="shrink-0" onClick={goBack} aria-label={t('HeaderBreadcrumb.backTo', { owner: labelOf(owner) })} title={t('HeaderBreadcrumb.backTo', { owner: labelOf(owner) })}>
         <ArrowLeft aria-hidden="true" />
       </Button>
 

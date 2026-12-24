@@ -250,7 +250,7 @@ export default function ObjectiveDetailsWidget({
                     {t('ObjectiveDetailsWidget.eachCellIsAKeyResult')}
                   </p>
                   {totalElements > CHART_FETCH_SIZE && (
-                    <p className="text-xs text-amber-600 font-semibold text-center mt-1">
+                    <p className="text-xs text-amber-700 font-semibold text-center mt-1">
                       {t('ObjectiveDetailsWidget.yes')} {totalElements} {t('ObjectiveDetailsWidget.objectivesTheChartOnlyDraws')} {CHART_FETCH_SIZE} {t('ObjectiveDetailsWidget.firstItemsSeeAllInTable')}
                     </p>
                   )}

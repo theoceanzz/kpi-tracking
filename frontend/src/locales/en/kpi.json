@@ -1358,7 +1358,7 @@
     "tourDoesNotSubmit": "The guide is running, so no real KPI is created. Exit the guide to create one."
   },
   "KpiFormParts": {
-    "fromSource": "from source"
+    "fromSource": "From source"
   },
   "KpiImportGuideModal": {
     "assignKpisToPeopleViaExcel": "Assign KPIs to people via Excel/CSV",

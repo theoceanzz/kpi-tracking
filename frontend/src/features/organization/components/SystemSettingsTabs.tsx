@@ -1,6 +1,6 @@
 import { LocaleNumberInput } from '@/components/ui/number-input'
 import { useState, useEffect, useMemo } from 'react'
-import { Save, Info, Loader2, Search, Bell, PanelLeft, FileText as FileIcon, RotateCcw } from 'lucide-react'
+import { Save, Info, Loader2, Search, PanelLeft, FileText as FileIcon, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useSidebarSettings, useUpdateSidebarSettings } from '../hooks/useSidebarSettings'
 import { useAuthStore } from '@/store/authStore'
@@ -358,7 +358,7 @@ export function NotificationSettingsTab() {
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="p-4 rounded-card bg-[var(--color-info-bg)] border border-[var(--color-info-border)] flex items-start gap-3">
+          <div className="p-4 rounded-card bg-[var(--color-info-bg)] flex items-start gap-3">
             <Info size={18} className="text-[var(--color-info)] shrink-0 mt-0.5" />
             <p className="text-xs text-[var(--color-info)] font-medium leading-relaxed">
               {t('SystemSettingsTabs.theseSettingsApplyByDefaultTo')}
@@ -373,13 +373,13 @@ export function NotificationSettingsTab() {
             <div {...tourAnchor('notif.events')} id="tour-notif-events" className="divide-y divide-[var(--color-border)]">
               {settings.map((item) => (
                 <div key={item.eventCode} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-[var(--color-foreground)]">
                       {EVENT_LABELS()[item.eventCode] ?? item.eventCode}
                     </p>
                     <p className="text-caption font-medium">{t('SystemSettingsTabs.eventCode')} {item.eventCode}</p>
                   </div>
-                  <div className="flex items-center gap-8">
+                  <div className="flex shrink-0 items-center gap-8">
                     <ToggleItem
                       label="Email"
                       active={item.emailEnabled}
@@ -435,11 +435,8 @@ function EvaluationReminderCard() {
   }
 
   return (
-    <div className="rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-6">
+    <div className="rounded-card border border-[var(--color-border)] bg-[var(--color-card)] p-5">
       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-        <div className="w-10 h-10 rounded-card bg-[var(--color-info-bg)] flex items-center justify-center text-[var(--color-info)] shrink-0">
-          <Bell size={20} />
-        </div>
         <div className="min-w-0 flex-1">
           <h3 {...tourAnchor('notif.deadline')} className="text-section-title">{t('SystemSettingsTabs.periodCycleEvaluationDeadlineReminders')}</h3>
           <p className="text-xs font-medium text-[var(--color-muted-foreground)] leading-relaxed">

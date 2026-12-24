@@ -148,7 +148,7 @@ export default function SendDocumentEmailDialog({ doc, onClose }: { doc: KbDocum
 
         {/* Tài liệu như một tệp đính kèm của thư — không bỏ ra được (bỏ thì đã không mở hộp này). */}
         <div {...tourAnchor('docEmail.form.attachment')} className="rounded-card border border-[var(--color-border)] bg-[var(--color-muted)] p-3">
-          <p className="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-[var(--color-muted-foreground)]">
+          <p className="mb-2 flex items-center gap-1.5 text-xs font-medium tracking-wide text-[var(--color-muted-foreground)]">
             <Paperclip size={12} aria-hidden="true" /> {t('email.attachment')}
           </p>
           <div className="flex flex-wrap items-center gap-3">

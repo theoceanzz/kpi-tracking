@@ -236,7 +236,7 @@ services:
     # Chỉ bind 127.0.0.1 của host: pgAdmin/psql từ máy ngoài đi qua SSH tunnel tới server rồi
     # nối localhost:5432. Không bao giờ ghi "5432:5432" (= 0.0.0.0, mở DB ra internet).
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
 
     environment:
       POSTGRES_DB: kpitracking

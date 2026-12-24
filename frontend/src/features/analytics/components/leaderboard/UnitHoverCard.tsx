@@ -166,7 +166,7 @@ function BscTrend({ data }: { data: UnitDetail }) {
 
   return (
     <div>
-      <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+      <p className="mb-0.5 text-xs font-semibold tracking-wide text-slate-500">
         {t('detail.bscAxis')}
       </p>
       <TrendLine

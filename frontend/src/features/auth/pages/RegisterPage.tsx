@@ -179,9 +179,9 @@ export default function RegisterPage() {
           </p>
         </div>
         <div className="flex justify-center gap-1.5">
-           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-bounce [animation-delay:-0.3s]" />
-           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-bounce [animation-delay:-0.15s]" />
-           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-bounce" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse [animation-delay:-0.3s]" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse [animation-delay:-0.15s]" />
+           <div className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-pulse" />
         </div>
       </div>
     )
@@ -414,9 +414,9 @@ export default function RegisterPage() {
                   </div>
                 )}
               </div>
-              <h4 className={`text-sm font-semibold mb-1 ${setupMode === 'LATER' ? 'text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)]'}`}>
+              <h3 className={`text-sm font-semibold mb-1 ${setupMode === 'LATER' ? 'text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)]'}`}>
                 {t('RegisterPage.setUpLater')}
-              </h4>
+              </h3>
               <p className="text-caption leading-relaxed">
                 {t('RegisterPage.useTheDefaultStructure2Levels')}
               </p>
@@ -441,9 +441,9 @@ export default function RegisterPage() {
                   </div>
                 )}
               </div>
-              <h4 className={`text-sm font-semibold mb-1 ${setupMode === 'NOW' ? 'text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)]'}`}>
+              <h3 className={`text-sm font-semibold mb-1 ${setupMode === 'NOW' ? 'text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)]'}`}>
                 {t('RegisterPage.setUpNow')}
-              </h4>
+              </h3>
               <p className="text-caption leading-relaxed">
                 {t('RegisterPage.defineManagementLevelsThatFitHow')}
               </p>

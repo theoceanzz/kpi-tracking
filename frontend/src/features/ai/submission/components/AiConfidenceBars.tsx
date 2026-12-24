@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import type { AiConfidenceReason, AiReviewConfidence } from '../api/aiReviewApi'
+import { configTextColor } from '@/lib/configColor'
 
 const ORDER: AiReviewConfidence[] = ['THAP', 'TRUNG_BINH', 'CAO']
 const TONE: Record<AiReviewConfidence, string> = {
@@ -52,7 +53,7 @@ export default function AiConfidenceBars({ level, size = 'sm', title, reasons, q
       <div className="flex flex-wrap items-end gap-2">
         <span className="text-xs text-[var(--color-muted-foreground)]">{title ?? t('AiConfidence.label')}</span>
         {bars}
-        <span className="text-sm font-semibold leading-none" style={{ color: TONE[level] }}>{name}</span>
+        <span className="text-sm font-semibold leading-none" style={{ color: configTextColor(TONE[level]) }}>{name}</span>
       </div>
       {!!shownReasons.length && (
         <div>

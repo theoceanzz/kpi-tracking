@@ -345,7 +345,7 @@ export default function NewSubmissionPage() {
                 />
               {errors.kpiCriteriaId && <p className="mt-1 text-caption text-[var(--color-error)]">{errors.kpiCriteriaId.message}</p>}
               {approvedKpis.length === 0 && !isEdit && (
-                <p role="status" className="mt-2 rounded-card border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] px-3 py-2 text-sm text-[var(--color-foreground)]">
+                <p role="status" className="mt-2 rounded-control bg-[var(--color-warning-bg)] px-3 py-2 text-sm text-[var(--color-foreground)]">
                   {t('NewSubmissionPage.youHaveSubmittedAllExpectedReports')}
                 </p>
               )}

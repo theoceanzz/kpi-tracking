@@ -38,7 +38,7 @@ export default function RankPeopleWidget({ scope, cycleId, limit, sortBy, dir, o
     <div className="flex-1 min-h-0 flex flex-col gap-2">
       {meta}
       {data?.anonymized && (
-        <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
+        <p className="text-xs font-medium text-amber-700 dark:text-amber-400">
           {t('leaderboard.anonymizedNotice')}
         </p>
       )}
@@ -49,12 +49,12 @@ export default function RankPeopleWidget({ scope, cycleId, limit, sortBy, dir, o
         hint={t('leaderboard.clickRowForPerson')}
         head={
           <>
-            <th className="w-12 px-3 py-2 text-left">{t('leaderboard.top')}</th>
-            <th className="px-3 py-2 text-left">{t('leaderboard.person')}</th>
+            <th className="w-12 py-2 pl-3 pr-2 text-left">{t('leaderboard.top')}</th>
+            <th className="px-2 py-2 text-left">{t('leaderboard.person')}</th>
             <SortableHead field="kpi" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.kpiPercent')}</SortableHead>
-            <SortableHead field="conduct" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.coreValues')}</SortableHead>
+            <SortableHead className="min-w-20" field="conduct" sortBy={sortBy} dir={dir} onSort={onSort}>{t('leaderboard.coreValues')}</SortableHead>
             {/* Xếp loại suy ra từ KPI nên xếp theo nó cũng chỉ là xếp theo KPI — không cho bấm. */}
-            <th className="px-3 py-2 text-right">{t('leaderboard.rating')}</th>
+            <th className="whitespace-nowrap px-2 py-2 text-right">{t('leaderboard.rating')}</th>
           </>
         }
       >
@@ -67,17 +67,17 @@ export default function RankPeopleWidget({ scope, cycleId, limit, sortBy, dir, o
             onClick={r.userId ? () => navigate(`/analytics/person/${r.userId}`) : undefined}
             // KHÔNG đặt `title`: tooltip gốc của trình duyệt sẽ bật đè lên thẻ xem nhanh.
           >
-            <td className="px-3 py-2"><RankBadge rank={i + 1} /></td>
-            <td className="px-3 py-2">
-              <p className="truncate text-sm font-medium text-[var(--color-foreground)]">
+            <td className="py-2 pl-3 pr-2"><RankBadge rank={i + 1} /></td>
+            <td className="min-w-[6.5rem] px-2 py-2">
+              <p className="line-clamp-2 text-sm font-medium text-[var(--color-foreground)]">
                 {r.fullName ?? '—'}
                 {r.isSelf && <span className="ml-1.5 text-[11px] font-semibold text-[var(--color-primary)]">{t('leaderboard.you')}</span>}
               </p>
-              {r.orgUnitName && <p className="truncate text-[11px] text-slate-400">{r.orgUnitName}</p>}
+              {r.orgUnitName && <p className="line-clamp-1 text-[11px] text-slate-400">{r.orgUnitName}</p>}
             </td>
             <NumCell strong>{pct(r.kpiPercent)}</NumCell>
             <NumCell>{conduct(r.conductScore, r.conductMax ?? data?.conductMax)}</NumCell>
-            <td className="px-3 py-2 text-right"><RatingPill name={r.ratingName} color={r.ratingColor} /></td>
+            <td className="px-2 py-2 text-right"><RatingPill name={r.ratingName} color={r.ratingColor} /></td>
           </RankRow>
           </PersonHoverCard>
         ))}

@@ -315,7 +315,7 @@ export default function SummaryPack({ widget, openConfig, pageIntent, periods, c
           </p>
         )}
         {truncated && (
-          <p className="text-xs text-amber-600 font-semibold text-center shrink-0">
+          <p className="text-xs text-amber-700 font-semibold text-center shrink-0">
             {t('SummaryTab.thisFilterRangeHas')} {allocPage?.totalElements} {t('SummaryTab.kpisTheChartOnlyDraws')} {ALLOC_FETCH_SIZE} {t('SummaryTab.firstItemsNarrowTheFilterTo')}
           </p>
         )}
@@ -591,16 +591,16 @@ export function EmployeeRankingTableSection({
                           )} style={{ width: `${Math.min(item.avgProgress, 100)}%` }} />
                         </div>
                         <span className={cn('font-semibold text-xs',
-                          item.avgProgress >= 80 ? 'text-emerald-600' :
-                          item.avgProgress >= 50 ? 'text-amber-600' : 'text-red-600'
+                          item.avgProgress >= 80 ? 'text-emerald-700' :
+                          item.avgProgress >= 50 ? 'text-amber-700' : 'text-red-600'
                         )}>{item.avgProgress.toFixed(1)}%</span>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
                       <span className={cn("px-3 py-1 rounded-full text-xs font-semibold",
-                        perf.toPct(item.performance) >= 80 ? "bg-emerald-50 text-emerald-600" :
-                        perf.toPct(item.performance) >= 50 ? "bg-amber-50 text-amber-600" :
-                        "bg-red-50 text-red-600"
+                        perf.toPct(item.performance) >= 80 ? "bg-emerald-50 text-emerald-700" :
+                        perf.toPct(item.performance) >= 50 ? "bg-amber-50 text-amber-700" :
+                        "bg-red-50 text-red-700"
                       )}>{perf.formatShort(item.performance)}</span>
                     </td>
                   </tr>
@@ -645,16 +645,16 @@ export function EmployeeRankingTableSection({
                       )} style={{ width: `${Math.min(item.avgProgress, 100)}%` }} />
                     </div>
                     <span className={cn('font-semibold text-xs shrink-0',
-                      item.avgProgress >= 80 ? 'text-emerald-600' :
-                      item.avgProgress >= 50 ? 'text-amber-600' : 'text-red-600'
+                      item.avgProgress >= 80 ? 'text-emerald-700' :
+                      item.avgProgress >= 50 ? 'text-amber-700' : 'text-red-600'
                     )}>{item.avgProgress.toFixed(1)}%</span>
                   </div>
 
                   <div className="flex items-center justify-end pt-1 border-t border-[var(--color-border)] text-xs">
                     <span className={cn("px-3 py-1 rounded-full text-xs font-semibold",
-                      perf.toPct(item.performance) >= 80 ? "bg-emerald-50 text-emerald-600" :
-                      perf.toPct(item.performance) >= 50 ? "bg-amber-50 text-amber-600" :
-                      "bg-red-50 text-red-600"
+                      perf.toPct(item.performance) >= 80 ? "bg-emerald-50 text-emerald-700" :
+                      perf.toPct(item.performance) >= 50 ? "bg-amber-50 text-amber-700" :
+                      "bg-red-50 text-red-700"
                     )}>{t('SummaryTab.performance')} {perf.formatShort(item.performance)}</span>
                   </div>
                 </div>
